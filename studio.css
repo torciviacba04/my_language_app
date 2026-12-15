@@ -36,3 +36,19 @@ dialog{max-height:90dvh}
 #personalNote,#freeAnswer{font:inherit;height:90px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 #chat8{max-height:36dvh;overflow:auto}#chat8 .leoBubble{font-size:16px}#options8 button{overflow-wrap:anywhere}
+
+#room{position:relative;height:260px;isolation:isolate;background:linear-gradient(#f1ddbb 73%,#bf865a 73%);container-type:inline-size}
+#room #animal{position:absolute;width:52%;left:24%;bottom:16px}
+#room #animal svg{height:auto;max-height:208px}
+#room button{position:absolute;display:grid;justify-items:center;gap:5px;padding:0;margin:0;background:none;border:none;box-shadow:none;width:25%;color:#173e37}
+#room button span{font:normal clamp(46px,17cqw,86px)/1.15 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 4px 3px #41250238)}
+#room button small{font:600 12px/1.35 system-ui;background:#fffaf0;color:#173e37;padding:4px 7px;border-radius:10px}
+#room #obj-guitar{right:1%;bottom:12px}
+#room #obj-guitar span{font-size:clamp(60px,22cqw,122px)}
+#room #obj-plant{left:1%;bottom:12px}
+#room #obj-lamp{top:8px;left:1%}
+#room #obj-lamp span{font-size:54px;filter:grayscale(1)}
+#room.lit:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 14% 17%,#fffdd6 2%,#ffda78aa 34%,#ffbc452b 90%)}
+#room.lit #obj-lamp span{filter:drop-shadow(0 0 12px gold)}
+#instrument button{padding:9px;margin:3px;min-height:44px}
+#instrument button:active{background:#ffcb76;color:#173e37}

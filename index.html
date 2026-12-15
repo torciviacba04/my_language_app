@@ -1549,16 +1549,38 @@ function talkSetup(){
  el('hearLeo').onclick=()=>speak(.95);el('slowLeo').onclick=()=>speak(.73)
  if(!Speech){mic.disabled=true;status.textContent='Este navegador no admite dictado. Podés grabarte acá abajo o usar el micrófono del teclado.'}
  mic.onclick=()=>{
- if(listeningNow){listeningNow.stop();return}
+ if(listeningNow){listeningNow.userStop();return}
  if(record.disabled||recorder?.state==='recording'){status.textContent='Primero detené la grabación.';return}
  hushLeo();el('yourVoice').pause()
- const r=new Speech(),base=box.value.trim()
- listeningNow=r;r.lang=locales[k];r.continuous=true;r.interimResults=true
- function reset(){if(r!==listeningNow)return;listeningNow=null;mic.textContent='🎙 Dictar respuesta';box.readOnly=false;record.disabled=false;send.disabled=false}
- r.onresult=e=>{if(r===listeningNow)box.value=[base,...Array.from(e.results,x=>x[0].transcript.trim())].join(' ').trim().slice(0,1000)}
- r.onerror=e=>{if(r!==listeningNow)return;status.textContent=e.error==='not-allowed'?'Permití el micrófono en el navegador o escribí tu respuesta.':'No se pudo dictar. Revisá tu conexión o usá la grabación local.';reset()}
- r.onend=()=>{if(r!==listeningNow)return;reset();status.textContent=box.value?'Revisá el texto y tocá el botón para avanzar.':'No detecté palabras. Probá otra vez.'}
- try{status.textContent='Escuchando… Tocá Detener cuando termines.';mic.textContent='■ Detener';box.readOnly=true;record.disabled=true;send.disabled=true;r.start()}catch{reset();status.textContent='Dictado no disponible. Podés escribir.'}
+ const base=box.value.trim()
+ if(base.length>=1000){status.textContent='Llegaste al límite de 1000 caracteres.';return}
+ function startVoice(short){
+ let r,heard='',sound=false,started=false,stopped=false
+ try{r=new Speech()}catch{status.textContent='Usá el micrófono del teclado en el campo de respuesta.';return}
+ listeningNow=r;r.lang=locales[k];r.continuous=!short;r.interimResults=true
+ function reset(){listeningNow=null;mic.textContent='🎙 Dictar respuesta';box.readOnly=false;record.disabled=false;send.disabled=false}
+ function active(fn){return e=>{if(listeningNow===r)fn(e)}}
+ r.onaudiostart=active(()=>{started=true;status.textContent=short?'Hablá ahora. Probá una frase corta.':'Hablá ahora. Tocá Detener cuando termines.'})
+ r.onsoundstart=active(()=>{sound=true;status.textContent='Se escucha sonido. Reconociendo tu voz…'})
+ r.onresult=active(e=>{
+ const words=Array.from(e.results,x=>x[0]?.transcript?.trim()).filter(Boolean).join(' ')
+ if(!words)return
+ heard=words;box.value=[base,words].filter(Boolean).join(' ').slice(0,1000)
+ status.textContent='Transcribiendo…'
+ })
+ const errors={'not-allowed':'Permití el micrófono para este sitio y en los ajustes del dispositivo.','audio-capture':'Revisá qué micrófono está seleccionado y cerrá otras apps que lo usen.',network:'El dictado necesita conexión al servicio de voz. Revisá internet.','service-not-allowed':'El navegador bloqueó el servicio de voz.','language-not-supported':'El navegador no admite el dictado en este idioma.'}
+ const finish=active(e=>{
+ reset()
+ const reason=e?.error
+ if(heard){status.textContent=(reason?'El dictado se interrumpió. ':'')+'Revisá lo transcrito antes de responder.';return}
+ if(!short&&!stopped&&!document.hidden&&(!reason||reason==='no-speech')){startVoice(true);return}
+ status.textContent=(errors[reason]||(sound?'Hubo sonido pero no se entendió la frase.':started?'No llegó voz al micrófono. Probá grabarte abajo para comprobar el volumen.':'No se inició la captura de voz.'))+' También podés usar el micrófono del teclado en el campo de respuesta.'
+ })
+ r.onerror=finish;r.onend=finish
+ r.userStop=()=>{stopped=true;status.textContent='Procesando…';try{r.stop()}catch{finish()}}
+ try{status.textContent='Activando micrófono…';mic.textContent='■ Detener';box.readOnly=true;record.disabled=true;send.disabled=true;r.start()}catch(e){finish({error:e.name==='NotAllowedError'?'not-allowed':'unavailable'})}
+ }
+ startVoice(false)
  }
  if(n)el('finishTalk').onclick=recap
  send.onclick=async()=>{
