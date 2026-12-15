@@ -87,7 +87,7 @@ main>.switch{display:grid;grid-template-columns:repeat(6,1fr)}
 dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage{display:block;margin-bottom:8px}
 .pathway{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:18px 0}.pathway b{background:var(--soft);padding:10px;border-radius:50%;font-size:13px}.pathway .now{background:#74df32;color:#124110;box-shadow:0 4px #48aa15}.spark{position:absolute;top:0;width:8px;height:14px;pointer-events:none}
 #daily{margin:14px auto 24px;width:100%;max-width:520px}#more h3{margin:18px 0 8px}#more .grid{align-items:start}
-</style>
+#routeBtn{margin-top:14px;color:var(--green);max-width:100%}#options button{margin:5px 3px}#puzzle{font-size:19px;margin:12px 0}#options input{width:100%}</style>
 
 <header><nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21"/></svg><strong aria-label="Language Learning Revolution"><span>Language Learning Revolution</span><abbr title="Language Learning Revolution">LLR</abbr></strong><select id="lang" aria-label="Idioma"></select><button id="theme" aria-label="Cambiar tema"></button></nav></header>
 <main><div class="cloudRow"><span id="cloudLabel" role="status">Cuaderno local</span><button id="account">Ingresar</button></div><section><div><small id="level"></small><h1 id="hello"></h1><button class="primary" id="add">＋　Importar lección</button></div>
@@ -130,9 +130,9 @@ dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage
 <g fill="#ffbd43"><rect x="187" y="214" width="37" height="32" rx="13"/><rect x="313" y="214" width="37" height="32" rx="13"/></g>
 <g id="extraLion"></g></g></svg>
 </section>
-<div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button><button id="shelfBtn" aria-pressed="false">Biblioteca</button><button id="moreBtn" aria-pressed="false">Más</button></div><div id="shelf" hidden></div><div id="more" hidden></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><button class="primary" id="daily">⚡ Empezar entrenamiento diario</button><div id="home" class="grid"><article><div class="row"><h2>Historial de lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
+<div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button><button id="shelfBtn" aria-pressed="false">Biblioteca</button><button id="moreBtn" aria-pressed="false">Más</button></div><div id="shelf" hidden></div><div id="more" hidden></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><button id="routeBtn">🧭 Mi ruta libre · Aprender sin clase</button> <button class="primary" id="daily">⚡ Empezar entrenamiento diario</button><div id="home" class="grid"><article><div class="row"><h2>Historial de lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
 <aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 6.0 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 6.1 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
 <script src="./supabase.js"></script><script>
 const client=window.supabase?.createClient('https://hjgyrwthmhzjcepwqsyb.supabase.co','sb_publishable_Y1J7d_Z2B8fwm5hva4Ra7Q_nlTVba9c',{auth:{detectSessionInUrl:false,flowType:'pkce',storageKey:'llr-auth'}})
@@ -950,7 +950,7 @@ function wallet(){
  const weeks=new Map()
  for(const d of days.keys()){const start=Date.parse(d)/86400000-(new Date(d).getUTCDay()+6)%7;weeks.set(start,(weeks.get(start)||0)+1)}
  const wins=[...weeks.values()].filter(x=>x>=3).length
- const coins=a.length+myRows().length*5+daily*5+wins*10
+ const coins=prizes().bonus+a.length+myRows().length*5+daily*5+wins*10
  const spent=[...reviews.values()].filter(r=>r.id.startsWith('@'+lang.value+'/buy/')&&r.value?.paid).reduce((v,r)=>v+Number(r.value.paid),0)
  return {n,week,balance:coins-spent,xp:a.length*2+myRows().length*20}
 }
@@ -961,7 +961,7 @@ function styleLion(){
  if(!g)return
  const xp=wallet().xp
  g.innerHTML=(xp>=20?'<path d="M249 221l4 9 10 1-8 7 2 10-8-5-9 5 2-10-7-7 10-1Z" fill="'+(xp>=100?'#ffe561':'#fff')+'"/>':'')+
- (accessory==='glasses'?'<g stroke="#172d50" stroke-width="4" fill="none"><circle cx="231" cy="115" r="21"/><circle cx="289" cy="115" r="21"/><path d="M252 113q8-9 16 0M210 112l-21-6M310 112l21-6"/></g>':accessory==='bow'?'<path d="M261 192l-28-11v24l28-9 27 9v-24Z" fill="#2daee3" stroke="#083b73" stroke-width="4"/><circle cx="261" cy="193" r="8" fill="#ffef77"/>':'')
+ (accessory==='phones'?'<path d="M169 131C138 -6 372 -6 351 131" stroke="#263153" stroke-width="12" fill="none"/><g fill="#1dcacc" stroke="#263153" stroke-width="6"><rect x="154" y="104" width="32" height="56" rx="13"/><rect x="335" y="104" width="32" height="56" rx="13"/></g>':accessory==='gem'?'<path d="M243 224l15 10-15 18-15-18Z" fill="#ff4079" stroke="#ffec87" stroke-width="4"/><path d="M235 234h16l-8-6Z" fill="white"/>':accessory==='sun'?'<path fill="#152746" stroke="#152746" stroke-width="5" d="M202 101h48v12q-22 44-48 0Zm66 0h48v12q-22 44-48 0Zm-18 6h18"/><path stroke="#82c7ff" stroke-width="4" d="M222 105l-11 11m78-11-11 11"/>':accessory==='glasses'?'<g stroke="#172d50" stroke-width="4" fill="none"><circle cx="231" cy="115" r="21"/><circle cx="289" cy="115" r="21"/><path d="M252 113q8-9 16 0M210 112l-21-6M310 112l21-6"/></g>':accessory==='bow'?'<path d="M261 192l-28-11v24l28-9 27 9v-24Z" fill="#2daee3" stroke="#083b73" stroke-width="4"/><circle cx="261" cy="193" r="8" fill="#ffef77"/>':'')
 }
 function morePage(){
  tab(false);el('home').hidden=true;el('journal').setAttribute('aria-pressed',false)
@@ -977,11 +977,11 @@ function morePage(){
  <b>Esta semana · ${week}/3 días de práctica</b><progress max="3" value="${week}"></progress>
  <p>Una moneda y 2 XP por ejercicio. Ganás 5 monedas extra por la misión diaria y 10 por la semanal.</p>
  <div class="stack"><button class="primary" id="workout">Empezar entrenamiento</button><button id="speed">Contrarreloj · 60 segundos</button></div>
- <h3>Accesorios y racha</h3><div id="store" class="stack"></div></article>
+ <h3>Misiones extra</h3>${prizes().html}<button onclick="journey()">Mi ruta libre</button><h3>Accesorios y racha</h3><div id="store" class="stack"></div></article>
  <aside><h2>Herramientas</h2><div class="stack" id="toolsExtra"></div></aside></div>`
  el('workout').onclick=dailyRun;el('speed').onclick=sprint
  const previous=iso(day()-1),shield='shield-'+previous
- for(const [id,title,price] of [['glasses','Anteojos',5],['bow','Moño',10],[shield,'Proteger ayer',15]]){
+ for(const [id,title,price] of [['glasses','Anteojos',5],['bow','Moño',10],['phones','Auriculares',20],['gem','Rubí del lector',30],['sun','Lentes de sol',40],[shield,'Proteger ayer',15]]){
   const owned=meta('buy/'+id),active=meta('wear')===id,b=document.createElement('button')
   b.textContent=title+' · '+(owned?(id===shield?'Protegido':active?'Quitar':'Usar'):price+' monedas')
   b.disabled=(!owned&&balance<price)||(id===shield&&(!!owned||!analyze(myRows(),day()).days.has(day()-2)||analyze(myRows(),day()).days.has(day()-1)))
@@ -1206,5 +1206,102 @@ if(returnCode){
  if(Date.now()-Number(localStorage.llrRecovery)<3600000)recovery('',returnCode)
  else {loginForm(false);msg.textContent='Ingresá con tu correo y contraseña de LLR.'}
 }
+
+const phraseBank=[["Me llamo Ana", "Mi chiamo Ana", "Je m’appelle Ana", "My name is Ana", "Ich heiße Ana", "Chamo-me Ana"], ["Vivo en Roma", "Abito a Roma", "J’habite à Rome", "I live in Rome", "Ich wohne in Rom", "Moro em Roma"], ["¿Cómo te llamás?", "Come ti chiami?", "Comment tu t’appelles ?", "What’s your name?", "Wie heißt du?", "Como te chamas?"], ["Hablo un poco de español", "Parlo un po’ di spagnolo", "Je parle un peu espagnol", "I speak a little Spanish", "Ich spreche ein bisschen Spanisch", "Falo um pouco de espanhol"], ["¿De dónde sos?", "Di dove sei?", "Tu viens d’où ?", "Where are you from?", "Woher kommst du?", "De onde és?"], ["Quisiera un café", "Vorrei un caffè", "Je voudrais un café", "I’d like a coffee", "Ich hätte gern einen Kaffee", "Queria um café"], ["La cuenta, por favor", "Il conto, per favore", "L’addition, s’il vous plaît", "The bill, please", "Die Rechnung, bitte", "A conta, por favor"], ["Una mesa para dos", "Un tavolo per due", "Une table pour deux", "A table for two", "Einen Tisch für zwei", "Uma mesa para dois"], ["Tengo hambre", "Ho fame", "J’ai faim", "I’m hungry", "Ich habe Hunger", "Tenho fome"], ["¿Hay leche?", "C’è del latte?", "Il y a du lait ?", "Is there any milk?", "Gibt es Milch?", "Há leite?"], ["¿Dónde está la estación?", "Dov’è la stazione?", "Où est la gare ?", "Where is the station?", "Wo ist der Bahnhof?", "Onde fica a estação?"], ["Girá a la derecha", "Gira a destra", "Tourne à droite", "Turn right", "Bieg rechts ab", "Vira à direita"], ["El tren sale a las ocho", "Il treno parte alle otto", "Le train part à huit heures", "The train leaves at eight", "Der Zug fährt um acht ab", "O comboio parte às oito"], ["Voy a pie", "Vado a piedi", "J’y vais à pied", "I’m going on foot", "Ich gehe zu Fuß", "Vou a pé"], ["Está cerca del museo", "È vicino al museo", "C’est près du musée", "It’s near the museum", "Es ist in der Nähe des Museums", "Fica perto do museu"], ["Me levanto temprano", "Mi alzo presto", "Je me lève tôt", "I get up early", "Ich stehe früh auf", "Levanto-me cedo"], ["Trabajo desde casa", "Lavoro da casa", "Je travaille de chez moi", "I work from home", "Ich arbeite von zu Hause aus", "Trabalho a partir de casa"], ["Leo antes de dormir", "Leggo prima di dormire", "Je lis avant de dormir", "I read before bed", "Ich lese vor dem Schlafengehen", "Leio antes de dormir"], ["Siempre preparo la cena", "Preparo sempre la cena", "Je prépare toujours le dîner", "I always make dinner", "Ich koche immer das Abendessen", "Preparo sempre o jantar"], ["A veces corro", "A volte corro", "Parfois je cours", "Sometimes I run", "Manchmal laufe ich", "Às vezes corro"], ["Ayer compré pan", "Ieri ho comprato il pane", "Hier j’ai acheté du pain", "Yesterday I bought bread", "Gestern habe ich Brot gekauft", "Ontem comprei pão"], ["Llegamos tarde", "Siamo arrivati tardi", "Nous sommes arrivés en retard", "We arrived late", "Wir sind spät angekommen", "Chegámos tarde"], ["Perdí las llaves", "Ho perso le chiavi", "J’ai perdu mes clés", "I lost my keys", "Ich habe meine Schlüssel verloren", "Perdi as chaves"], ["No entendí la pregunta", "Non ho capito la domanda", "Je n’ai pas compris la question", "I didn’t understand the question", "Ich habe die Frage nicht verstanden", "Não percebi a pergunta"], ["¿Qué hiciste ayer?", "Che cosa hai fatto ieri?", "Qu’est-ce que tu as fait hier ?", "What did you do yesterday?", "Was hast du gestern gemacht?", "O que fizeste ontem?"], ["Si llueve, me quedo en casa", "Se piove, resto a casa", "S’il pleut, je reste chez moi", "If it rains, I’ll stay home", "Wenn es regnet, bleibe ich zu Hause", "Se chover, fico em casa"], ["Me gustaría viajar más", "Mi piacerebbe viaggiare di più", "J’aimerais voyager davantage", "I’d like to travel more", "Ich würde gern mehr reisen", "Gostava de viajar mais"], ["¿Podrías repetir eso?", "Potresti ripeterlo?", "Tu pourrais répéter ça ?", "Could you repeat that?", "Könntest du das wiederholen?", "Podias repetir isso?"], ["Creo que tenés razón", "Penso che tu abbia ragione", "Je pense que tu as raison", "I think you’re right", "Ich glaube, du hast recht", "Acho que tens razão"], ["Aunque es tarde, sigo estudiando", "Anche se è tardi, continuo a studiare", "Même s’il est tard, je continue à étudier", "Although it’s late, I keep studying", "Obwohl es spät ist, lerne ich weiter", "Embora seja tarde, continuo a estudar"]]
+const trails=['👋 Presentaciones','☕ En el café','🚆 En la ciudad','⏰ Mi rutina','📖 Contar el pasado','💬 Opiniones y planes']
+function trailData(){
+ const col=['es','it','fr','en','de','pt'].indexOf(lang.value)
+ return phraseBank.map((row,id)=>({id,es:row[0],target:row[col],step:0,due:0,...meta('phrase/'+id)}))
+}
+function prizes(){
+ const items=trailData(),events=actions(),today=iso(day())
+ const missions=[['🏹 Cinco aciertos en un día',5,5,x=>x.ok===true],['🎧 Tres escuchas correctas',3,6,x=>x.type==='audio'&&x.ok],['✍️ Dos frases de memoria',2,8,x=>x.type==='memoria'&&x.ok]]
+ let bonus=0
+ const goals=missions.map(([name,n,p,test])=>{
+ const dates=new Map()
+ for(const x of events)if(test(x))dates.set(x.date,(dates.get(x.date)||0)+1)
+ for(const hits of dates.values())if(hits>=n)bonus+=p
+ const count=Math.min(n,dates.get(today)||0)
+ return '<p>'+(count===n?'✅ ':'')+name+' · '+count+'/'+n+' · +'+p+' 🪙</p>'
+ })
+ const badges=trails.map((name,i)=>{
+ const won=items.slice(i*5,i*5+5).every(x=>x.best>=3)
+ if(won)bonus+=15
+ return won?'🏅 '+name.slice(2):''
+ }).filter(Boolean)
+ return {bonus,html:goals.join('')+'<h3>Medallas · '+badges.length+'/6</h3><p>'+(badges.join(' · ')||'Dominá las cinco frases de un tema para ganar una medalla y 15 monedas.')+'</p>'}
+}
+function journey(){
+ const items=trailData(),due=items.filter(x=>x.due&&x.due<=Date.now()).sort((a,b)=>a.due-b.due)
+ const next=items.find(x=>x.step<3)
+ show('Mi ruta libre','<p>'+languages[lang.value][0]+' · '+items.filter(x=>x.step>=3).length+'/30 frases dominadas</p><p>Aprendé sin importar clases. Primero reconocé el significado, después ordená las palabras y por último escribí de memoria.</p><button id="autoPath" class="primary"></button><div id="pathList" class="stack"></div><h3>Misiones de hoy</h3>'+prizes().html+'<button id="rewards">Ver tienda</button>')
+ el('rewards').onclick=()=>{modal.close();morePage()}
+ el('autoPath').textContent=due.length?'Repasar pendientes · '+due.length:next?'Continuar con '+trails[Math.floor(next.id/5)]:'Reto mixto'
+ el('autoPath').onclick=()=>due.length?trailRun(due.slice(0,5)):next?lesson(Math.floor(next.id/5)):trailRun(shuffled(items).slice(0,5))
+ function lesson(i){
+ const group=items.slice(i*5,i*5+5)
+ show(trails[i],'<p>Leé las frases y fijate en las palabras que cambian. En los ejercicios usá la versión de esta ficha.</p>'+group.map(x=>'<div class="entry"><b>'+esc(x.target)+'</b><br>'+esc(x.es)+'<br><small>'+x.step+'/3 pasos</small></div>').join('')+'<button class="primary" id="trainSet">Practicar</button> <button id="backPath">Volver</button>')
+ el('backPath').onclick=journey
+ el('trainSet').onclick=()=>trailRun(shuffled(group).sort((a,b)=>a.step-b.step))
+ }
+ trails.forEach((name,i)=>{
+ const b=document.createElement('button'),group=items.slice(i*5,i*5+5)
+ b.textContent=name+' · '+group.reduce((n,x)=>n+x.step,0)+'/15'+(group.every(x=>x.best>=3)?' 🏅':'')
+ b.onclick=()=>lesson(i);el('pathList').append(b)
+ })
+}
+function trailRun(queue){
+ const start=wallet(),missed=[]
+ let index=0,hits=0
+ function draw(){
+ if(index===queue.length){
+ const end=wallet()
+ show('¡Ronda completa!','<h2>'+hits+'/'+index+' aciertos</h2><p>+'+(end.balance-start.balance)+' 🪙 · +'+(end.xp-start.xp)+' XP</p>'+(missed.length?'<button id="retryPath">Volver a intentar · '+missed.length+'</button>':'<p>¡Ronda perfecta!</p>')+'<button class="primary" id="resumePath">Mi ruta</button>'+prizes().html)
+ if(missed.length)el('retryPath').onclick=()=>trailRun(missed)
+ el('resumePath').onclick=journey
+ if(hits===index)celebrate()
+ return
+ }
+ const x=queue[index],mode=Math.min(2,x.step)
+ show('Ruta libre · '+(index+1)+'/'+queue.length,'<progress max="'+queue.length+'" value="'+index+'"></progress><h3>'+['Elegí el significado','Ordená la frase','Escribí la frase de la ficha'][mode]+'</h3><p>'+esc(mode?x.es:x.target)+'</p><div id="puzzle"></div><div id="options"></div>')
+ const box=el('options'),puzzle=el('puzzle')
+ let locked=false
+ async function grade(ok){
+ if(locked)return
+ locked=true
+ const step=ok?Math.min(3,x.step+1):Math.max(0,x.step-1)
+ const state={step,best:Math.max(step,x.best||0),due:Date.now()+(ok?[0,1,3,7][step]*86400000:600000)}
+ const k=lang.value
+ box.replaceChildren()
+ puzzle.innerHTML='<b>'+(ok?'¡Muy bien!':'Modelo para repasar')+'</b><h3>'+esc(x.target)+'</h3><p>'+esc(x.es)+'</p><small>'+(ok?'Repaso en '+[0,1,3,7][step]+' día(s)':'Volverá en 10 minutos. También podés repetirla al terminar.')+'</small>'
+ await Promise.all([remember('phrase/'+x.id,state,k),logActivity(mode===2?'memoria':'ruta',ok)])
+ if(ok)hits++;else missed.push({...x,...state})
+ index++
+ if(!modal.open||!box.isConnected)return
+ box.innerHTML='<button class="primary" id="pathNext">Continuar</button>'
+ el('pathNext').onclick=draw
+ }
+ function button(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;box.append(b);return b}
+ if(!mode){
+ box.className='stack'
+ for(const a of shuffled([x,...shuffled(trailData().filter(v=>v.id!==x.id)).slice(0,3)]))button(a.es,()=>grade(a.id===x.id))
+ }else if(mode===1){
+ const selected=[],words=x.target.split(' ')
+ for(const w of shuffled([...words])){
+ const b=button(w,()=>{selected.push(b);b.disabled=true;puzzle.textContent=selected.map(v=>v.textContent).join(' ')})
+ }
+ box.append(document.createElement('br'))
+ button('Deshacer',()=>{if(selected.length)selected.pop().disabled=false;puzzle.textContent=selected.map(v=>v.textContent).join(' ')})
+ button('Comprobar',()=>grade(puzzle.textContent===x.target)).className='primary'
+ }else{
+ const input=document.createElement('input');input.placeholder='Tu respuesta';input.autocomplete='off';input.spellcheck=false;box.append(input)
+ const clean=v=>normalizeAnswer(v).replace(/[,¿¡]/g,'').trim()
+ button('Comprobar',()=>grade(clean(input.value)===clean(x.target))).className='primary'
+ button('Mostrar solución',()=>grade(false))
+ }
+ }
+ draw()
+}
+el('routeBtn').onclick=journey
 
 </script></html>
