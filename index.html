@@ -123,8 +123,8 @@ section>svg{right:2%;height:auto;width:min(60%,545px);max-height:100%}
 </g></svg>
 </section>
 <div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><div id="home" class="grid"><article><div class="row"><h2>Historial de lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
-<aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button><button class="item" id="demo"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 5.0 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
+<aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button></aside></div>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 5.1 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
 <script src="./supabase.js"></script><script>
 const client=window.supabase?.createClient('https://hjgyrwthmhzjcepwqsyb.supabase.co','sb_publishable_Y1J7d_Z2B8fwm5hva4Ra7Q_nlTVba9c',{auth:{detectSessionInUrl:false,flowType:'pkce',storageKey:'llr-auth'}})
@@ -187,7 +187,7 @@ function loginForm(create){
   try{
    const {data,error}=create?await client.auth.signUp({email,password,options:{emailRedirectTo:new URL('./',location.href).href}}):await client.auth.signInWithPassword({email,password})
    if(error){msg.textContent=error.status===429?'Demasiados intentos. Esperá unos minutos.':error.code==='email_not_confirmed'?'Confirmá tu correo antes de entrar.':error.code==='invalid_credentials'?'Revisá tu correo y la contraseña de LLR.':'No pudimos completar el acceso. Revisá tu conexión y los datos.';return}
-   if(!data.session){loginForm(false);el('address').value=email;msg.textContent='Revisá Gmail y Spam. Confirmá tu correo y volvé a esta pantalla para ingresar, incluso si el enlace termina en una página que no carga. Si ya tenés cuenta, ingresá directamente.';return}
+   if(!data.session){loginForm(false);el('address').value=email;msg.textContent='Revisá Gmail y Spam. Confirmá tu correo en el mismo dispositivo. Si el enlace termina en localhost, cerrá esa pestaña, volvé a LLR y tocá Ingresar. Si ya tenés cuenta, ingresá directamente.';return}
    localStorage.setItem('llr-email',data.user.email)
    setUser(data.user.id)
   }catch{msg.textContent='Necesitás conexión para ingresar.'}finally{submit.disabled=false}
@@ -266,23 +266,21 @@ if(owner){
  setInterval(()=>{if(!document.hidden)syncCloud()},60000)
 }
 
-const languages={it:['🇮🇹 Italiano','Ciao','A1/A2'],fr:['🇫🇷 Francés','Bonjour','Principiante'],en:['🇬🇧 Inglés','Hello'],de:['🇩🇪 Alemán','Hallo'],pt:['🇵🇹 Portugués','Olá']}
+const languages={it:['🇮🇹 Italiano','Ciao'],fr:['🇫🇷 Francés','Bonjour'],en:['🇬🇧 Inglés','Hello'],de:['🇩🇪 Alemán','Hallo'],pt:['🇵🇹 Portugués','Olá']}
 const icons={moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',sun:'M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',copy:'M9 9h12v13H9zM5 16H3V2h12v3',box:'M3 4h18v5H3zM5 9v12h14V9M10 13h4',book:'M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21',next:'M9 6l6 6-6 6'}
 function icon(i){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'}
 function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
 function item(i,t,d){return '<span class="tile">'+icon(i)+'</span><span>'+esc(t)+'<small>'+esc(d)+'</small></span>'+icon('next')}
 promptBtn.innerHTML=item('copy','Prompt de cierre','Copiar para ChatGPT')
 backup.innerHTML=item('box','Respaldos','Exportar o importar datos')
-demo.innerHTML=item('book','Clase de ejemplo','Explorar sin guardar')
 Object.entries(languages).forEach(([k,v])=>lang.add(new Option(v[0],k)))
 function mode(d){document.body.classList.toggle('dark',d);theme.innerHTML=icon(d?'sun':'moon');localStorage.theme=d?'dark':'light'}
 theme.onclick=()=>mode(!document.body.classList.contains('dark'))
 mode(localStorage.theme==='dark')
 const skills={repaso:'Repaso',vocabulario:'Vocabulario',gramatica:'Gramática',lectura:'Comprensión lectora',redaccion:'Redacción',audicion:'Comprensión auditiva',conversacion:'Conversación',pronunciacion:'Pronunciación'}
-const sample={idioma:'it',numero:3,fecha:'2026-04-12',titulo:'La rutina y el pasado',nivel:'A1/A2',notas:{repaso:8,vocabulario:9,gramatica:7,lectura:9,redaccion:8,audicion:null,conversacion:8,pronunciacion:null},errores:[{seccion:'gramatica',respuesta:'Ho andata a scuola.',correccion:'Sono andata a scuola.',explicacion:'Andare usa essere en el passato prossimo. El participio concuerda con quien habla.',categoria:'auxiliares'}],vocabulario:[{palabra:'purtroppo',traduccion:'lamentablemente',ejemplo:'Purtroppo ho perso il treno.'},{palabra:'la sveglia',traduccion:'el despertador',ejemplo:'Non ho sentito la sveglia.'}],comentario:'Usaste bien los conectores. Practicá los verbos de movimiento.',proxima:['Passato prossimo con essere','Contar cómo empezó tu día']}
 function show(title,html){heading.textContent=title;content.innerHTML=html;msg.textContent='';if(!modal.open)modal.showModal();modal.scrollTop=0}
 function closing(){
-const model={...sample,idioma:lang.value,notas:Object.fromEntries(Object.keys(skills).map(k=>[k,null]))}
+const model={idioma:lang.value,numero:null,fecha:"AAAA-MM-DD",titulo:"",nivel:null,errores:[{seccion:"",respuesta:"",correccion:"",explicacion:"",categoria:""}],vocabulario:[{palabra:"",traduccion:"",ejemplo:""}],comentario:"",proxima:[],notas:Object.fromEntries(Object.keys(skills).map(k=>[k,null]))}
 show('Prompt de cierre','<p>Pegalo al terminar la clase o en un chat anterior. Si hay varias clases, indicá cuál querés recuperar.</p><textarea readonly id="promptText" aria-label="Pedido para ChatGPT"></textarea><button class="primary" id="copyText">Copiar prompt</button>')
 promptText.value='Cerrá la lección de '+languages[lang.value][0]+'. Solo si terminó, devolvé exclusivamente JSON válido sin Markdown. Si faltan número o fecha (AAAA-MM-DD), preguntame primero. Usá este modelo con las mismas claves, reemplazando todos los ejemplos con datos reales. Mantené idioma '+lang.value+'. Nivel MCER o null. Notas numéricas de 1 a 10, null si no evaluaste esa sección. No infieras pronunciación sin audio. Incluí todos los errores con la respuesta original, corrección, explicación en español, seccion igual a una clave de notas y categoria estable (conjugación, ortografía, preposiciones, auxiliares, interferencia del español, vocabulario, orden de palabras u otra). Listá todo el vocabulario nuevo con traducción y ejemplo. En comentario incluí la devolución completa por habilidad. En proxima detallá temas y repasos pendientes. Usá [] para listas vacías. No inventes resultados. Modelo: '+JSON.stringify(model)
 copyText.onclick=async()=>{try{await navigator.clipboard.writeText(promptText.value);msg.textContent='Copiado. Pegalo en ChatGPT.'}catch{promptText.select();msg.textContent='Seleccioná Copiar en el texto marcado.'}}}
@@ -307,7 +305,7 @@ function render(){
  document.body.dataset.scene=lang.value
 const rows=all.filter(l=>l.idioma===lang.value).sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.numero-a.numero)
 const [name,greet,start]=languages[lang.value]
-level.textContent=name+'　·　'+(rows.find(l=>l.nivel)?.nivel||start||'Sin nivel asignado')
+const currentLevel=rows.find(l=>l.fecha<=iso(day())&&l.nivel)?.nivel;level.textContent=name+(currentLevel?'　·　'+currentLevel:'')
 hello.textContent=greet+'!'
 practiceHome();dashboard(rows);count.textContent=rows.length
 list.replaceChildren()
@@ -315,7 +313,6 @@ if(!rows.length)list.innerHTML='<div class="empty">'+icon('book')+'<h3>Tu cuader
 for(const l of rows){let b=document.createElement('button');b.className='item';b.innerHTML=item('book',l.numero+' · '+l.titulo,l.fecha.split('-').reverse().join('/')+' · '+l.errores.length+' correcciones');b.onclick=()=>detail(l);list.append(b)}}
 function detail(l,test=false){
 show((test?'Ejemplo · ':'')+'Lección '+l.numero,'<p>'+languages[l.idioma][0]+' · '+l.fecha+' · '+esc(l.nivel||'Sin nivel')+'</p><h2>'+esc(l.titulo)+'</h2>'+(Number.isFinite(l.final)?'<p>Nota final · '+l.final.toLocaleString('es')+'/10</p>':'')+'<h3>Notas sobre 10</h3><table>'+Object.entries(skills).map(([k,v])=>'<tr><td>'+v+'</td><td>'+(l.notas[k]??'Sin evaluar')+'</td></tr>').join('')+'</table><p id="details">'+esc(l.comentario)+'</p><h3>Correcciones</h3>'+ (l.errores.map(e=>'<p>'+esc(e.etiqueta||skills[e.seccion]||'General')+' · '+esc(e.categoria)+'</p><table><tr><th>Mi respuesta</th><th>Corrección</th></tr><tr><td>'+esc(e.respuesta)+'</td><td>'+esc(e.correccion)+(str(e.alternativa)?'<br>Otra opción · '+esc(e.alternativa):'')+'</td></tr></table><p>'+esc(e.explicacion)+'</p>').join('')||'Sin errores registrados')+'<h3>Vocabulario</h3><table>'+l.vocabulario.map(v=>'<tr><td><b>'+esc(v.palabra)+'</b><br>'+esc(v.traduccion)+'</td><td>'+esc(v.ejemplo)+'</td></tr>').join('')+'</table>'+(l.vocabulario.length?'':'Sin palabras nuevas')+'<h3>Próxima clase</h3>'+(l.proxima.map(t=>'<li>'+esc(t)+'</li>').join('')||'Sin temas pendientes')+(Array.isArray(l.planDetails)?l.planDetails.map(t=>Array.isArray(t?.[1])?'<details><summary>'+esc(t[0])+'</summary><p>'+esc(t[1].join(' · '))+'</p></details>':'').join(''):'')+(l.original?'<details><summary>Ver todos los datos originales</summary><pre style="white-space:pre-wrap">'+esc(JSON.stringify(l.original,null,2))+'</pre></details>':''))}
-demo.onclick=()=>detail(sample,true)
 const str=x=>typeof x==='string'&&x.trim().length>0
 function keyName(x){
  return String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
@@ -425,11 +422,11 @@ show('Respaldos','<p>Guardá una copia de todos los idiomas antes de cambiar de 
 download.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:3,notasPersonales:[...notes.values()],lecciones:all,repasos:[...reviews.values()]})],{type:'application/json'}));a.download='cuaderno-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 upload.onchange=async()=>{try{const data=JSON.parse(await upload.files[0].text());if(![1,2,3].includes(data.version)||!Array.isArray(data.lecciones))throw Error();save(data.lecciones,true,data.version>=2?data.repasos:[],data.version===3?data.notasPersonales:[])}catch{msg.textContent='Respaldo inválido. No se importaron clases.'}upload.value=''}}
 const el=id=>document.getElementById(id)
-let example=false,offset=0,skill=''
+let offset=0,skill=''
 function tab(progress){
  silence();el('listening').hidden=true;el('soundTab').setAttribute('aria-pressed',false)
  el('practice').hidden=true;el('reviewBtn').setAttribute('aria-pressed',false)
- example=false;offset=0
+ offset=0
  el('home').hidden=progress;el('stats').hidden=!progress
  el('journal').setAttribute('aria-pressed',!progress);el('progressBtn').setAttribute('aria-pressed',progress)
  render()
@@ -441,10 +438,6 @@ function day(d=new Date()){
  return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000
 }
 const iso=n=>new Date(n*86400000).toISOString().slice(0,10)
-function examples(today){
- const errors=[sample.errores[0],{respuesta:'Vado a Italia',correccion:'Vado in Italia',categoria:'preposiciones'},{respuesta:'Io parla',correccion:'Io parlo',categoria:'conjugación'},{respuesta:'perche',correccion:'perché',categoria:'ortografía'}]
- return [-11,-8,-6,-4,-2,-1,0].map((n,i)=>({...sample,numero:i+1,fecha:iso(today+n),nivel:i<4?'A1':'A2',notas:Object.fromEntries(Object.keys(skills).map((k,j)=>[k,j===5&&i<3?null:5+Math.floor(i/2)+(j+i)%3])),errores:[[0,1,2],[0,3],[1,2],[0,1],[2],[0],[]][i].map(k=>errors[k])}))
-}
 function analyze(rows,today){
  const days=new Set(rows.map(l=>Date.parse(l.fecha)/86400000))
  const monday=today-(new Date(today*86400000).getUTCDay()+6)%7
@@ -475,15 +468,15 @@ function score(l,k){
 }
 function dashboard(history){
  if(el('stats').hidden)return
- const today=day(),rows=example?examples(today):history.filter(l=>l.fecha<=iso(today)).reverse()
+ const today=day(),rows=history.filter(l=>l.fecha<=iso(today)).reverse()
  const {days,week,streak,best,rank,repeat}=analyze(rows,today)
- const key=goalKey(lang.value),goal=example?3:Number(localStorage.getItem(key)||3)
+ const key=goalKey(lang.value),goal=Number(localStorage.getItem(key)||3)
  const levelNow=[...rows].reverse().find(l=>l.nivel)?.nivel||languages[lang.value][2]||'Sin nivel'
  const awards=[['🌱','Primer paso','Completá una clase',rows.length>=1],['🔥','En racha','Estudiá 3 días seguidos',best>=3],['🏆','Constancia','Completá 10 clases',rows.length>=10],['💎','Semana perfecta','Estudiá 7 días seguidos',best>=7]]
  el('stats').innerHTML=`
- <div class="row"><h2>${example?'Ejemplo de italiano':languages[lang.value][0]}</h2><button id="simulate">${example?'Volver a mis datos':'Ver ejemplo'}</button></div>
- ${example?'<p>Datos ficticios de 7 clases. No se guardan.</p>':!rows.length?'<p>Importá tu primera clase o probá el ejemplo para explorar los gráficos.</p>':''}
- ${!example&&history.length>rows.length?'<p>Las clases con fecha futura se incluirán al llegar ese día.</p>':''}
+ <div class="row"><h2>${languages[lang.value][0]}</h2></div>
+ ${!rows.length?'<p>Importá tu primera clase para ver tu progreso. El nivel aparecerá cuando tu profesor lo evalúe.</p>':''}
+ ${history.length>rows.length?'<p>Las clases con fecha futura se incluirán al llegar ese día.</p>':''}
  <div class="metrics">${[['🎓',levelNow,'Nivel actual'],['🔥',streak,'Días de racha'],['⚡',rows.length*20,'XP acumulados'],['🏅',awards.filter(a=>a[3]).length+' / 4','Medallas']].map(([i,v,t])=>'<article><b>'+i+' '+esc(v)+'</b><small>'+t+'</small></article>').join('')}</div>
  <div class="grid"><div><article><div class="row"><h2>Evolución</h2><select id="ability" aria-label="Habilidad"><option value="">Promedio general</option>${Object.entries(skills).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}</select></div>
  <p>Nota sobre 10 por lección. El promedio excluye las secciones sin evaluar (—).</p><div id="plot"></div></article>
@@ -491,12 +484,11 @@ function dashboard(history){
  ${rank.map(r=>'<div class="row"><b>'+esc(r.name)+'</b><span class="badge">'+r.count+'</span></div><progress aria-label="Frecuencia" max="'+rank[0].count+'" value="'+r.count+'"></progress>').join('')||'Todavía no hay errores registrados.'}
  <h3>Errores recurrentes</h3><p>Misma respuesta y corrección en distintas lecciones.</p>
  ${repeat.map(e=>'<div><s>'+esc(e.respuesta)+'</s> → <b>'+esc(e.correccion)+'</b><p>Lecciones '+[...e.lessons].join(', ')+'</p></div>').join('')||'Sin repeticiones por ahora.'}</article></div>
- <div><article><div class="row"><h2>Meta semanal</h2><select aria-label="Días por semana" id="target" ${example?'disabled':''}>${Array.from({length:7},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+(i?' días':' día')+'</option>').join('')}</select></div>
+ <div><article><div class="row"><h2>Meta semanal</h2><select aria-label="Días por semana" id="target">${Array.from({length:7},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+(i?' días':' día')+'</option>').join('')}</select></div>
  <p>${week} de ${goal} días desde el lunes. ${week>=goal?'¡Meta cumplida!':''}</p><progress aria-label="Meta semanal" value="${Math.min(week,goal)}" max="${goal}"></progress>
  <h3>Actividad</h3><div class="row"><button aria-label="Mes anterior" id="prev">‹</button><b id="monthLabel"></b><button aria-label="Mes siguiente" id="nextMonth">›</button></div><div id="calendar"></div><p>Verde indica días de clase. El borde azul marca hoy.</p>
  <small>Mejor racha de ${best} días. La racha sigue activa si estudiaste hoy o ayer.</small></article>
  <article><h2>Medallas</h2><p>Sumás 20 XP por cada lección.</p>${awards.map(([i,t,d,ok])=>'<div class="award"><em>'+(ok?i:'🔒')+'</em><div><b>'+t+'</b><small>'+d+'</small></div></div>').join('')}</article></div></div>`
- el('simulate').onclick=()=>{example=!example;offset=0;render()}
  el('target').value=goal
  el('target').onchange=e=>{localStorage.setItem(key,e.target.value);localStorage.setItem(key+'-time',Date.now());scheduleCloud();render();el('target').focus()}
  function graph(){
@@ -555,10 +547,9 @@ function practiceHome(){
  ${pending.length?'<button class="primary" id="startAll">Repasar todo</button>':''}
  <p>${deck.length} tarjetas en total${next?' · Próximo repaso programado el '+next:''}</p></article>
  <aside><h2>¿Cómo funciona?</h2><p>Si acertás, la tarjeta vuelve en 1, 3, 7, 14, 30, 60 y luego cada 120 días. Si fallás, vuelve en 10 minutos y reinicia la secuencia.</p>
- <p>Los acentos cuentan. Se ignoran mayúsculas y puntos finales.</p><button id="tryCards">Probar ejemplo en italiano</button></aside></div>`
+ <p>Los acentos cuentan. Se ignoran mayúsculas y puntos finales.</p></aside></div>`
  for(const k of ['v','e'])el('deck'+k).onclick=()=>study(pending.filter(c=>c.kind===k),false)
  if(pending.length)el('startAll').onclick=()=>study(pending,false)
- el('tryCards').onclick=()=>study(cards([sample]),true)
 }
 function study(queue,trial){
  const name=trial?'Ejemplo de italiano':languages[lang.value][0]
@@ -708,11 +699,11 @@ function openAudio(){
    async function fallback(){
     if(seq!==token)return
     try{
-     const r=await fetch('./audio/'+code+n+'.mp3?v=5')
+     const r=await fetch('./audio/'+code+n+'.mp3?v=51')
      if(!r.ok)throw Error()
      const blob=await r.blob()
      if(seq!==token)return
-     playback=new Audio(URL.createObjectURL(blob));playback.playbackRate=rate;playback.onended=finish
+     playback=new Audio(URL.createObjectURL(blob));playback.preservesPitch=true;playback.playbackRate=rate;playback.onended=finish
      await playback.play()
     }catch{if(seq===token)status.textContent='No se pudo reproducir. Abrí la transcripción o volvé a intentar con conexión.'}
    }

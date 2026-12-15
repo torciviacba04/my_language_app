@@ -1,5 +1,6 @@
 # Langauge Learning Revolution (LLR)
 
+Cada persona empieza sin clases, tarjetas ni nivel asignado. Los ejercicios de audio son material de práctica compartido y no afectan las notas.
 Cuaderno local de italiano, francés, inglés, alemán y portugués.
 
 ## Abrir e instalar
@@ -26,6 +27,6 @@ La cuenta guarda clases, repasos, notas y metas en Supabase. Cada cuenta tiene s
 ## Audio
 Cada idioma ofrece dos rondas de cuatro ejercicios. Los audios sintéticos incluidos se generaron con Piper. Esperá que termine la descarga inicial para practicar sin conexión.
 
-Voces de [Piper](https://huggingface.co/rhasspy/piper-voices) con ritmo ajustado, volumen normalizado y conversión a MP3. Paola, Thorsten y Tugão utilizan datos CC0. [Alba, Universidad de Edimburgo](https://datashare.ed.ac.uk/handle/10283/3270) y [SIWIS, base de voz en francés](https://datashare.is.ed.ac.uk/handle/10283/2353) utilizan datos [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Voces de [Piper](https://huggingface.co/rhasspy/piper-voices) con ritmo ajustado, volumen normalizado y conversión a MP3. Thorsten y Tugão utilizan datos CC0. [Cori, Hi-Fi TTS de NVIDIA, grabaciones de Cori Samuel](https://www.openslr.org/109/), [Serena, committa](https://huggingface.co/datasets/committa/serena-synthetic-it-27h) y [SIWIS, base de voz en francés](https://datashare.is.ed.ac.uk/handle/10283/2353) utilizan datos [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Cliente local @supabase/supabase-js 2.57.4, licencia en SUPABASE-LICENSE.txt.
