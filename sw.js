@@ -1,13 +1,35 @@
-const name='llr-app-v4-5'
-const files=['./','./index.html','./app.webmanifest','./192.png','./512.png']
-const urls=files.map(path=>new URL(path,self.registration.scope).href)
-self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(urls))))
-self.addEventListener('activate',e=>e.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith('llr-app-')&&key!==name)await caches.delete(key)
+const cacheName='llr-app-v4-6'
+const url=path=>new URL(path,self.registration.scope).href
+const home=url('./')
+const assets=['./app.webmanifest','./192.png','./512.png'].map(url)
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(cacheName)
+ await cache.addAll([home,...assets].map(path=>new Request(path,{cache:'reload'})))
+ await self.skipWaiting()
+})()))
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ for(const key of await caches.keys())if(key.startsWith('llr-app-')&&key!==cacheName)await caches.delete(key)
  await self.clients.claim()
 })()))
-self.addEventListener('fetch',e=>{
- const url=new URL(e.request.url)
- url.search=''
- if(e.request.method==='GET'&&urls.includes(url.href))e.respondWith(caches.open(name).then(c=>c.match(url.href)).then(r=>r||fetch(e.request)))
+self.addEventListener('fetch',event=>{
+ const request=event.request
+ if(request.method!=='GET')return
+ const path=new URL(request.url)
+ path.search=''
+ const page=path.href===home||path.href===url('./index.html')
+ if(!page&&!assets.includes(path.href))return
+ event.respondWith((async()=>{
+  const cache=await caches.open(cacheName)
+  const key=page?home:path.href
+  const stored=await cache.match(key)
+  if(stored&&!page)return stored
+  try{
+   const response=await fetch(request,{cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(5000)})
+   if(!response.ok||response.redirected)return stored||response
+   await cache.put(key,response.clone()).catch(()=>{})
+   return response
+  }catch{
+   return stored||Response.error()
+  }
+ })())
 })

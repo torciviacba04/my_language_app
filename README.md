@@ -14,4 +14,6 @@ Cuaderno local de italiano, francés, inglés, alemán y portugués.
 Las clases, notas y tarjetas se guardan en este navegador. El modo privado o borrar datos del sitio puede eliminarlas. Las metas semanales y el tema son preferencias locales. ChatGPT requiere conexión.
 
 ## Publicación gratuita
-En GitHub, Settings → Pages → Deploy from a branch → main → / (root) → Save. Esperá unos minutos. Al actualizar la app cambiá la versión de la caché en sw.js.
+En GitHub, Settings → Pages → Deploy from a branch → main → / (root) → Save. Esperá unos minutos. Al actualizar la app cambiá la versión de la caché en sw.js y el número al pie de index.html.
+
+Si ves una versión anterior, [actualizá LLR](https://torciviacba04.github.io/my_language_app/actualizar.html) desde el mismo navegador donde guardaste tus clases.

@@ -122,7 +122,7 @@ section>svg{right:2%;height:auto;width:min(60%,545px);max-height:100%}
 </section>
 <div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button></div><div id="practice" hidden></div><div id="stats" hidden></div><div id="home" class="grid"><article><div class="row"><h2>Historial de lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
 <aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button><button class="item" id="demo"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br>Tus clases se guardan solo en este navegador.</footer></main>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br>Tus clases se guardan solo en este navegador.<br>LLR 4.6 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
 <script>
 const languages={it:['🇮🇹 Italiano','Ciao','A1/A2'],fr:['🇫🇷 Francés','Bonjour','Principiante'],en:['🇬🇧 Inglés','Hello'],de:['🇩🇪 Alemán','Hallo'],pt:['🇵🇹 Portugués','Olá']}
@@ -514,6 +514,6 @@ el('install').onclick=async()=>{
  show('Instalar la app','<p>Esperá el aviso de disponibilidad sin conexión al pie de la página.</p><h3>Android</h3><p>En Chrome, abrí ⋮ → Agregar a la pantalla principal → Instalar.</p><h3>iPhone</h3><p>En Safari, tocá Compartir → Agregar a inicio. Si aparece, activá Abrir como app web.</p><h3>Computadora</h3><p>En Chrome o Edge, buscá el ícono de instalación en la barra de direcciones.</p><p>El cuaderno funciona sin conexión. Para las clases en ChatGPT necesitás internet. Exportá un respaldo antes de cambiar de navegador o dispositivo.</p>')
 }
 if('serviceWorker' in navigator){
- navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>el('offline').textContent='Disponible sin conexión').catch(()=>el('offline').textContent='No se pudo preparar el modo sin conexión. Recargá con internet.')
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(()=>el('offline').textContent='Disponible sin conexión').catch(()=>el('offline').textContent='No se pudo preparar el modo sin conexión. Recargá con internet.')
 }else el('offline').textContent='Este navegador no admite el modo sin conexión.'
 </script></html>
