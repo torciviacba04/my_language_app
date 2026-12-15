@@ -87,7 +87,7 @@ main>.switch{display:grid;grid-template-columns:repeat(6,1fr)}
 dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage{display:block;margin-bottom:8px}
 .pathway{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:18px 0}.pathway b{background:var(--soft);padding:10px;border-radius:50%;font-size:13px}.pathway .now{background:#74df32;color:#124110;box-shadow:0 4px #48aa15}.spark{position:absolute;top:0;width:8px;height:14px;pointer-events:none}
 #daily{margin:14px auto 24px;width:100%;max-width:520px}#more h3{margin:18px 0 8px}#more .grid{align-items:start}
-#routeBtn{margin-top:14px;color:var(--green);max-width:100%}#options button{margin:5px 3px}#puzzle{font-size:19px;margin:12px 0}#options input{width:100%}.bookCover{padding:22px;background:linear-gradient(120deg,#143b65,#116765);border-left:9px solid #ffbd43;color:white;border-radius:6px 18px 18px 6px}.bookCover h2{font:700 31px Georgia,serif;color:white;margin:15px 0}.bookLine{border-bottom:1px solid #90a5ba66;padding:12px 0;line-height:1.9}.bookLine label{display:inline;font-size:17px}.bookLine input{display:inline-block;width:9em;max-width:100%;font-size:16px;padding:7px;margin:3px;border-radius:8px}.bookLine[data-result=yes] input{border-color:#43ac48}.bookLine[data-result=no] input{border-color:#ef874b}.bookLine div{font-size:14px;font-weight:bold}#bookOpen{margin-bottom:16px;width:100%}#content a{color:inherit;text-decoration:underline}#readBook{width:100%;margin-bottom:14px}.passage{background:#fff6dc;color:#382c24;border-left:5px solid #eeab39;border-radius:10px;font:19px/1.65 Georgia,serif;padding:16px;overflow-wrap:anywhere}.bookLine label{overflow-wrap:anywhere}</style>
+#routeBtn{margin-top:14px;color:var(--green);max-width:100%}#options button{margin:5px 3px}#puzzle{font-size:19px;margin:12px 0}#options input{width:100%}.bookCover{padding:22px;background:linear-gradient(120deg,#143b65,#116765);border-left:9px solid #ffbd43;color:white;border-radius:6px 18px 18px 6px}.bookCover h2{font:700 31px Georgia,serif;color:white;margin:15px 0}.bookLine{border-bottom:1px solid #90a5ba66;padding:12px 0;line-height:1.9}.bookLine label{display:inline;font-size:17px}.bookLine input{display:inline-block;width:9em;max-width:100%;font-size:16px;padding:7px;margin:3px;border-radius:8px}.bookLine[data-result=yes] input{border-color:#43ac48}.bookLine[data-result=no] input{border-color:#ef874b}.bookLine div{font-size:14px;font-weight:bold}#bookOpen{margin-bottom:16px;width:100%}#content a{color:inherit;text-decoration:underline}#readBook{width:100%;margin-bottom:14px}.passage{background:#fff6dc;color:#382c24;border-left:5px solid #eeab39;border-radius:10px;font:19px/1.65 Georgia,serif;padding:16px;overflow-wrap:anywhere}.bookLine label{overflow-wrap:anywhere}.leoBubble{background:#14456b;color:white;padding:18px;border-radius:18px 18px 18px 3px;margin:14px 0;font-size:1.25rem;line-height:1.5;overflow-wrap:anywhere}.chatLog{overflow-wrap:anywhere;border-left:3px solid #21a9df;padding-left:14px}#myTurn{height:105px;font:inherit}#sayHint{display:block}#customField[hidden]{display:none}#chatStart{margin:12px 0}#content label select{max-width:100%}</style>
 
 <header><nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21"/></svg><strong aria-label="Language Learning Revolution"><span>Language Learning Revolution</span><abbr title="Language Learning Revolution">LLR</abbr></strong><select id="lang" aria-label="Idioma"></select><button id="theme" aria-label="Cambiar tema"></button></nav></header>
 <main><div class="cloudRow"><span id="cloudLabel" role="status">Cuaderno local</span><button id="account">Ingresar</button></div><section><div><small id="level"></small><h1 id="hello"></h1><button class="primary" id="add">＋　Importar lección</button></div>
@@ -132,7 +132,7 @@ dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage
 </section>
 <div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button><button id="shelfBtn" aria-pressed="false">Biblioteca</button><button id="moreBtn" aria-pressed="false">Más</button></div><div id="shelf" hidden></div><div id="more" hidden></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><button id="routeBtn">🧭 Mi ruta libre · Aprender sin clase</button> <button class="primary" id="daily">⚡ Empezar entrenamiento diario</button><div id="home" class="grid"><article><div class="row"><h2>Historial de lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
 <aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 6.3 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 6.4 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
 <script src="./supabase.js"></script><script>
 const client=window.supabase?.createClient('https://hjgyrwthmhzjcepwqsyb.supabase.co','sb_publishable_Y1J7d_Z2B8fwm5hva4Ra7Q_nlTVba9c',{auth:{detectSessionInUrl:false,flowType:'pkce',storageKey:'llr-auth'}})
@@ -687,7 +687,7 @@ function openAudio(){
  function draw(){
   silence()
   panel.innerHTML=`<article><div class="row"><h2>Entrená el oído</h2><span class="badge">${languages[code][0]}</span></div>
-  <button id="lab" class="primary" style="margin:15px 0">Diálogos A1–C2 y pronunciación</button><div class="switch"><button id="qa" aria-pressed="${!modeAudio}">Preguntas y respuestas</button><button id="stories" aria-pressed="${!!modeAudio}">Comprensión auditiva</button></div><div id="exercise"></div></article>`
+  <button class="primary" id="chatStart" onclick="talkSetup()">🎙 Conversá con Leo</button> <button id="lab"  class="primary" style="margin:15px 0">Diálogos A1–C2 y pronunciación</button><div class="switch"><button id="qa" aria-pressed="${!modeAudio}">Preguntas y respuestas</button><button id="stories" aria-pressed="${!!modeAudio}">Comprensión auditiva</button></div><div id="exercise"></div></article>`
   el('lab').onclick=()=>lab(Math.max(0,bands.indexOf((myRows().filter(l=>l.nivel).at(-1)?.nivel||estimate(lang.value)||'').slice(0,2))))
   el('qa').onclick=()=>{modeAudio=0;round()}
   el('stories').onclick=()=>{modeAudio=1;round()}
@@ -1381,6 +1381,190 @@ function workbook(reading=false){
  el('nextPage').onclick=()=>i+1===chapters.length?contents():page(i+1)
  }
  contents()
+}
+
+const talkBank={"it": [["Ciao! Come stai oggi?", "Che cosa hai fatto stamattina?", "Con chi hai passato il tempo?", "Qual è stato il momento migliore?", "Che cosa farai domani?"], ["Buongiorno! Che cosa desidera da bere?", "Vuole anche qualcosa da mangiare?", "Preferisce stare dentro o fuori?", "Desidera qualcos’altro?", "Come vuole pagare?"], ["Dove vorresti andare in vacanza?", "Come pensi di arrivarci?", "Con chi vorresti partire?", "Che cosa vuoi visitare?", "Che cosa metterai in valigia?"], ["Parliamo di «#». Che cosa ne pensi?", "Quando hai scoperto questo argomento?", "Che cosa ti interessa di più?", "Puoi farmi un esempio?", "Che cosa vorresti imparare ancora?"], ["Mi dispiace. Che cosa è successo?", "Che bello! Cosa ti ha fatto sorridere?", "Come si chiama questa persona?", "Che cosa avete fatto insieme?", "Lo preferisce con o senza latte?", "Naturale o frizzante?", "Che cosa preferisce invece?", "Ti piace viaggiare in aereo?", "Che cosa fai durante il viaggio in treno?", "Come ti senti quando viaggi da solo o da sola?", "Perché è importante per te?", "E se avessi più tempo, cosa cambieresti?", "Quale obiezione potrebbe fare chi non è d’accordo con te?", "Il caffè costa due euro e l’acqua un euro.", "A me piace leggere e scoprire posti nuovi.", "Mi chiamo Leo. E tu?", "Grazie per la chiacchierata!"], ["Oggi mi sento…", "Vorrei…", "Mi piacerebbe andare…", "Secondo me…"]], "fr": [["Salut ! Comment ça va aujourd’hui ?", "Qu’est-ce que tu as fait ce matin ?", "Avec qui as-tu passé du temps ?", "Quel a été le meilleur moment ?", "Qu’est-ce que tu vas faire demain ?"], ["Bonjour ! Que voulez-vous boire ?", "Vous voulez aussi quelque chose à manger ?", "Vous préférez la terrasse ou la salle ?", "Vous désirez autre chose ?", "Comment souhaitez-vous payer ?"], ["Où aimerais-tu partir en vacances ?", "Comment comptes-tu y aller ?", "Avec qui aimerais-tu partir ?", "Qu’est-ce que tu veux visiter ?", "Que vas-tu mettre dans ta valise ?"], ["Parlons de « # ». Qu’en penses-tu ?", "Quand as-tu découvert ce sujet ?", "Qu’est-ce qui t’intéresse le plus ?", "Peux-tu me donner un exemple ?", "Qu’aimerais-tu apprendre de plus ?"], ["Je suis désolé. Que s’est-il passé ?", "Super ! Qu’est-ce qui t’a fait sourire ?", "Comment s’appelle cette personne ?", "Qu’avez-vous fait ensemble ?", "Avec ou sans lait ?", "Plate ou gazeuse ?", "Que préférez-vous à la place ?", "Tu aimes prendre l’avion ?", "Que fais-tu dans le train ?", "Comment te sens-tu quand tu voyages en solo ?", "Pourquoi est-ce important pour toi ?", "Si tu avais plus de temps, que changerais-tu ?", "Que pourrait dire quelqu’un qui n’est pas de ton avis ?", "Le café coûte deux euros et l’eau un euro.", "J’aime lire et découvrir de nouveaux endroits.", "Je m’appelle Léo. Et toi ?", "Merci pour cette conversation !"], ["Aujourd’hui, je me sens…", "Je voudrais…", "J’aimerais aller…", "À mon avis…"]], "en": [["Hi! How are you today?", "What did you do this morning?", "Who did you spend time with?", "What was the best part of your day?", "What are you going to do tomorrow?"], ["Hello! What would you like to drink?", "Would you like something to eat as well?", "Would you rather sit inside or outside?", "Would you like anything else?", "How would you like to pay?"], ["Where would you like to go on holiday?", "How will you get there?", "Who would you like to travel with?", "What would you like to visit?", "What will you pack?"], ["Let’s talk about “#”. What do you think about it?", "When did you first hear about it?", "What interests you most?", "Can you give me an example?", "What else would you like to learn?"], ["I’m sorry to hear that. What happened?", "That’s great! What made you smile?", "What’s that person’s name?", "What did you do together?", "With or without milk?", "Still or sparkling?", "What would you prefer instead?", "Do you like flying?", "What do you do on the train?", "How do you feel when you travel alone?", "Why is that important to you?", "If you had more time, what would you change?", "What might someone who disagrees with you say?", "Coffee is two euros and water is one euro.", "I like reading and exploring new places.", "My name is Leo. What’s yours?", "Thanks for chatting!"], ["Today I feel…", "I’d like…", "I’d love to go to…", "In my opinion…"]], "de": [["Hallo! Wie geht es dir heute?", "Was hast du heute Morgen gemacht?", "Mit wem hast du Zeit verbracht?", "Was war heute besonders schön?", "Was machst du morgen?"], ["Guten Tag! Was möchten Sie trinken?", "Möchten Sie auch etwas essen?", "Möchten Sie drinnen oder draußen sitzen?", "Möchten Sie noch etwas?", "Wie möchten Sie bezahlen?"], ["Wohin möchtest du in den Urlaub fahren?", "Wie kommst du dorthin?", "Mit wem möchtest du reisen?", "Was möchtest du besichtigen?", "Was packst du ein?"], ["Sprechen wir über „#“. Was denkst du darüber?", "Wann hast du zum ersten Mal davon gehört?", "Was interessiert dich am meisten?", "Kannst du mir ein Beispiel geben?", "Was möchtest du noch lernen?"], ["Das tut mir leid. Was ist passiert?", "Wie schön! Was hat dich zum Lächeln gebracht?", "Wie heißt diese Person?", "Was habt ihr zusammen gemacht?", "Mit oder ohne Milch?", "Still oder mit Kohlensäure?", "Was möchten Sie stattdessen?", "Fliegst du gern?", "Was machst du im Zug?", "Wie fühlst du dich, wenn du allein reist?", "Warum ist dir das wichtig?", "Was würdest du ändern, wenn du mehr Zeit hättest?", "Was könnte jemand sagen, der anderer Meinung ist?", "Der Kaffee kostet zwei Euro und das Wasser einen Euro.", "Ich lese gern und entdecke gern neue Orte.", "Ich heiße Leo. Und du?", "Danke für das Gespräch!"], ["Heute fühle ich mich…", "Ich hätte gern…", "Ich möchte nach…", "Meiner Meinung nach…"]], "pt": [["Olá! Como estás hoje?", "O que fizeste esta manhã?", "Com quem passaste o tempo?", "Qual foi o melhor momento do dia?", "O que vais fazer amanhã?"], ["Bom dia! O que deseja beber?", "Também quer comer alguma coisa?", "Prefere ficar dentro ou na esplanada?", "Deseja mais alguma coisa?", "Como quer pagar?"], ["Onde gostarias de passar as férias?", "Como pensas chegar lá?", "Com quem gostarias de viajar?", "O que queres visitar?", "O que vais levar na mala?"], ["Vamos falar sobre «#». O que achas deste tema?", "Quando descobriste este assunto?", "O que mais te interessa?", "Podes dar-me um exemplo?", "O que mais gostarias de aprender?"], ["Lamento. O que aconteceu?", "Que bom! O que te fez sorrir?", "Como se chama essa pessoa?", "O que fizeram em conjunto?", "Com ou sem leite?", "Com ou sem gás?", "O que prefere em vez disso?", "Gostas de viajar de avião?", "O que fazes durante a viagem de comboio?", "Como te sentes quando viajas sem companhia?", "Porque é que isso é importante para ti?", "Se tivesses mais tempo, o que mudarias?", "O que poderia dizer alguém que discorda de ti?", "O café custa dois euros e a água custa um euro.", "Gosto de ler e de descobrir lugares novos.", "Chamo-me Leo. E tu?", "Obrigado pela conversa!"], ["Hoje sinto-me…", "Queria…", "Gostava de ir…", "Na minha opinião…"]]}
+let listeningNow=null,leoSound=null,leoEpoch=0
+function hushLeo(){
+ leoEpoch++
+ if(leoSound){leoSound.pause();leoSound=null}
+ window.speechSynthesis?.cancel()
+}
+function endVoice(){
+ const r=listeningNow;listeningNow=null
+ if(r)try{r.abort()}catch{}
+ hushLeo()
+}
+modal.addEventListener('close',()=>{endVoice();if(!modal.open&&(el('myTurn')||el('copyTalk')||el('chatScene')))content.replaceChildren()})
+window.addEventListener('pagehide',endVoice)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&listeningNow)listeningNow.stop()})
+function talkSetup(){
+ silence();endVoice();releaseMic()
+ const k=lang.value,bank=talkBank[k],extra=bank[4],rows=myRows()
+ const clips=fetch('./leo/'+k+'.json').then(r=>r.json()).catch(()=>null)
+ const lines=bank.slice(0,5).flat()
+ const list=cards(rows).filter(c=>c.kind==='v').sort((a,b)=>priority(b)-priority(a))
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+ const topics=['Mi día','En la cafetería','De viaje','Mi propio tema']
+ const synth=window.speechSynthesis
+ synth?.getVoices()
+ show('Conversá con Leo',`<p>${languages[k][0]} · Cinco turnos guiados. Leo usa palabras clave de tus respuestas para elegir algunas preguntas.</p>
+ <label>Situación<select id="chatScene">${topics.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')}</select></label>
+ <label id="customField" hidden>Tema en el idioma que practicás<input maxlength="70" placeholder="…" id="chatTopic"></label>
+ <label>Dificultad<select id="chatLevel"><option>A1–A2 · Frases breves</option><option>B1–B2 · Explicaciones</option><option>C1–C2 · Argumentación</option></select></label>
+ <label>Palabra que querés usar (opcional)<input id="goalWord" maxlength="45"></label>
+ <p>Podés dictar o escribir. El navegador puede enviar tu voz a su proveedor para transcribirla. LLR registra la práctica, sin guardar tu voz ni el texto de la charla en tu cuenta.</p>
+ <button id="beginTalk" class="primary">Empezar conversación</button>`)
+ el('chatLevel').selectedIndex=Math.floor(currentBand()/2)
+ el('goalWord').value=list[0]?.answer.slice(0,45)||''
+ el('chatTopic').value=rows.at(-1)?.titulo.slice(0,70)||''
+ el('chatScene').onchange=()=>{el('customField').hidden=el('chatScene').value!=='3'}
+ el('beginTalk').onclick=()=>{
+ const scene=+el('chatScene').value,topic=el('chatTopic').value.trim(),goal=el('goalWord').value.trim(),difficulty=el('chatLevel').selectedIndex
+ if(scene===3&&!topic){msg.textContent='Escribí el tema de la charla.';return}
+ const plan=bank[scene].map(q=>q.replace('#',()=>topic))
+ if(difficulty&&scene===1){
+ const complications={it:['Il dolce è finito. Che cosa preferisce invece?','Il conto è sbagliato. Mi spiega il problema?'],fr:['Il ne reste plus de dessert. Que préférez-vous à la place ?','Il y a une erreur sur la note. Pouvez-vous me l’expliquer ?'],en:['We are out of dessert. What would you prefer instead?','There is a mistake on the bill. Can you explain it?'],de:['Der Nachtisch ist aus. Was möchten Sie stattdessen?','Die Rechnung stimmt nicht. Können Sie mir den Fehler erklären?'],pt:['A sobremesa acabou. O que prefere em vez disso?','Há um erro na conta. Pode explicar-me o problema?']}
+ if(synth?.getVoices().some(v=>v.localService&&v.lang.startsWith(k)))plan[3]=complications[k][difficulty-1]
+ }
+ if(difficulty&&scene!==1){plan[3]=extra[10];plan[4]=extra[difficulty+10]}
+ const turns=[],used=new Set()
+ const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+ function reply(text){
+ const a=clean(text)
+ let ix=-1,prefix=''
+ if(/\b(quanto costa|combien|how much|wie viel|wieviel|quanto custa)\b/.test(a)&&scene===1)prefix=extra[13]
+ else if(/\b(e tu|et toi|and you|what about you|und du|e voce)\b/.test(a)&&scene!==1)prefix=extra[14]
+ else if(/come ti chiami|comment tu t appelles|what s your name|wie heisst du|wie heißt du|como te chamas/.test(a.replace('hei t','heisst'))&&scene!==1)ix=15
+ else if(scene===1){
+ if(/\b(no|non|nein|nao|not|kein|keinen|pas)\b/.test(a)&&turns.length===1)ix=6
+ else if(/\b(caffe|cafe|coffee|kaffee|espresso|tea|te|the|tee|cha)\b/.test(a)&&!/(latte|lait|milk|milch|leite)/.test(a))ix=4
+ else if(/\b(acqua|eau|water|wasser|agua)\b/.test(a)&&!/(naturale|frizzante|plate|gazeuse|still|sparkling|gas)/.test(a))ix=5
+ }else if(scene===2){
+ if(/\b(aereo|avion|plane|fly|flugzeug|fliegen|aviao)\b/.test(a))ix=7
+ else if(/\b(treno|train|zug|comboio)\b/.test(a))ix=8
+ else if(/\b(solo|sola|seul|seule|alone|allein|sozinho|sozinha)\b/.test(a))ix=9
+ }else if(scene===0&&turns.length===1){
+ if(/\b(male|triste|mal|bad|sad|traurig|schlecht|not well|nao muito bem|non bene|pas bien)\b/.test(a))ix=0
+ else if(/\b(bene|bien|well|good|happy|gut|bem|feliz)\b/.test(a))ix=1
+ }
+ if(scene!==1&&!prefix&&ix<0&&/\b(amica|amico|ami|amie|friend|freund|freundin|amigo|amiga)\b/.test(a))ix=2
+ if(scene===0&&ix<0&&/\b(amici|amiche|amis|amies|friends|freunden|amigos|amigas)\b/.test(a))ix=3
+ const follow=ix>=0&&!used.has(ix)&&!(difficulty&&turns.length===4)
+ if(follow)used.add(ix)
+ return (prefix+' '+(follow?extra[ix]:plan[turns.length])).trim()
+ }
+ function recap(){
+ endVoice();releaseMic()
+ const text=turns.map(x=>x.a).join(' ')
+ const match=goal&&(' '+clean(text)+' ').includes(' '+clean(goal)+' ')
+ const checks={
+ it:[[/\bho andat[oa]\b/,'Con andare usá essere. Por ejemplo, «sono andata» o «sono andato».'],[/\bho riuscito\b/,'Riuscire se conjuga con essere. Probá «sono riuscita a…» o «sono riuscito a…».'],[/\bno ho\b/,'La negación antes de ho se escribe «non ho».']],
+ fr:[[/\bje suis [0-9]+ ans\b/,'Para la edad se usa avoir. Por ejemplo, «J’ai 20 ans».'],[/\bje va\b/,'Con je, la forma de aller es «je vais».'],[/\bj ai allee?\b/,'Para aller en pasado probá «je suis allé» o «je suis allée».']],
+ en:[[/\bi am agree\b/,'Agree ya es un verbo. Probá «I agree».'],[/\bi have [0-9]+ years\b/,'Si hablás de tu edad, probá «I am 20 years old».']],
+ de:[[/\bich haben\b/,'Con ich se dice «ich habe».'],[/\bich bist\b/,'Con ich se dice «ich bin».']],
+ pt:[[/\beu e um estudante\b/,'Si te presentás, probá «eu sou estudante».'],[/\beu tenho fome muito\b/,'Para enfatizar el hambre se dice «tenho muita fome».']]
+ }
+ const suggestions=checks[k].filter(([pattern])=>turns.some(t=>pattern.test(clean(t.a)))).map(([,tip])=>tip)
+ const model=[
+ ['Hoy, contá cómo te sentís','Oggi mi sento bene perché ho dormito tanto.','Aujourd’hui, je me sens bien parce que j’ai bien dormi.','I feel good today because I slept well.','Heute geht es mir gut, weil ich gut geschlafen habe.','Hoje sinto-me bem porque dormi bem.'],
+ ['Pedí algo y hacé una pregunta','Vorrei un caffè. Quanto costa?','Je voudrais un café. Combien ça coûte ?','I’d like a coffee. How much is it?','Ich hätte gern einen Kaffee. Was kostet er?','Queria um café. Quanto custa?'],
+ ['Explicá cómo viajarías y por qué','Andrei in treno perché è comodo.','Je prendrais le train parce que c’est pratique.','I’d take the train because it’s convenient.','Ich würde mit dem Zug fahren, weil es bequem ist.','Iria de comboio porque é confortável.'],
+ ['Dá tu opinión y justificá tu interés','Mi interessa perché mi aiuta a capire il mondo.','Ça m’intéresse parce que ça m’aide à comprendre le monde.','It interests me because it helps me understand the world.','Das interessiert mich, weil es mir hilft, die Welt zu verstehen.','Interessa-me porque me ajuda a compreender o mundo.']
+ ][scene]
+ const errors=rows.flatMap(l=>l.errores).filter(e=>clean(e.respuesta).length>3&&(' '+clean(text)+' ').includes(' '+clean(e.respuesta)+' ')).slice(-3)
+ const transcript=turns.map(t=>'Leo · '+t.q+'\nYo · '+(t.a||'[sin transcripción]')).join('\n')
+ show('Tu conversación',`<h3>${extra[16]}</h3><p>${turns.length} intervenciones · ${text.trim()?text.trim().split(/\s+/).length:0} palabras en el texto</p>
+ ${goal?'<p>'+ (match?'✓ Usaste':'Para practicar')+' · '+esc(goal)+'</p>':''}
+ ${suggestions.length?'<h3>Revisá estas expresiones</h3>'+suggestions.map(v=>'<p>'+esc(v)+'</p>').join(''):''}
+ <h3>Para practicar en voz alta</h3><p>${model[0]}<br><b>${model[['it','fr','en','de','pt'].indexOf(k)+1]}</b></p>
+ ${errors.map(e=>'<p>Coincidencia con una corrección anterior<br>'+esc(e.respuesta)+' → <b>'+esc(e.correccion)+'</b><br>'+esc(e.explicacion)+'</p>').join('')}
+ <p>La transcripción puede equivocarse. Esta práctica no califica tu pronunciación.</p>
+ <div class="chatLog">${turns.map(t=>'<b>'+esc(t.q)+'</b><p>'+esc(t.a||'Respuesta oral sin texto')+'</p>').join('')}</div>
+ <button id="copyTalk">Copiar para corregir con ChatGPT</button><button id="againTalk" class="primary">Otra charla</button>`)
+ el('againTalk').onclick=talkSetup
+ el('copyTalk').onclick=async()=>{
+ const prompt='Revisá mis respuestas en '+languages[k][0]+'. Explicá en español correcciones, naturalidad y una meta oral. No evalúes pronunciación desde texto.\n'+transcript
+ try{await navigator.clipboard.writeText(prompt);msg.textContent='Copiado. Pegalo en ChatGPT.'}catch{const t=document.createElement('textarea');content.append(t);t.value=prompt;t.select()}
+ }
+ }
+ function turn(q){
+ endVoice();releaseMic()
+ const n=turns.length
+ show('🦁 Leo · '+(n+1)+'/5',`<progress max="5" value="${n+1}"></progress>
+ ${n?'<details><summary>Ver charla anterior</summary><div class="chatLog">'+turns.map(t=>'<b>'+esc(t.q)+'</b><p>'+esc(t.a||'Respuesta oral')+'</p>').join('')+'</div></details>':''}
+ <div class="leoBubble" lang="${k}">${esc(q)}</div>
+ <button id="hearLeo">▶ Repetir</button> <button id="slowLeo">Más lento</button>
+ <small id="sayHint" role="status"></small>
+ <p>${difficulty===0?'Respondé con una frase.':difficulty===1?'Contá algún detalle y explicá por qué.':'Justificá tu respuesta y planteá una alternativa.'} ${goal?'Objetivo · '+esc(goal):''}</p>
+ ${!n?'<details><summary>Ayuda para empezar</summary>'+bank[5][scene]+'</details>':''}
+ <button class="primary" id="talkMic">🎙 Dictar respuesta</button>
+ <p id="dictation" role="status"></p>
+ <textarea id="myTurn" placeholder="Podés escribir o corregir lo que entendió el micrófono…" aria-label="Tu respuesta" maxlength="1000" lang="${k}"></textarea>
+ <details id="localVoice"><summary>Grabar y escucharme sin dictado</summary>${micHTML}<p>La grabación se descarta al avanzar. Para personalizar la próxima pregunta, escribí lo que dijiste.</p></details>
+ <button class="primary" id="sendTurn">${n===4?'Terminar y revisar':'Responder'}</button> ${n?'<button id="finishTalk">Finalizar antes</button>':''}`)
+ const box=el('myTurn'),mic=el('talkMic'),status=el('dictation'),hint=el('sayHint'),send=el('sendTurn')
+ const record=el('recordMe')
+ micControls()
+ async function speak(rate){
+ if(listeningNow||recorder?.state==='recording')return
+ el('yourVoice').pause()
+ hushLeo()
+ const epoch=leoEpoch
+ const voices=synth?.getVoices().filter(v=>v.lang.toLowerCase().split(/[-_]/)[0]===k&&v.localService)
+ const voice=voices?.find(v=>v.lang===locales[k])||voices?.[0]
+ if(!voice||lines.includes(q)||q.startsWith(extra[13])||q.startsWith(extra[14])){
+ const data=await clips
+ if(epoch!==leoEpoch||!box.isConnected||!modal.open)return
+ if(data){
+ const pieces=q.startsWith(extra[13]+' ')?[extra[13],q.slice(extra[13].length+1)]:q.startsWith(extra[14]+' ')?[extra[14],q.slice(extra[14].length+1)]:[q]
+ function playNext(){
+ if(epoch!==leoEpoch||!pieces.length)return
+ const index=lines.indexOf(pieces.shift())
+ const a=leoSound=new Audio('data:audio/mpeg;base64,'+data[index<0?15:index])
+ a.playbackRate=rate;a.onended=playNext
+ hint.textContent=''
+ a.play().catch(()=>{if(epoch===leoEpoch)hint.textContent='Tocá Repetir para escuchar la pregunta.'})
+ }
+ playNext();return
+ }
+ if(!voice){hint.textContent='Abrí LLR con conexión para descargar las voces.';return}
+ }
+ synth.cancel()
+ const u=new SpeechSynthesisUtterance(q);u.voice=voice;u.lang=voice.lang;u.rate=rate
+ hint.textContent='';u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))hint.textContent='No se pudo reproducir. Probá otra vez.'}
+ synth.speak(u)
+ }
+ record.addEventListener('click',()=>{hushLeo();el('yourVoice').pause()},true)
+ el('hearLeo').onclick=()=>speak(.95);el('slowLeo').onclick=()=>speak(.73)
+ if(!Speech){mic.disabled=true;status.textContent='Este navegador no admite dictado. Podés grabarte acá abajo o usar el micrófono del teclado.'}
+ mic.onclick=()=>{
+ if(listeningNow){listeningNow.stop();return}
+ if(record.disabled||recorder?.state==='recording'){status.textContent='Primero detené la grabación.';return}
+ hushLeo();el('yourVoice').pause()
+ const r=new Speech(),base=box.value.trim()
+ listeningNow=r;r.lang=locales[k];r.continuous=true;r.interimResults=true
+ function reset(){if(r!==listeningNow)return;listeningNow=null;mic.textContent='🎙 Dictar respuesta';box.readOnly=false;record.disabled=false;send.disabled=false}
+ r.onresult=e=>{if(r===listeningNow)box.value=[base,...Array.from(e.results,x=>x[0].transcript.trim())].join(' ').trim().slice(0,1000)}
+ r.onerror=e=>{if(r!==listeningNow)return;status.textContent=e.error==='not-allowed'?'Permití el micrófono en el navegador o escribí tu respuesta.':'No se pudo dictar. Revisá tu conexión o usá la grabación local.';reset()}
+ r.onend=()=>{if(r!==listeningNow)return;reset();status.textContent=box.value?'Revisá el texto y tocá el botón para avanzar.':'No detecté palabras. Probá otra vez.'}
+ try{status.textContent='Escuchando… Tocá Detener cuando termines.';mic.textContent='■ Detener';box.readOnly=true;record.disabled=true;send.disabled=true;r.start()}catch{reset();status.textContent='Dictado no disponible. Podés escribir.'}
+ }
+ if(n)el('finishTalk').onclick=recap
+ send.onclick=async()=>{
+ if(record.disabled||recorder?.state==='recording'){status.textContent='Detené la grabación antes de avanzar.';return}
+ const a=box.value.trim()
+ if(!a&&!tape){status.textContent='Dictá, grabá o escribí tu respuesta.';return}
+ send.disabled=true;endVoice();releaseMic()
+ turns.push({q,a})
+ await logActivity('conversación',null)
+ if(!send.isConnected||!modal.open)return
+ if(turns.length===5)recap();else turn(reply(a))
+ }
+ speak(.95)
+ }
+ turn(plan[0])
+ }
 }
 
 </script></html>
