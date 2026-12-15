@@ -87,7 +87,7 @@ main>.switch{display:grid;grid-template-columns:repeat(6,1fr)}
 dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage{display:block;margin-bottom:8px}
 .pathway{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:18px 0}.pathway b{background:var(--soft);padding:10px;border-radius:50%;font-size:13px}.pathway .now{background:#74df32;color:#124110;box-shadow:0 4px #48aa15}.spark{position:absolute;top:0;width:8px;height:14px;pointer-events:none}
 #daily{margin:14px auto 24px;width:100%;max-width:520px}#more h3{margin:18px 0 8px}#more .grid{align-items:start}
-#routeBtn{margin-top:14px;color:var(--green);max-width:100%}#options button{margin:5px 3px}#puzzle{font-size:19px;margin:12px 0}#options input{width:100%}.bookCover{padding:22px;background:linear-gradient(120deg,#143b65,#116765);border-left:9px solid #ffbd43;color:white;border-radius:6px 18px 18px 6px}.bookCover h2{font:700 31px Georgia,serif;color:white;margin:15px 0}.bookLine{border-bottom:1px solid #90a5ba66;padding:12px 0;line-height:1.9}.bookLine label{display:inline;font-size:17px}.bookLine input{display:inline-block;width:9em;max-width:100%;font-size:16px;padding:7px;margin:3px;border-radius:8px}.bookLine[data-result=yes] input{border-color:#43ac48}.bookLine[data-result=no] input{border-color:#ef874b}.bookLine div{font-size:14px;font-weight:bold}#bookOpen{margin-bottom:16px;width:100%}#content a{color:inherit;text-decoration:underline}#readBook{width:100%;margin-bottom:14px}.passage{background:#fff6dc;color:#382c24;border-left:5px solid #eeab39;border-radius:10px;font:19px/1.65 Georgia,serif;padding:16px;overflow-wrap:anywhere}.bookLine label{overflow-wrap:anywhere}.leoBubble{background:#14456b;color:white;padding:18px;border-radius:18px 18px 18px 3px;margin:14px 0;font-size:1.25rem;line-height:1.5;overflow-wrap:anywhere}.chatLog{overflow-wrap:anywhere;border-left:3px solid #21a9df;padding-left:14px}#myTurn{height:105px;font:inherit}#sayHint{display:block}#customField[hidden]{display:none}#chatStart{margin:12px 0}#content label select{max-width:100%}</style>
+#routeBtn{margin-top:14px;color:var(--green);max-width:100%}#options button{margin:5px 3px}#puzzle{font-size:19px;margin:12px 0}#options input{width:100%}.bookCover{padding:22px;background:linear-gradient(120deg,#143b65,#116765);border-left:9px solid #ffbd43;color:white;border-radius:6px 18px 18px 6px}.bookCover h2{font:700 31px Georgia,serif;color:white;margin:15px 0}.bookLine{border-bottom:1px solid #90a5ba66;padding:12px 0;line-height:1.9}.bookLine label{display:inline;font-size:17px}.bookLine input{display:inline-block;width:9em;max-width:100%;font-size:16px;padding:7px;margin:3px;border-radius:8px}.bookLine[data-result=yes] input{border-color:#43ac48}.bookLine[data-result=no] input{border-color:#ef874b}.bookLine div{font-size:14px;font-weight:bold}#bookOpen{margin-bottom:16px;width:100%}#content a{color:inherit;text-decoration:underline}#readBook{width:100%;margin-bottom:14px}.passage{background:#fff6dc;color:#382c24;border-left:5px solid #eeab39;border-radius:10px;font:19px/1.65 Georgia,serif;padding:16px;overflow-wrap:anywhere}.bookLine label{overflow-wrap:anywhere}.leoBubble{background:#14456b;color:white;padding:18px;border-radius:18px 18px 18px 3px;margin:14px 0;font-size:1.25rem;line-height:1.5;overflow-wrap:anywhere}.chatLog{overflow-wrap:anywhere;border-left:3px solid #21a9df;padding-left:14px}#myTurn{height:105px;font:inherit}#sayHint{display:block}#customField[hidden]{display:none}#chatStart{margin:12px 0}#content label select{max-width:100%}</style><link rel="stylesheet" href="./studio.css">
 
 <header><nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21"/></svg><strong aria-label="Language Learning Revolution"><span>Language Learning Revolution</span><abbr title="Language Learning Revolution">LLR</abbr></strong><select id="lang" aria-label="Idioma"></select><button id="theme" aria-label="Cambiar tema"></button></nav></header>
 <main><div class="cloudRow"><span id="cloudLabel" role="status">Cuaderno local</span><button id="account">Ingresar</button></div><section><div><small id="level"></small><h1 id="hello"></h1><button class="primary" id="add">＋　Importar lección</button></div>
@@ -130,9 +130,9 @@ dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage
 <g fill="#ffbd43"><rect x="187" y="214" width="37" height="32" rx="13"/><rect x="313" y="214" width="37" height="32" rx="13"/></g>
 <g id="extraLion"></g></g></svg>
 </section>
-<div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button><button id="shelfBtn" aria-pressed="false">Biblioteca</button><button id="moreBtn" aria-pressed="false">Más</button></div><div id="shelf" hidden></div><div id="more" hidden></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><button id="routeBtn">🧭 Mi ruta libre · Aprender sin clase</button> <button class="primary" id="daily">⚡ Empezar entrenamiento diario</button><div id="home" class="grid"><article><div class="row"><h2>Historial de lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
+<div id="hub" hidden></div><div id="todayPlan"></div><div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button><button id="shelfBtn" aria-pressed="false">Biblioteca</button><button id="moreBtn" aria-pressed="false">Más</button></div><div id="shelf" hidden></div><div id="more" hidden></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><button id="routeBtn">🧭 Mi ruta libre · Aprender sin clase</button> <button class="primary" id="daily">⚡ Empezar entrenamiento diario</button><div id="home" class="grid"><article><div class="row"><h2>Historial de lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
 <aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 6.4 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 8.0 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
 <script src="./supabase.js"></script><script>
 const client=window.supabase?.createClient('https://hjgyrwthmhzjcepwqsyb.supabase.co','sb_publishable_Y1J7d_Z2B8fwm5hva4Ra7Q_nlTVba9c',{auth:{detectSessionInUrl:false,flowType:'pkce',storageKey:'llr-auth'}})
@@ -311,14 +311,14 @@ const tx=db.transaction(['lessons','reviews','notes'])
 const n=tx.objectStore('notes').getAll(),r=tx.objectStore('lessons').getAll(),v=tx.objectStore('reviews').getAll()
 tx.oncomplete=()=>{notes=new Map(n.result.map(x=>[x.code,x]));storedLessons=r.result;all=storedLessons.filter(x=>!x.deleted);reviews=new Map(v.result.map(x=>[x.id,x]));const firstLoad=!ready;ready=true;render();if(firstLoad)syncCloud()}}
 lang.value=localStorage.language||'it'
-lang.onchange=()=>{localStorage.language=lang.value;render()}
+lang.onchange=()=>{localStorage.language=lang.value;if(!el('hub').hidden)return studioNav(+document.body.dataset.area);render()}
 function render(){
  document.body.dataset.scene=lang.value
 const rows=all.filter(l=>l.idioma===lang.value).sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.numero-a.numero)
 const [name,greet,start]=languages[lang.value]
 const currentLevel=rows.find(l=>l.fecha<=iso(day())&&l.nivel)?.nivel||estimate(lang.value);level.textContent=name+(currentLevel?'　·　'+currentLevel:'')
 hello.textContent=greet+(profile().name?', '+profile().name:'')+'!'
-styleLion();practiceHome();dashboard(rows);count.textContent=rows.length
+styleLion();window.refreshStudio?.();practiceHome();dashboard(rows);count.textContent=rows.length
 list.replaceChildren()
 if(!rows.length)list.innerHTML='<div class="empty">'+icon('book')+'<h3>Tu cuaderno está en blanco</h3><p>Importá tu primera clase para ver acá tus notas y correcciones.</p><button class="link" onclick="closing()">Cómo cerrar una clase　→</button></div>'
 for(const l of rows){let b=document.createElement('button');b.className='item';b.innerHTML=item('book',l.numero+' · '+l.titulo,l.fecha.split('-').reverse().join('/')+' · '+l.errores.length+' correcciones');b.onclick=()=>detail(l);list.append(b)}}
@@ -435,6 +435,8 @@ upload.onchange=async()=>{try{const data=JSON.parse(await upload.files[0].text()
 const el=id=>document.getElementById(id)
 let offset=0,skill=''
 function tab(progress){
+ el('hub').hidden=true
+ document.body.dataset.view=progress?'stats':'home'
  window.speechSynthesis?.cancel()
  for(const id of ['shelf','more']){el(id).hidden=true;el(id+'Btn').setAttribute('aria-pressed',false)}
  silence();el('listening').hidden=true;el('soundTab').setAttribute('aria-pressed',false)
@@ -446,7 +448,7 @@ function tab(progress){
 }
 el('journal').onclick=()=>tab(false)
 el('progressBtn').onclick=()=>tab(true)
-lang.onchange=()=>{localStorage.language=lang.value;!el('shelf').hidden?library():!el('more').hidden?morePage():!el('listening').hidden?openAudio():el('practice').hidden?tab(!el('stats').hidden):openPractice()}
+lang.onchange=()=>{localStorage.language=lang.value;if(!el('hub').hidden)return studioNav(+document.body.dataset.area);!el('shelf').hidden?library():!el('more').hidden?morePage():!el('listening').hidden?openAudio():el('practice').hidden?tab(!el('stats').hidden):openPractice()}
 function day(d=new Date()){
  return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000
 }
@@ -547,7 +549,7 @@ function validReview(r){
  return r&&str(r.id)&&Number.isInteger(r.step)&&r.step>=0&&r.step<=intervals.length&&Number.isSafeInteger(r.due)&&r.due>=0&&r.due<8640000000000000&&Number.isSafeInteger(r.updated)&&r.updated>0&&Number.isSafeInteger(r.misses)&&r.misses>=0
 }
 function practiceHome(){
- const deck=cards(all.filter(l=>l.idioma===lang.value&&l.fecha<=iso(day())))
+ const deck=window.allCards?.()||cards(myRows())
  const due=c=>reviews.get(c.id)?.due||0
  const pending=deck.filter(c=>due(c)<=Date.now()).sort((a,b)=>priority(b)-priority(a))
  const future=deck.map(due).filter(n=>n>Date.now()).sort((a,b)=>a-b)
@@ -687,7 +689,7 @@ function openAudio(){
  function draw(){
   silence()
   panel.innerHTML=`<article><div class="row"><h2>Entrená el oído</h2><span class="badge">${languages[code][0]}</span></div>
-  <button class="primary" id="chatStart" onclick="talkSetup()">🎙 Conversá con Leo</button> <button id="lab"  class="primary" style="margin:15px 0">Diálogos A1–C2 y pronunciación</button><div class="switch"><button id="qa" aria-pressed="${!modeAudio}">Preguntas y respuestas</button><button id="stories" aria-pressed="${!!modeAudio}">Comprensión auditiva</button></div><div id="exercise"></div></article>`
+  <button onclick="pronunciation8()">🎤 Practicar claridad</button> <button onclick="localCoach()">✨ Charla libre con IA</button> <button class="primary" id="chatStart" onclick="talkSetup()">🎙 Conversá con Leo</button> <button id="lab"  class="primary" style="margin:15px 0">Diálogos A1–C2 y pronunciación</button><div class="switch"><button id="qa" aria-pressed="${!modeAudio}">Preguntas y respuestas</button><button id="stories" aria-pressed="${!!modeAudio}">Comprensión auditiva</button></div><div id="exercise"></div></article>`
   el('lab').onclick=()=>lab(Math.max(0,bands.indexOf((myRows().filter(l=>l.nivel).at(-1)?.nivel||estimate(lang.value)||'').slice(0,2))))
   el('qa').onclick=()=>{modeAudio=0;round()}
   el('stories').onclick=()=>{modeAudio=1;round()}
@@ -787,7 +789,7 @@ function errorState(c){
 function speakWord(word){
  const synth=window.speechSynthesis
  const voice=synth?.getVoices().filter(v=>v.lang.toLowerCase().startsWith(lang.value)).sort((a,b)=>Number(b.localService)-Number(a.localService))[0]
- const warn=()=>el('voiceHint').textContent='Instalá la voz del idioma en el dispositivo para escuchar las palabras.'
+ const warn=()=>{if(el("voiceHint"))el("voiceHint").textContent='Instalá la voz del idioma en el dispositivo para escuchar las palabras.'}
  if(!voice)return warn()
  synth.cancel();const u=new SpeechSynthesisUtterance(word);u.voice=voice;u.lang=voice.lang;u.rate=.88;u.onerror=warn;synth.speak(u)
 }
@@ -795,18 +797,18 @@ function library(){
  window.speechSynthesis?.getVoices()
  tab(false);el('journal').setAttribute('aria-pressed',false);el('home').hidden=true
  el('shelfBtn').setAttribute('aria-pressed',true);el('shelf').hidden=false
- const rows=myRows(),deck=cards(rows)
+ const rows=myRows(),deck=allCards()
  const grammar=[]
  for(const l of rows){
   const rules=l.original?.reglas??l.original?.reglas_gramaticales
   if(Array.isArray(rules))for(const g of rules)if(g)grammar.push([g.tema||'Regla',g.explicacion||String(g),g.ejemplo||'',l.numero])
   for(const e of l.errores)if(e.seccion==='gramatica'||/verbo|conjug|auxiliar|preposici|gram|artículo|concordancia|pronombre/i.test(e.categoria))grammar.push([e.categoria,e.explicacion,e.correccion,l.numero])
  }
- el('shelf').innerHTML=`<article><div class="row"><h2>Biblioteca</h2><button id="diagnose">Diagnóstico · 12 preguntas</button></div>
+ el('shelf').innerHTML=`<article><div class="row wrap"><h2>Biblioteca</h2><button id="diagnose">Diagnóstico · 12 preguntas</button></div>
  <p>${estimate(lang.value)?'Diagnóstico escrito · '+esc(estimate(lang.value)):'Podés estimar tu nivel inicial antes de la primera clase.'}</p>
  ${studyBooks[lang.value]?'<button class="primary" id="bookOpen" onclick="workbook()">📚 Libro de actividades · '+(lang.value==='it'?'Piacere!':'Français Interactif')+'</button>':''}
  ${studyBooks[lang.value]?'<button id="readBook" onclick="workbook(true)">📖 Lectura guiada · '+(lang.value==='it'?'Pinocchio':'Le tour du monde')+'</button>':''}
- <div class="switch"><button>Diccionario</button><button>Gramática</button><button>Errores</button></div>
+ <button class="item" onclick="readingRoom()">📚 Mis PDF, EPUB y lecturas</button><div class="switch"><button>Diccionario</button><button>Gramática</button><button>Errores</button></div>
  <div class="row"><input type="search" id="lookup" placeholder="Buscar en tus clases" aria-label="Buscar"><select id="kindFilter" aria-label="Estado"></select></div>
  <p id="voiceHint" role="status"></p><div id="found"></div></article>`
  el('diagnose').onclick=()=>placement()
@@ -952,7 +954,7 @@ function wallet(){
  const weeks=new Map()
  for(const d of days.keys()){const start=Date.parse(d)/86400000-(new Date(d).getUTCDay()+6)%7;weeks.set(start,(weeks.get(start)||0)+1)}
  const wins=[...weeks.values()].filter(x=>x>=3).length
- const coins=prizes().bonus+a.length+myRows().length*5+daily*5+wins*10
+ const coins=(window.studioBonus?.()||0)+prizes().bonus+a.length+myRows().length*5+daily*5+wins*10
  const spent=[...reviews.values()].filter(r=>r.id.startsWith('@'+lang.value+'/buy/')&&r.value?.paid).reduce((v,r)=>v+Number(r.value.paid),0)
  return {n,week,balance:coins-spent,xp:a.length*2+myRows().length*20}
 }
@@ -969,7 +971,7 @@ function morePage(){
  tab(false);el('home').hidden=true;el('journal').setAttribute('aria-pressed',false)
  el('moreBtn').setAttribute('aria-pressed',true);el('more').hidden=false
  const {n,week,balance,xp}=wallet()
- const stage=xp>=100?'Mentor':xp>=20?'Explorador':'Aprendiz'
+ const stage=xp>=600?'Leyenda':xp>=300?'Guía':xp>=100?'Mentor':xp>=20?'Explorador':'Aprendiz'
  const current=myRows().filter(l=>l.nivel).at(-1)?.nivel||estimate(lang.value)
  el('more').innerHTML=`<div class="grid"><article><div class="row wrap"><h2>Misiones</h2><span class="badge">🪙 ${balance} monedas</span></div>
  <h3>${motto[lang.value]}</h3><p>🦁 ${stage} · ${xp} XP · Estrella blanca a los 20 XP y dorada a los 100.</p>
@@ -979,7 +981,7 @@ function morePage(){
  <b>Esta semana · ${week}/3 días de práctica</b><progress max="3" value="${week}"></progress>
  <p>Una moneda y 2 XP por ejercicio. Ganás 5 monedas extra por la misión diaria y 10 por la semanal.</p>
  <div class="stack"><button class="primary" id="workout">Empezar entrenamiento</button><button id="speed">Contrarreloj · 60 segundos</button></div>
- <h3>Misiones extra</h3>${prizes().html}<button onclick="journey()">Mi ruta libre</button><h3>Accesorios y racha</h3><div id="store" class="stack"></div></article>
+ <h3>Misiones extra</h3>${prizes().html}<button onclick="journey()">Mi ruta libre</button><button onclick="wardrobe()">Mi león y su habitación</button><h3>Accesorios y racha</h3><div id="store" class="stack"></div></article>
  <aside><h2>Herramientas</h2><div class="stack" id="toolsExtra"></div></aside></div>`
  el('workout').onclick=dailyRun;el('speed').onclick=sprint
  const previous=iso(day()-1),shield='shield-'+previous
@@ -996,7 +998,7 @@ function morePage(){
  }
 }
 el('moreBtn').onclick=morePage
-function celebrate(){
+function celebrate(){document.body.classList.add('hooray');setTimeout(()=>document.body.classList.remove('hooray'),1800);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
  for(let i=0;i<22;i++){
   const x=document.createElement('i');x.className='spark';x.style.left=Math.random()*95+'%';x.style.background=['#00abe5','#ffb61a','#7ac933','#ff526a'][i%4];modal.append(x)
@@ -1171,7 +1173,7 @@ function deleteAccount(){
  if(user?.id!==owner)throw Error()
  const {data,error}=await client.functions.invoke('delete-llr-account',{body:{password:el('deletePassword').value,confirm:'ELIMINAR'}})
  if(error||!data?.ok)throw Error()
- const name=db.name;db.close();const req=indexedDB.deleteDatabase(name)
+ const name=db.name;db.close();localBooks.then(b=>{b.close();indexedDB.deleteDatabase(b.name)});const req=indexedDB.deleteDatabase(name)
  req.onblocked=()=>alert('Cerrá otras pestañas de LLR para borrar la copia local.')
  req.onsuccess=req.onerror=()=>{for(const key of ['llr-auth','llr-email','llr-reset'])localStorage.removeItem(key);setUser('')}
  }catch{msg.textContent='No se pudo confirmar la eliminación. Revisá tu sesión, contraseña y conexión.';e.target.disabled=false}
@@ -1472,7 +1474,7 @@ function talkSetup(){
  ['Explicá cómo viajarías y por qué','Andrei in treno perché è comodo.','Je prendrais le train parce que c’est pratique.','I’d take the train because it’s convenient.','Ich würde mit dem Zug fahren, weil es bequem ist.','Iria de comboio porque é confortável.'],
  ['Dá tu opinión y justificá tu interés','Mi interessa perché mi aiuta a capire il mondo.','Ça m’intéresse parce que ça m’aide à comprendre le monde.','It interests me because it helps me understand the world.','Das interessiert mich, weil es mir hilft, die Welt zu verstehen.','Interessa-me porque me ajuda a compreender o mundo.']
  ][scene]
- const errors=rows.flatMap(l=>l.errores).filter(e=>clean(e.respuesta).length>3&&(' '+clean(text)+' ').includes(' '+clean(e.respuesta)+' ')).slice(-3)
+ if(match&&turns.length)remember("spokenGoals",Number(meta("spokenGoals")||0)+1,k);const errors=rows.flatMap(l=>l.errores).filter(e=>clean(e.respuesta).length>3&&(' '+clean(text)+' ').includes(' '+clean(e.respuesta)+' ')).slice(-3)
  const transcript=turns.map(t=>'Leo · '+t.q+'\nYo · '+(t.a||'[sin transcripción]')).join('\n')
  show('Tu conversación',`<h3>${extra[16]}</h3><p>${turns.length} intervenciones · ${text.trim()?text.trim().split(/\s+/).length:0} palabras en el texto</p>
  ${goal?'<p>'+ (match?'✓ Usaste':'Para practicar')+' · '+esc(goal)+'</p>':''}
@@ -1567,4 +1569,4 @@ function talkSetup(){
  }
 }
 
-</script></html>
+</script><script src="./courses.js"></script><script src="./studio.js"></script><script src="./classics.js"></script><script src="./reader.js"></script><script src="./coach.js"></script></html>

@@ -1,14 +1,15 @@
-const cacheName='llr-app-v6-4'
+const cacheName='llr-app-v8-0'
 const url=path=>new URL(path,self.registration.scope).href
 const home=url('./')
-const assets=['./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
+const assets=['./classics.js','./studio.css','./studio.js','./courses.js','./reader.js','./coach.js','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs','./vendor/zip.js','./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
+for(const k of ["it","fr","en","de","pt"])assets.push(url("./immersion/"+k+".mp4"),url("./immersion/"+k+".mp3"))
 for(const code of ["it","fr","en","de","pt"])assets.push(url("./leo/"+code+".json"))
 for(const code of ['it','fr','en','de','pt'])for(let n=0;n<8;n++)assets.push(url('./audio/'+code+n+'.mp3'))
 for(const code of ["it","fr","en","de","pt"])for(let n=0;n<6;n++)assets.push(url("./talk/"+code+n+".mp3"))
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
  await Promise.all([home,...assets].map(async path=>{
-  const response=await fetch(path+'?v=64',{cache:'no-store'})
+  const response=await fetch(path+'?v=80',{cache:'no-store'})
   if(!response.ok)throw Error('Offline file missing')
   await cache.put(path,response)
  }))
@@ -24,7 +25,7 @@ self.addEventListener('fetch',event=>{
  const path=new URL(request.url)
  path.search=''
  const page=path.href===home||path.href===url('./index.html')
- if(!page&&!assets.includes(path.href))return
+ if(!page&&!assets.includes(path.href)&&path.href!==url('./vendor/webllm.mjs'))return
  event.respondWith((async()=>{
   const cache=await caches.open(cacheName)
   const key=page?home:path.href

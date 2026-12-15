@@ -1,0 +1,38 @@
+body{padding-bottom:calc(105px + env(safe-area-inset-bottom));--green:#006b74;--soft:#e2f6f3;--bg:#f4f8fa}
+body.dark{--green:#74ece0;--soft:#17434d}
+#dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,820px);background:var(--paper);display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);box-shadow:0 -5px 25px #12345615;padding:6px 3px calc(7px + env(safe-area-inset-bottom));z-index:10;border-radius:20px 20px 0 0}
+#dock button{display:grid;justify-items:center;align-content:center;min-width:0;gap:4px;background:transparent;border:0;box-shadow:none;padding:7px 0;font-size:clamp(9px,2.7vw,13px);font-weight:750;text-transform:none;letter-spacing:0;border-radius:15px}
+#dock button[aria-current=page]{color:var(--green);background:var(--soft)}
+#dock svg{width:25px;height:25px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+main>.switch{display:grid;grid-template-columns:repeat(3,1fr);max-width:650px;margin:18px auto}
+main>.switch button:nth-child(n+4),body:has(#home[hidden]) :is(#todayPlan,#daily,#routeBtn,main>section),body:has(#hub:not([hidden]),#shelf:not([hidden]),#listening:not([hidden]),#more:not([hidden])) main>.switch{display:none}
+#todayPlan article{background:var(--paper);border-radius:22px;padding:20px;margin:20px 0}
+#studioTiles,.tileList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:14px;margin:18px 0}
+.tileList button,#studioTiles button{padding:18px;text-align:left;display:block;border:2px solid var(--line);box-shadow:0 4px var(--line);text-transform:none;font-size:17px;letter-spacing:0;border-radius:19px;background:var(--paper);white-space:normal}
+.tileList button small,#studioTiles button small{display:block;margin:6px 0;font-weight:500;line-height:1.4}
+.tileList button:hover,#studioTiles button:hover{border-color:var(--green)}
+.tileList button:disabled{opacity:.65}
+#hub h2{margin:24px 0 8px;font-size:28px}
+#hub .iconTile{font-size:30px;display:block;margin-bottom:12px}
+#hub[hidden],#home[hidden]{display:none}
+#daily,#routeBtn{max-width:100%;margin:8px 0;width:100%}
+#daily{margin-bottom:24px}
+#studioTiles,.tileList,#hub,#shelf:not([hidden]),#listening:not([hidden]){animation:arrive .23s ease-out}
+@keyframes arrive{from{opacity:.4;transform:translateY(5px)}}
+#room{background:linear-gradient(#ffebbc 0 74%,#e29d5a 74%);border-radius:20px;text-align:center;overflow:hidden;color:#263e55;min-height:180px}
+#room svg{display:block;height:180px;width:100%}
+#room.night{background:linear-gradient(#27436c 0 74%,#70566b 74%);color:white}
+#room .decor{font-size:36px;letter-spacing:10px}
+@keyframes hopLeo{50%{translate:0 -11px}}
+.hooray #lion,.saying #lion{animation:hopLeo .55s infinite}
+.tilesGame{display:grid;grid-template-columns:repeat(var(--size,4),1fr);gap:4px;margin:14px 0}
+.tilesGame button,.tilesGame input{min-width:0;padding:2px;width:100%;margin:0;text-align:center;aspect-ratio:1;box-shadow:none;font-size:clamp(11px,3vw,16px);border-radius:7px;text-transform:none}
+.tilesGame .picked,.tilesGame .won{background:#9deb72;color:#123b38}
+#passage8{font:20px/1.8 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#passage8 button{display:inline;color:inherit;font:inherit;text-transform:none;padding:0;letter-spacing:0;margin:0;background:none;border:none;box-shadow:none}
+#passage8 button.marked{background:#ffdc75;color:#1b3444}
+#room #lion{transform:none}
+dialog{max-height:90dvh}
+#personalNote,#freeAnswer{font:inherit;height:90px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#chat8{max-height:36dvh;overflow:auto}#chat8 .leoBubble{font-size:16px}#options8 button{overflow-wrap:anywhere}

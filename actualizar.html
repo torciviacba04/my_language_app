@@ -10,7 +10,7 @@ async function upgrade(){
   await reg.update()
   const worker=reg.installing||reg.waiting||reg.active
   if(worker&&worker.state!=='activated')await new Promise((resolve,reject)=>{
-   const timer=setTimeout(reject,20000)
+   const timer=setTimeout(reject,90000)
    worker.onstatechange=()=>{
     if(worker.state==='activated'){clearTimeout(timer);resolve()}
     if(worker.state==='redundant'){clearTimeout(timer);reject()}
