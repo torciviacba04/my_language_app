@@ -52,3 +52,11 @@ dialog{max-height:90dvh}
 #room.lit #obj-lamp span{filter:drop-shadow(0 0 12px gold)}
 #instrument button{padding:9px;margin:3px;min-height:44px}
 #instrument button:active{background:#ffcb76;color:#173e37}
+#profileFields,#profileFields label{display:grid;gap:8px;min-width:0}
+#profileFields{gap:16px;margin:20px 0}
+#profileFields :is(input,textarea,select){display:block;box-sizing:border-box;width:100%;min-width:0;margin:0}
+#profileFields textarea{min-height:100px;resize:vertical}
+#profileFields .privacyRow{grid-template-columns:22px 1fr;align-items:start}
+#profileFields #limited{width:20px;height:20px;min-height:0}
+#translationInfo{line-height:1.45}
+#content:has(#profileFields)>label{display:grid;gap:8px;margin:14px 0} #content:has(#profileFields)>label input{width:100%;box-sizing:border-box;min-width:0}

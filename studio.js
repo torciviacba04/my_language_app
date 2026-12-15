@@ -272,12 +272,12 @@ function academy(){
  makeTiles(el('course8'),course.map(([title,rule,...q],i)=>{
  const key='course/'+i,passed=meta(key),open=passed||i<=currentBand()||meta('course/'+(i-1))
  return [bands[i]+' · '+title,passed?'🏅 Aprobada':open?'Teoría y práctica':'🔒 Completá la unidad anterior',!open?null:()=>{
- show(bands[i]+' · '+title,'<p>'+esc(rule)+'</p><h3>Ejemplo</h3><p>'+esc(q[0].replace('___',q[1]))+'</p><button id="practice8">Práctica</button> <button id="exam8" class="primary">Prueba de unidad</button>')
+ show(bands[i]+' · '+title,'<p data-explain>'+esc(rule)+'</p><h3>Ejemplo</h3><p>'+esc(q[0].replace('___',q[1]))+'</p><button id="practice8">Práctica</button> <button id="exam8" class="primary">Prueba de unidad</button>')
  const unit=[q.slice(0,4),q.slice(4)],test=exams[k].slice(2*i,2*i+2)
  el('practice8').onclick=()=>quiz8(title,unit,()=>academy())
  el('exam8').onclick=()=>quiz8(title,shuffled([...unit,...test]),async hits=>{
  if(hits>=3)await remember(key,true,k)
- show(hits+'/4 · '+(hits>=3?'Unidad aprobada':'Seguí practicando'),'<p>'+esc(rule)+'</p><button onclick="academy()">Ver unidades</button>');if(hits>=3)celebrate()
+ show(hits+'/4 · '+(hits>=3?'Unidad aprobada':'Seguí practicando'),'<p data-explain>'+esc(rule)+'</p><button onclick="academy()">Ver unidades</button>');if(hits>=3)celebrate()
  })
  }]
  }))
@@ -301,7 +301,7 @@ function passport(){
  makeTiles(el('stamps'),route.map(([name,place],i)=>[(won(i)?'✓ ':'')+name,place+' · '+count(i)+'/4',()=>visit(i)]))
  function visit(i){
  const [name,place,fact,line,a,b]=route[i]
- show(name+' · '+place,'<button id="backMap">← Mapa</button><p>'+esc(fact)+'</p><div class="leoBubble">'+esc(line)+'</div><button id="hearCity">Escuchar</button><p id="voiceHint"></p><p>'+count(i)+'/4 actividades · '+(won(i)?'Sello ganado':'Acertá las cuatro para ganar el sello')+'</p><div id="stepsCity" class="tileList"></div><button id="sayCity">Conversar sobre '+esc(name)+'</button>')
+ show(name+' · '+place,'<button id="backMap">← Mapa</button><p data-explain>'+esc(fact)+'</p><div class="leoBubble">'+esc(line)+'</div><button id="hearCity">Escuchar</button><p id="voiceHint"></p><p>'+count(i)+'/4 actividades · '+(won(i)?'Sello ganado':'Acertá las cuatro para ganar el sello')+'</p><div id="stepsCity" class="tileList"></div><button id="sayCity">Conversar sobre '+esc(name)+'</button>')
  el('backMap').onclick=passport
  el('hearCity').onclick=()=>speakWord(line)
  el('sayCity').onclick=()=>{talkSetup();el('chatScene').value=3;el('chatScene').onchange();el('chatTopic').value=line}

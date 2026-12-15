@@ -291,11 +291,11 @@ function mode(d){document.body.classList.toggle('dark',d);theme.innerHTML=icon(d
 theme.onclick=()=>mode(!document.body.classList.contains('dark'))
 mode(localStorage.theme==='dark')
 const skills={repaso:'Repaso',vocabulario:'Vocabulario',gramatica:'Gramática',lectura:'Comprensión lectora',redaccion:'Redacción',audicion:'Comprensión auditiva',conversacion:'Conversación',pronunciacion:'Pronunciación'}
-function show(title,html){heading.textContent=title;content.innerHTML=html;msg.textContent='';if(!modal.open)modal.showModal();modal.scrollTop=0}
+function show(title,html){heading.textContent=title;content.innerHTML=html;translateNotes();msg.textContent='';if(!modal.open)modal.showModal();modal.scrollTop=0}
 function closing(){
 const model={reglas:[{tema:"",explicacion:"",ejemplo:""}],idioma:lang.value,numero:null,fecha:"AAAA-MM-DD",titulo:"",nivel:null,errores:[{seccion:"",respuesta:"",correccion:"",explicacion:"",categoria:""}],vocabulario:[{palabra:"",traduccion:"",ejemplo:""}],comentario:"",proxima:[],notas:Object.fromEntries(Object.keys(skills).map(k=>[k,null]))}
 show('Prompt de cierre','<p>Pegalo al terminar la clase o en un chat anterior. Si hay varias clases, indicá cuál querés recuperar.</p><textarea readonly id="promptText" aria-label="Pedido para ChatGPT"></textarea><button class="primary" id="copyText">Copiar prompt</button>')
-promptText.value='Cerrá la lección de '+languages[lang.value][0]+'. Solo si terminó, devolvé exclusivamente JSON válido sin Markdown. Si faltan número o fecha (AAAA-MM-DD), preguntame primero. Usá este modelo con las mismas claves, reemplazando todos los ejemplos con datos reales. Mantené idioma '+lang.value+'. Nivel MCER o null. Notas numéricas de 1 a 10, null si no evaluaste esa sección. No infieras pronunciación sin audio. Incluí todos los errores con la respuesta original, corrección, explicación en español, seccion igual a una clave de notas y categoria estable (conjugación, ortografía, preposiciones, auxiliares, interferencia del español, vocabulario, orden de palabras u otra). Listá todo el vocabulario nuevo con traducción y ejemplo. En reglas resumí las reglas enseñadas con un ejemplo por regla. En comentario incluí la devolución completa por habilidad. En proxima detallá temas y repasos pendientes. Usá [] para listas vacías. No inventes resultados. Modelo: '+JSON.stringify(model)
+promptText.value='Cerrá la lección de '+languages[lang.value][0]+'. Solo si terminó, devolvé exclusivamente JSON válido sin Markdown. Si faltan número o fecha (AAAA-MM-DD), preguntame primero. Usá este modelo con las mismas claves, reemplazando todos los ejemplos con datos reales. Mantené idioma '+lang.value+'. Nivel MCER o null. Notas numéricas de 1 a 10, null si no evaluaste esa sección. No infieras pronunciación sin audio. Incluí todos los errores con la respuesta original, corrección, explicación en '+explainLang()+', seccion igual a una clave de notas y categoria estable (conjugación, ortografía, preposiciones, auxiliares, interferencia del español, vocabulario, orden de palabras u otra). Listá todo el vocabulario nuevo con traducción y ejemplo. En reglas resumí las reglas enseñadas con un ejemplo por regla. En comentario incluí la devolución completa por habilidad. En proxima detallá temas y repasos pendientes. Usá [] para listas vacías. No inventes resultados. Modelo: '+JSON.stringify(model)
 copyText.onclick=async()=>{try{await navigator.clipboard.writeText(promptText.value);msg.textContent='Copiado. Pegalo en ChatGPT.'}catch{promptText.select();msg.textContent='Seleccioná Copiar en el texto marcado.'}}}
 promptBtn.onclick=closing
 let db,storedLessons=[],all=[]
@@ -325,7 +325,7 @@ list.replaceChildren()
 if(!rows.length)list.innerHTML='<div class="empty">'+icon('book')+'<h3>Tu cuaderno está en blanco</h3><p>Importá tu primera clase para ver acá tus notas y correcciones.</p><button class="link" onclick="closing()">Cómo cerrar una clase　→</button></div>'
 for(const l of rows){let b=document.createElement('button');b.className='item';b.innerHTML=item('book',l.numero+' · '+l.titulo,l.fecha.split('-').reverse().join('/')+' · '+l.errores.length+' correcciones');b.onclick=()=>detail(l);list.append(b)}}
 function baseDetail(l,test=false){
-show((test?'Ejemplo · ':'')+'Lección '+l.numero,'<p>'+languages[l.idioma][0]+' · '+l.fecha+' · '+esc(l.nivel||'Sin nivel')+'</p><h2>'+esc(l.titulo)+'</h2>'+(Number.isFinite(l.final)?'<p>Nota final · '+l.final.toLocaleString('es')+'/10</p>':'')+'<h3>Notas sobre 10</h3><table>'+Object.entries(skills).map(([k,v])=>'<tr><td>'+v+'</td><td>'+(l.notas[k]??'Sin evaluar')+'</td></tr>').join('')+'</table><p id="details">'+esc(l.comentario)+'</p><h3>Correcciones</h3>'+ (l.errores.map(e=>'<p>'+esc(e.etiqueta||skills[e.seccion]||'General')+' · '+esc(e.categoria)+'</p><table><tr><th>Mi respuesta</th><th>Corrección</th></tr><tr><td>'+esc(e.respuesta)+'</td><td>'+esc(e.correccion)+(str(e.alternativa)?'<br>Otra opción · '+esc(e.alternativa):'')+'</td></tr></table><p>'+esc(e.explicacion)+'</p>').join('')||'Sin errores registrados')+'<h3>Vocabulario</h3><table>'+l.vocabulario.map(v=>'<tr><td><b>'+esc(v.palabra)+'</b><br>'+esc(v.traduccion)+'</td><td>'+esc(v.ejemplo)+'</td></tr>').join('')+'</table>'+(l.vocabulario.length?'':'Sin palabras nuevas')+'<h3>Próxima clase</h3>'+(l.proxima.map(t=>'<li>'+esc(t)+'</li>').join('')||'Sin temas pendientes')+(Array.isArray(l.planDetails)?l.planDetails.map(t=>Array.isArray(t?.[1])?'<details><summary>'+esc(t[0])+'</summary><p>'+esc(t[1].join(' · '))+'</p></details>':'').join(''):'')+(l.original?'<details><summary>Ver todos los datos originales</summary><pre style="white-space:pre-wrap">'+esc(JSON.stringify(l.original,null,2))+'</pre></details>':''))}
+show((test?'Ejemplo · ':'')+'Lección '+l.numero,'<p>'+languages[l.idioma][0]+' · '+l.fecha+' · '+esc(l.nivel||'Sin nivel')+'</p><h2>'+esc(l.titulo)+'</h2>'+(Number.isFinite(l.final)?'<p>Nota final · '+l.final.toLocaleString('es')+'/10</p>':'')+'<h3>Notas sobre 10</h3><table>'+Object.entries(skills).map(([k,v])=>'<tr><td>'+v+'</td><td>'+(l.notas[k]??'Sin evaluar')+'</td></tr>').join('')+'</table><p id="details">'+esc(l.comentario)+'</p><h3>Correcciones</h3>'+ (l.errores.map(e=>'<p>'+esc(e.etiqueta||skills[e.seccion]||'General')+' · '+esc(e.categoria)+'</p><table><tr><th>Mi respuesta</th><th>Corrección</th></tr><tr><td>'+esc(e.respuesta)+'</td><td>'+esc(e.correccion)+(str(e.alternativa)?'<br>Otra opción · '+esc(e.alternativa):'')+'</td></tr></table><p data-explain>'+esc(e.explicacion)+'</p>').join('')||'Sin errores registrados')+'<h3>Vocabulario</h3><table>'+l.vocabulario.map(v=>'<tr><td><b>'+esc(v.palabra)+'</b><br>'+esc(v.traduccion)+'</td><td>'+esc(v.ejemplo)+'</td></tr>').join('')+'</table>'+(l.vocabulario.length?'':'Sin palabras nuevas')+'<h3>Próxima clase</h3>'+(l.proxima.map(t=>'<li>'+esc(t)+'</li>').join('')||'Sin temas pendientes')+(Array.isArray(l.planDetails)?l.planDetails.map(t=>Array.isArray(t?.[1])?'<details><summary>'+esc(t[0])+'</summary><p>'+esc(t[1].join(' · '))+'</p></details>':'').join(''):'')+(l.original?'<details><summary>Ver todos los datos originales</summary><pre style="white-space:pre-wrap">'+esc(JSON.stringify(l.original,null,2))+'</pre></details>':''))}
 const str=x=>typeof x==='string'&&x.trim().length>0
 function keyName(x){
  return String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'')
@@ -628,7 +628,7 @@ function contextFor(code,note){
  const weight=c=>{const r=reviews.get(c.id);return (r?.due>Date.now()?0:100)+(r?.misses||0)}
  const vocab=[...new Set(words.sort((a,b)=>weight(b)-weight(a)).map(c=>c.answer))]
  const clip=(s,n)=>{s=s.trim().replace(/\s+/g,' ');return s.length>n?s.slice(0,n-1)+'…':s}
- const lines=['Dame la clase '+((last?.numero||0)+1)+' de '+languages[code][0].split(' ')[1]+' ('+clip(level,24)+').']
+ const lines=['Dame la clase '+((last?.numero||0)+1)+' de '+languages[code][0].split(' ')[1]+' ('+clip(level,24)+'). Explicá en '+explainLang()+'.',profile().goal&&!profile().private?'Objetivo personal · '+profile().goal:'']
  function line(label,data,n){if(data.length)lines.push(label+': '+clip(data.join(', '),n))}
  line('Reforzar',rank.slice(0,5).map(r=>clip(r.name,30)+' ×'+r.count),195)
  line('Recurrentes',repeat.slice(0,3).map(e=>clip(e.respuesta,32)+'→'+clip(e.correccion,32)),205)
@@ -1115,7 +1115,7 @@ function monthly(month=iso(day()).slice(0,7)){
 const profile=()=>meta('profile','global')||{}
 function templates(){
  const p=profile(),k=lang.value,rows=myRows(),l=rows.at(-1),level=rows.filter(r=>r.nivel).at(-1)?.nivel||estimate(k)||'por determinar'
- const intro=languages[k][0]+' · '+level+'. Explicá en '+(p.native||'español')+'. '+(p.goal||'')+' '
+ const intro=languages[k][0]+' · '+level+'. Explicá en '+(p.native||'español')+'. '+(!p.private&&p.goal?p.goal:'')+' '
  const list=['Clase completa','Conversación oral','Últimos errores','Examen de nivel','Simulación','Gramática','Balance mensual','Comprensión']
  const exercises=['','Conversá conmigo. Hacé una pregunta por vez y esperá a que termine de hablar.','Creá ejercicios nuevos para mis errores recientes. '+(p.private?'':l?.errores.slice(-4).map(e=>e.respuesta+' → '+e.correccion).join(' | ').slice(0,380)||'Pedime ejemplos.'),'Evaluá comprensión y producción escrita y oral para estimar mi nivel MCER.','Simulá una situación real en un aeropuerto, universidad o restaurante. Asumí el otro rol.','Explicá una regla con ejemplos y ejercicios sobre '+(l?.proxima[0]||'un tema de mi nivel')+'.','Prepará un repaso del mes de estos temas. '+rows.filter(r=>r.fecha.startsWith(iso(day()).slice(0,7))).map(r=>r.titulo).join(', ').slice(-260),'Inventá un relato breve para escucha y otro para lectura con tres preguntas abiertas por relato.']
  show('Prompts para ChatGPT','<div class="stack" id="templateChoices"></div><textarea id="draftPrompt" aria-label="Texto para revisar"></textarea><button class="primary" id="copyDraft">Copiar texto</button><p>Podés editarlo antes de copiar. No se envía automáticamente.</p>')
@@ -1155,15 +1155,84 @@ function detail(l,test=false){
 function guide(){
  show('Primeros pasos','<h3>1. Elegí un idioma</h3><p>En Biblioteca podés estimar tu nivel. Cada idioma empieza vacío.</p><h3>2. Tomá una clase</h3><p>En Más elegí Prompts para ChatGPT. Copiá el texto y pegalo en tu conversación. Al terminar pedí el JSON con el prompt de cierre de Importar lección.</p><h3>3. Guardá y practicá</h3><p>Pegá el JSON o abrí el archivo y guardá. Hacé el entrenamiento diario. Con una cuenta podés sincronizar al recuperar internet. Antes de cambiar de equipo comprobá que diga Sincronizado.</p>')
 }
+const explainOptions=[
+ ['español','es','Español','Nombre','Idioma de las explicaciones','Objetivo personal','Quiero pedir comida en un restaurante sin traducir mentalmente.','Guardar perfil'],
+ ['italiano','it','Italiano','Nome','Lingua delle spiegazioni','Obiettivo personale','Vorrei ordinare al ristorante senza tradurre mentalmente.','Salva profilo'],
+ ['francés','fr','Français','Nom','Langue des explications','Objectif personnel','Je voudrais commander au restaurant sans traduire dans ma tête.','Enregistrer le profil'],
+ ['inglés','en','English','Name','Explanation language','Personal goal','I want to order food without translating in my head.','Save profile'],
+ ['alemán','de','Deutsch','Name','Sprache der Erklärungen','Persönliches Ziel','Ich möchte im Restaurant bestellen, ohne im Kopf zu übersetzen.','Profil speichern'],
+ ['portugués','pt','Português','Nome','Idioma das explicações','Objetivo pessoal','Quero pedir comida sem traduzir mentalmente.','Guardar perfil']
+]
+const explainLang=()=>profile().native||'español'
+const explainCode=name=>explainOptions.find(row=>row[0]===name)?.[1]
+let localTranslation
+async function getTranslator(target,download=false){
+ if(!target||target==='es'||!window.Translator)return
+ const options={sourceLanguage:'es',targetLanguage:target}
+ if(localTranslation?.target===target)return localTranslation.engine
+ const state=await Translator.availability(options)
+ if(state==='unavailable'||(!download&&state!=='available'))return
+ const engine=Translator.create(options)
+ localTranslation={target,engine}
+ try{return await engine}catch{if(localTranslation?.engine===engine)localTranslation=null}
+}
+async function translateNotes(){
+ const nodes=[...content.querySelectorAll('[data-explain]')]
+ if(!nodes.length)return
+ const target=explainCode(explainLang())
+ if(!target||target==='es')return
+ try{
+ const engine=await getTranslator(target)
+ if(!engine)return
+ for(const node of nodes){
+ if(!node.isConnected)break
+ const text=node.textContent
+ if(!text.trim())continue
+ if(window.LanguageDetector&&await LanguageDetector.availability()==='available'){
+ const detector=await LanguageDetector.create()
+ const [top]=await detector.detect(text);detector.destroy()
+ if(top?.detectedLanguage===target)continue
+ }
+ const result=await engine.translate(text)
+ if(node.isConnected&&result!==text){
+ node.textContent=result
+ const original=document.createElement('details')
+ original.innerHTML='<summary>Ver original</summary>'
+ original.append(text);node.after(original)
+ }
+ }
+ }catch{}
+}
 function settingsPage(){
  const p=profile()
- show('Mi perfil y privacidad','<img id="avatar" width="72" height="72" hidden style="border-radius:50%"><label>Foto<input id="photo" type="file" accept="image/*"></label><button id="removePhoto">Quitar foto</button><label>Nombre<input id="nickname" maxlength="40"></label><label>Idioma de las explicaciones<input id="nativeLang" maxlength="40"></label><label>Objetivo personal<input id="objective" maxlength="120"></label><label><input id="limited" type="checkbox" style="width:auto"> Omitir mis respuestas y notas personales en los ocho prompts</label><p>El perfil se incluye en respaldos y se sincroniza si ingresaste. Tus grabaciones quedan en esta sesión de práctica.</p><label>Recordatorio diario<input type="time" id="alarm"></label><button id="calendarFile">Agregar al calendario</button><p>Importá el archivo para recibir avisos con LLR cerrada. Para cambiar o quitar un aviso importado, usá tu calendario.</p><button class="primary" id="saveProfile">Guardar perfil</button>'+(owner?'<button id="removeAccount">Eliminar mi cuenta</button>':''))
+ show('Mi perfil y privacidad','<img id="avatar" width="72" height="72" hidden style="border-radius:50%"><label>Foto<input id="photo" type="file" accept="image/*"></label><button id="removePhoto">Quitar foto</button><div id="profileFields"><label><span id="nameCaption"></span><input id="nickname" maxlength="40"></label><label><span id="langCaption"></span><select id="nativeLang"></select></label><small id="translationInfo" role="status"></small><label><span id="goalCaption"></span><textarea id="objective" maxlength="120" rows="3"></textarea></label><label class="privacyRow"><input id="limited" type="checkbox"> Omitir mis respuestas y notas personales en los ocho prompts</label></div><p>El perfil se incluye en respaldos y se sincroniza si ingresaste. Tus grabaciones quedan en esta sesión de práctica.</p><label>Recordatorio diario<input type="time" id="alarm"></label><button id="calendarFile">Agregar al calendario</button><p>Importá el archivo para recibir avisos con LLR cerrada. Para cambiar o quitar un aviso importado, usá tu calendario.</p><button class="primary" id="saveProfile">Guardar perfil</button>'+(owner?'<button id="removeAccount">Eliminar mi cuenta</button>':''))
  let photo=/^data:image\/jpeg;base64,[a-zA-Z0-9+/=]+$/.test(p.photo)?p.photo:''
+ const select=el('nativeLang')
+ for(const [value,,label] of explainOptions)select.add(new Option(label,value))
+ const previous=(p.native||'español').trim()
+ const known=explainOptions.find(row=>row.slice(0,3).some(v=>v.toLowerCase()===previous.toLowerCase()))
+ if(!known)select.add(new Option(previous,previous))
+ select.value=known?.[0]||previous
+ const updateLanguage=async download=>{
+ const row=explainOptions.find(r=>r[0]===select.value)||explainOptions[0]
+ ;['nameCaption','langCaption','goalCaption'].forEach((id,i)=>el(id).textContent=row[i+3])
+ el('objective').placeholder=row[6]
+ el('saveProfile').textContent=row[7]
+ const hint=el('translationInfo')
+ hint.textContent='La selección se aplica a las explicaciones que le pedís a ChatGPT. Los ejemplos siguen en el idioma que estudiás.'
+ if(row[1]==='es')return
+ if(window.Translator)hint.textContent='Preparando traducción local…'
+ const engine=await getTranslator(row[1],download).catch(()=>null)
+ if(select.value!==row[0])return
+ hint.textContent=engine?'Traducción local activa para teoría, datos del mapa y explicaciones de errores.':'Los nuevos pedidos a ChatGPT usarán este idioma. Este navegador todavía no tiene traducción local para los textos guardados.'
+ }
+ select.onchange=()=>updateLanguage(true)
+ updateLanguage(false)
  const preview=()=>{el('avatar').hidden=!photo;if(photo)el('avatar').src=photo}
  preview()
  el('removePhoto').onclick=()=>{photo='';preview()}
  el('photo').onchange=async e=>{try{const img=await createImageBitmap(e.target.files[0]),s=Math.min(img.width,img.height),a=document.createElement('canvas');a.width=a.height=144;a.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,144,144);photo=a.toDataURL('image/jpeg',.8);img.close();preview()}catch{msg.textContent='Probá otra imagen.'}}
- el('nickname').value=p.name||'';el('nativeLang').value=p.native||'español';el('objective').value=p.goal||'';el('limited').checked=!!p.private;el('alarm').value=p.alarm||''
+ el('nickname').value=p.name||'';el('objective').value=p.goal||'';el('limited').checked=!!p.private;el('alarm').value=p.alarm||''
  el('calendarFile').onclick=()=>{
  const time=el('alarm').value;if(!time)return msg.textContent='Elegí una hora.'
  const a=document.createElement('a'),dt=iso(day()).replaceAll('-','')+'T'+time.replace(':','')+'00'
@@ -1488,13 +1557,13 @@ function talkSetup(){
  ${goal?'<p>'+ (match?'✓ Usaste':'Para practicar')+' · '+esc(goal)+'</p>':''}
  ${suggestions.length?'<h3>Revisá estas expresiones</h3>'+suggestions.map(v=>'<p>'+esc(v)+'</p>').join(''):''}
  <h3>Para practicar en voz alta</h3><p>${model[0]}<br><b>${model[['it','fr','en','de','pt'].indexOf(k)+1]}</b></p>
- ${errors.map(e=>'<p>Coincidencia con una corrección anterior<br>'+esc(e.respuesta)+' → <b>'+esc(e.correccion)+'</b><br>'+esc(e.explicacion)+'</p>').join('')}
+ ${errors.map(e=>'<p>Coincidencia con una corrección anterior<br>'+esc(e.respuesta)+' → <b>'+esc(e.correccion)+'</b><br><span data-explain>'+esc(e.explicacion)+'</span></p>').join('')}
  <p>La transcripción puede equivocarse. Esta práctica no califica tu pronunciación.</p>
  <div class="chatLog">${turns.map(t=>'<b>'+esc(t.q)+'</b><p>'+esc(t.a||'Respuesta oral sin texto')+'</p>').join('')}</div>
  <button id="copyTalk">Copiar para corregir con ChatGPT</button><button id="againTalk" class="primary">Otra charla</button>`)
  el('againTalk').onclick=talkSetup
  el('copyTalk').onclick=async()=>{
- const prompt='Revisá mis respuestas en '+languages[k][0]+'. Explicá en español correcciones, naturalidad y una meta oral. No evalúes pronunciación desde texto.\n'+transcript
+ const prompt='Revisá mis respuestas en '+languages[k][0]+'. Explicá en '+explainLang()+' correcciones, naturalidad y una meta oral. No evalúes pronunciación desde texto.\n'+transcript
  try{await navigator.clipboard.writeText(prompt);msg.textContent='Copiado. Pegalo en ChatGPT.'}catch{const t=document.createElement('textarea');content.append(t);t.value=prompt;t.select()}
  }
  }
