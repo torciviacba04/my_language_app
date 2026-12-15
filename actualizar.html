@@ -6,7 +6,7 @@
 <script>
 async function upgrade(){
  if('serviceWorker' in navigator){
-  const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+  const reg=await navigator.serviceWorker.register('./sw.js?release=86',{updateViaCache:'none'})
   await reg.update()
   const worker=reg.installing||reg.waiting||reg.active
   if(worker&&worker.state!=='activated')await new Promise((resolve,reject)=>{
