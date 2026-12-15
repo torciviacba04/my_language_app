@@ -1,0 +1,403 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./192.png"><meta name="theme-color" content="#106ba1"><title>Langauge Learning Revolution</title>
+<style>
+*{box-sizing:border-box}body{--bg:#f7f8f5;--paper:white;--ink:#192f2c;--muted:#586e69;--line:#dfe6e1;--green:#116550;--soft:#e5f3ea;margin:0;color:var(--ink);background:var(--bg);font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+body.dark{color-scheme:dark;--bg:#10201e;--ink:#eff9f1;--paper:#1b302c;--line:#36504b;--green:#93e5c4;--soft:#28463e;--muted:#b2c7bf}
+header{background:var(--paper);border-bottom:1px solid var(--line)}nav,main{width:min(1100px,92%);margin:auto}nav,button,.row,section{display:flex;align-items:center;gap:10px}nav{height:82px}strong{font-size:17px;letter-spacing:-.5px;margin-right:auto}button,select,input,textarea{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 15px;max-width:100%}button,select{cursor:pointer;font-size:14px;font-weight:600;justify-content:center}button:hover,select:hover{border-color:var(--green);filter:brightness(.96)}svg{flex:none;width:20px;height:20px}nav>svg,.tile{background:#116550;color:white;padding:10px;border-radius:13px;width:44px;height:44px}
+section{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;background:#ffedcf;color:#233b32;padding:40px;margin:34px 0;min-height:284px}section>svg{position:absolute;z-index:-1;width:auto;height:100%;right:0;bottom:0}h1{font:normal clamp(46px,6vw,72px)/1.1 Georgia,serif;letter-spacing:-2px;margin:12px 0 22px}small,p{color:var(--muted);font-size:14px}section small{color:#365346;font-weight:650}button.primary{background:#10634e;color:white;border:none;padding:14px 20px}h2,h3{letter-spacing:-.7px;margin:0}h2{font-size:23px}h3{font-size:18px}.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:24px}article,aside{background:var(--paper);border:1px solid var(--line);padding:25px;border-radius:21px;min-width:0}.row{justify-content:space-between}.badge,.tile{display:inline-grid;place-items:center;background:var(--soft);color:var(--green)}.badge{font-size:13px;font-weight:650;padding:5px 11px;border-radius:30px}.empty{text-align:center;padding:30px 0 5px}.empty svg{width:50px;height:50px;color:var(--green);margin-bottom:9px}.empty p{margin:6px 0 15px}.link{margin:auto;border:none;color:var(--green)}.item{width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;justify-content:start;padding:17px 0;margin-top:12px;gap:14px}.item span:nth-child(2){flex:1}.item small{display:block;font-weight:400;font-size:13px}.item:last-child{padding-bottom:5px;margin:0}.item:first-of-type .tile{background:#eee8ff;color:#6552a5}footer{text-align:center;font-size:13px;color:var(--muted);margin:28px auto}
+dialog{width:min(690px,95vw);border:none;border-radius:22px;padding:25px;background:var(--paper);color:inherit}dialog::backdrop{background:#10292388}textarea{width:100%;height:185px;font:14px/1.5 monospace;margin:12px 0}#msg{color:var(--green);font-weight:bold}table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:15px}td,th{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--soft)}dialog h3{margin:22px 0 10px}dialog button{margin:10px 0}#details{white-space:pre-line}
+@media(max-width:960px){section>svg{right:-120px}.grid{grid-template-columns:1.4fr 1fr}}
+@media(max-width:760px){.grid{display:block}article,aside,dialog{padding:17px;margin-bottom:16px}nav{gap:6px;height:72px}strong{font-size:13px;line-height:1.15;max-width:115px}nav>svg{width:32px;height:32px;padding:6px}nav button,select{padding:9px 6px;font-size:13px}section{margin:18px 0;padding:23px 20px 150px;min-height:285px}section>svg{height:155px;right:-25px}h1{margin:6px 0 14px}h2{font-size:20px}.empty{padding-top:20px}dialog{margin:auto}td,th{padding:7px}}
+body{--bg:#f8fcff;--line:#dfe9ef;--ink:#263e55;--muted:#587089;--soft:#e2f7ff;--green:#0076ad;font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+body.dark{--bg:#101f2d;--paper:#182c3d;--line:#31495e;--green:#62d9ff;--soft:#204866}
+strong,h1,h2,h3,button,select,.badge{font-weight:850}strong{color:var(--green);font-size:20px}
+nav>svg{background:#12afe7;box-shadow:0 4px #0085bf}
+article,aside,nav button,select,dialog button,.link{border:2px solid var(--line);box-shadow:0 4px var(--line)}
+section{background:linear-gradient(#80ddff,#d4f7ff);box-shadow:0 5px #73c843;padding-left:6%;margin:28px 0 32px}
+section>svg{right:4%;height:100%}
+section:before,section:after{content:"";position:absolute;z-index:-2;background:#9ce44d;width:120%;height:42%;bottom:-28%;left:-28%;border-radius:50%}
+section:after{background:#80d939;bottom:-26%;left:42%}
+section small{display:inline-block;padding:6px 14px;background:white;border-radius:18px;color:#14618d;font-weight:800}
+h1{font:950 clamp(48px,6vw,78px)/1.1 system-ui;color:#104978;letter-spacing:-3px;margin:7px 0 23px}
+button.primary{background:#79e329;box-shadow:0 5px #46a60c;color:#194803;text-transform:uppercase;letter-spacing:.5px;border-radius:16px}
+#add{background:white;color:#007ab3;box-shadow:0 5px #39add7}
+button:active{transform:translateY(3px);box-shadow:none!important}
+.item{border-top:2px solid var(--line);font-size:16px}.item:hover{color:var(--green)}.tile{box-shadow:0 3px #96d6ed}.item:first-of-type .tile{box-shadow:0 3px #cbaaff}#demo .tile{background:#ffedc2;color:#a95a00;box-shadow:0 3px #ffcb5d}
+.tile svg{stroke-width:2.4;width:24px;height:24px}.empty{padding-top:18px}.empty svg{background:#e3f7ff;color:#10a2e3;padding:13px;width:68px;height:68px;border-radius:22px;transform:rotate(-8deg);stroke-width:2.3}
+.dark section{background:linear-gradient(#204384,#378dc8)}.dark h1{color:white}.dark section:before{background:#449755}.dark section:after{background:#30814a}.dark section{box-shadow:0 5px #226049}
+@media(max-width:950px){section>svg{right:-4%;height:auto;width:62%}}
+@media(max-width:760px){strong{font-size:13px}section{padding:22px 16px 24px;min-height:220px}section>svg{width:58%;right:-5%}section small{font-size:12px;padding:5px 9px}#add{padding:13px 10px;font-size:12px}h1{font-size:41px}.item{font-size:15px}}
+@media(max-width:530px){section{padding:18px 15px 84px;margin:18px 0 22px}section>svg{width:270px;right:-67px}#add{position:absolute;bottom:20px;left:5%;width:90%}section small{padding:5px 7px}section>svg{bottom:40px}h1{font-size:clamp(29px,8vw,42px);letter-spacing:-1px;margin-top:17px}}
+@media(max-width:365px){section>svg{width:223px;right:-55px;bottom:53px}}
+section>svg{pointer-events:none}section>div{z-index:1}
+@media(max-width:530px){section>svg{bottom:65px;right:-50px;width:min(65%,270px)}section{min-height:235px}h1{font-size:8vw}}
+[hidden]{display:none!important}
+.switch{display:flex;gap:6px;background:var(--line);border-radius:17px;padding:5px;margin-bottom:22px}
+.switch button{flex:1;background:transparent;border:0;padding:11px 4px}
+.switch [aria-pressed=true]{color:var(--green);background:var(--paper);box-shadow:0 2px 3px #1232}
+#stats .grid{align-items:start;grid-template-columns:minmax(0,1.6fr) minmax(315px,1fr)}
+#stats article{margin-bottom:20px}
+#stats .row{flex-wrap:wrap}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.metrics article{padding:15px!important;margin:0!important}
+.metrics b{display:block;font-size:21px}
+#plot{overflow-x:auto;display:flex;gap:10px;padding:10px 2px;background:repeating-linear-gradient(0deg,transparent 0 35px,var(--line) 35px 36px)}
+#plot div{flex:1;min-width:40px;display:flex;flex-direction:column;align-items:center;justify-content:end;height:196px;font-weight:bold;font-size:14px}
+#plot i{width:min(74%,42px);background:#2cb7ef;border-radius:9px 9px 3px 3px;border-bottom:4px solid #0789c6;margin:5px 0}
+#plot div:last-child i{background:#83de33;border-color:#54aa11}
+#stats progress{width:100%;accent-color:#75c429}
+#calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-top:15px;font-size:14px}
+#calendar span{padding:6px 0;border-radius:10px}
+#calendar .active{background:#a8ec61;color:#204805;font-weight:bold}
+#calendar .today{outline:2px solid #17abe3}
+#stats h3{margin:18px 0 6px}
+#stats .award{display:flex;gap:12px;align-items:center;margin-top:15px}
+.award em{font:26px system-ui}
+.award small{display:block}
+#stats select{padding:9px}
+@media(max-width:760px){.metrics{grid-template-columns:1fr 1fr;gap:10px}.metrics b{font-size:17px}.switch button{font-size:13px}.metrics article{padding:10px!important}}
+#practice .grid{align-items:start}#practice button:disabled{opacity:.65;cursor:default}#practice .primary{margin-top:18px}
+.study input,.study progress{width:100%}.study progress{accent-color:#78cf34;margin:12px 0 20px}.study h2{padding:18px 0;color:var(--green)}.study .row{flex-wrap:wrap}.study .response{background:var(--soft);padding:14px;border-radius:16px;margin-top:12px}.study h3{margin-top:0}
+@media(max-width:400px){.switch button{font-size:12px;padding:10px 1px}}
+#note{height:88px;font:inherit}#brief{height:210px;font:15px/1.45 system-ui}#install{margin:12px auto}strong abbr{display:none;text-decoration:none}@media(max-width:760px){strong span{display:none}strong abbr{display:block;font-size:20px}}</style>
+
+<header><nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21"/></svg><strong aria-label="Langauge Learning Revolution"><span>Langauge Learning Revolution</span><abbr title="Langauge Learning Revolution">LLR</abbr></strong><select id="lang" aria-label="Idioma"></select><button id="theme" aria-label="Cambiar tema"></button></nav></header>
+<main><section><div><small id="level"></small><h1 id="hello"></h1><button class="primary" id="add">＋　Importar lección</button></div>
+<svg viewBox="0 0 520 300" aria-hidden="true">
+<defs><path id="cloud" d="M0 0a18 18 0 0 1 21 -19a30 30 0 0 1 58 4a16 16 0 0 1 22 15Z" fill="#fff" opacity=".68"/><path id="star" fill="#fff" d="M0 -17Q3 -3 14 0Q3 3 0 17Q-3 3 -14 0Q-3 -3 0 -17"/></defs>
+<use href="#cloud" transform="translate(12 119) scale(.85)"/><use href="#cloud" transform="translate(403 85)"/><use href="#star" x="134" y="62"/><use href="#star" x="395" y="135"/><use href="#star" x="100" y="210"/>
+<ellipse cx="264" cy="282" rx="135" ry="11" fill="#409926" opacity=".45"/>
+<g id="lion">
+<path d="M311 258Q391 281 387 207" fill="none" stroke="#e79b26" stroke-width="13"/>
+<path fill="#883917" d="M387 218Q363 202 398 171Q412 209 387 218"/>
+<path fill="#eea72c" d="M182 263Q183 175 232 161H291Q340 180 343 263Z"/>
+<g fill="#ffc551"><rect x="171" y="250" width="69" height="31" rx="15"/><rect x="294" y="250" width="69" height="31" rx="15"/></g>
+<path fill="#87361f" d="M146 143L165 90L153 95Q178 34 241 30L225 15Q277 10 312 36L309 22Q367 46 373 111L361 102L380 164L362 153Q359 187 324 221L324 200L260 245L196 200L197 222Q164 191 160 151Z"/>
+<path fill="#b74c1c" d="M159 142L178 80L167 85Q198 34 257 36L242 21Q298 24 328 62L325 45Q357 64 366 136L351 123L344 175L333 162L302 200L304 181L260 220L213 181L215 201L185 163L174 176L175 124Z"/>
+<g fill="#f6ae34" stroke="#ffca5d" stroke-width="6"><circle cx="194" cy="82" r="22"/><circle cx="326" cy="82" r="22"/></g>
+<g fill="#934021"><circle cx="194" cy="82" r="13"/><circle cx="326" cy="82" r="13"/></g>
+<path fill="#ffbf42" d="M193 109Q201 55 260 55T327 109L337 143L312 135Q308 174 260 190Q212 174 208 135L183 143Z"/>
+<path fill="#e79424" d="M212 92L251 107L242 146L223 123ZM308 92L269 107L278 146L297 123Z"/>
+<g fill="#352523"><ellipse cx="231" cy="113" rx="6" ry="9"/><ellipse cx="289" cy="113" rx="6" ry="9"/></g>
+<path stroke="#61311e" stroke-width="6" stroke-linecap="round" fill="none" d="M218 94L241 98M279 98L302 94"/>
+<g fill="#fff0c7"><ellipse cx="260" cy="165" rx="27" ry="19"/><ellipse cx="242" cy="148" rx="26" ry="22"/><ellipse cx="278" cy="148" rx="26" ry="22"/></g>
+<path fill="#38211e" d="M243 134Q239 124 260 124T277 134L264 146Q260 149 256 146Z"/>
+<path stroke="#43251d" stroke-width="3.5" stroke-linecap="round" fill="none" d="M260 141V155Q249 166 236 155M260 155Q271 166 284 155"/>
+</g>
+<path fill="#6751ce" d="M203 198L268 211L334 198V250L268 268L203 250Z"/>
+<path stroke="white" stroke-width="7" fill="none" d="M207 197Q245 194 268 210Q286 194 330 197"/>
+<path stroke="#4833ac" stroke-width="6" d="M268 211V266"/>
+<g fill="#ffbd43"><rect x="187" y="214" width="37" height="32" rx="13"/><rect x="313" y="214" width="37" height="32" rx="13"/></g>
+</svg>
+</section>
+<div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button></div><div id="practice" hidden></div><div id="stats" hidden></div><div id="home" class="grid"><article><div class="row"><h2>Historial de lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
+<aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button><button class="item" id="demo"></button></aside></div>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br>Tus clases se guardan solo en este navegador.</footer></main>
+<dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
+<script>
+const languages={it:['🇮🇹 Italiano','Ciao','A1/A2'],fr:['🇫🇷 Francés','Bonjour','Principiante'],en:['🇬🇧 Inglés','Hello'],de:['🇩🇪 Alemán','Hallo'],pt:['🇵🇹 Portugués','Olá']}
+const icons={moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',sun:'M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',copy:'M9 9h12v13H9zM5 16H3V2h12v3',box:'M3 4h18v5H3zM5 9v12h14V9M10 13h4',book:'M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21',next:'M9 6l6 6-6 6'}
+function icon(i){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'}
+function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function item(i,t,d){return '<span class="tile">'+icon(i)+'</span><span>'+esc(t)+'<small>'+esc(d)+'</small></span>'+icon('next')}
+promptBtn.innerHTML=item('copy','Prompt de cierre','Copiar para ChatGPT')
+backup.innerHTML=item('box','Respaldos','Exportar o importar datos')
+demo.innerHTML=item('book','Clase de ejemplo','Explorar sin guardar')
+Object.entries(languages).forEach(([k,v])=>lang.add(new Option(v[0],k)))
+function mode(d){document.body.classList.toggle('dark',d);theme.innerHTML=icon(d?'sun':'moon');localStorage.theme=d?'dark':'light'}
+theme.onclick=()=>mode(!document.body.classList.contains('dark'))
+mode(localStorage.theme==='dark')
+const skills={repaso:'Repaso',vocabulario:'Vocabulario',gramatica:'Gramática',lectura:'Comprensión lectora',redaccion:'Redacción',audicion:'Comprensión auditiva',conversacion:'Conversación',pronunciacion:'Pronunciación'}
+const sample={idioma:'it',numero:3,fecha:'2026-04-12',titulo:'La rutina y el pasado',nivel:'A1/A2',notas:{repaso:8,vocabulario:9,gramatica:7,lectura:9,redaccion:8,audicion:null,conversacion:8,pronunciacion:null},errores:[{seccion:'gramatica',respuesta:'Ho andata a scuola.',correccion:'Sono andata a scuola.',explicacion:'Andare usa essere en el passato prossimo. El participio concuerda con quien habla.',categoria:'auxiliares'}],vocabulario:[{palabra:'purtroppo',traduccion:'lamentablemente',ejemplo:'Purtroppo ho perso il treno.'},{palabra:'la sveglia',traduccion:'el despertador',ejemplo:'Non ho sentito la sveglia.'}],comentario:'Usaste bien los conectores. Practicá los verbos de movimiento.',proxima:['Passato prossimo con essere','Contar cómo empezó tu día']}
+function show(title,html){heading.textContent=title;content.innerHTML=html;msg.textContent='';if(!modal.open)modal.showModal();modal.scrollTop=0}
+function closing(){
+const model={...sample,idioma:lang.value,notas:Object.fromEntries(Object.keys(skills).map(k=>[k,null]))}
+show('Prompt de cierre','<p>Pegalo al terminar la clase o en un chat anterior. Si hay varias clases, indicá cuál querés recuperar.</p><textarea readonly id="promptText" aria-label="Pedido para ChatGPT"></textarea><button class="primary" id="copyText">Copiar prompt</button>')
+promptText.value='Cerrá la lección de '+languages[lang.value][0]+'. Solo si terminó, devolvé exclusivamente JSON válido sin Markdown. Si faltan número o fecha (AAAA-MM-DD), preguntame primero. Usá este modelo con las mismas claves, reemplazando todos los ejemplos con datos reales. Mantené idioma '+lang.value+'. Nivel MCER o null. Notas numéricas de 1 a 10, null si no evaluaste esa sección. No infieras pronunciación sin audio. Incluí todos los errores con la respuesta original, corrección, explicación en español, seccion igual a una clave de notas y categoria estable (conjugación, ortografía, preposiciones, auxiliares, interferencia del español, vocabulario, orden de palabras u otra). Listá todo el vocabulario nuevo con traducción y ejemplo. En comentario incluí la devolución completa por habilidad. En proxima detallá temas y repasos pendientes. Usá [] para listas vacías. No inventes resultados. Modelo: '+JSON.stringify(model)
+copyText.onclick=async()=>{try{await navigator.clipboard.writeText(promptText.value);msg.textContent='Copiado. Pegalo en ChatGPT.'}catch{promptText.select();msg.textContent='Seleccioná Copiar en el texto marcado.'}}}
+promptBtn.onclick=closing
+let db,all=[]
+const request=indexedDB.open('llr-notebook',3)
+request.onupgradeneeded=e=>{
+ if(e.oldVersion<1)request.result.createObjectStore('lessons',{keyPath:['idioma','numero']})
+ request.result.createObjectStore('notes',{keyPath:'code'})
+ if(e.oldVersion<2)request.result.createObjectStore('reviews',{keyPath:'id'})
+}
+request.onblocked=()=>list.textContent='Cerrá las otras pestañas de la app para terminar la actualización.'
+request.onerror=()=>list.textContent='No se pudo abrir el almacenamiento. Habilitá datos del sitio.'
+request.onsuccess=()=>{db=request.result;db.onversionchange=()=>db.close();refresh()}
+function refresh(){
+const tx=db.transaction(['lessons','reviews','notes'])
+const n=tx.objectStore('notes').getAll(),r=tx.objectStore('lessons').getAll(),v=tx.objectStore('reviews').getAll()
+tx.oncomplete=()=>{notes=new Map(n.result.map(x=>[x.code,x]));all=r.result;reviews=new Map(v.result.map(x=>[x.id,x]));ready=true;render()}}
+lang.value=localStorage.language||'it'
+lang.onchange=()=>{localStorage.language=lang.value;render()}
+function render(){
+const rows=all.filter(l=>l.idioma===lang.value).sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.numero-a.numero)
+const [name,greet,start]=languages[lang.value]
+level.textContent=name+'　·　'+(rows.find(l=>l.nivel)?.nivel||start||'Sin nivel asignado')
+hello.textContent=greet+'!'
+practiceHome();dashboard(rows);count.textContent=rows.length
+list.replaceChildren()
+if(!rows.length)list.innerHTML='<div class="empty">'+icon('book')+'<h3>Tu cuaderno está en blanco</h3><p>Importá tu primera clase para ver acá tus notas y correcciones.</p><button class="link" onclick="closing()">Cómo cerrar una clase　→</button></div>'
+for(const l of rows){let b=document.createElement('button');b.className='item';b.innerHTML=item('book',l.numero+' · '+l.titulo,l.fecha.split('-').reverse().join('/')+' · '+l.errores.length+' correcciones');b.onclick=()=>detail(l);list.append(b)}}
+function detail(l,test=false){
+show((test?'Ejemplo · ':'')+'Lección '+l.numero,'<p>'+languages[l.idioma][0]+' · '+l.fecha+' · '+esc(l.nivel||'Sin nivel')+'</p><h2>'+esc(l.titulo)+'</h2><h3>Notas sobre 10</h3><table>'+Object.entries(skills).map(([k,v])=>'<tr><td>'+v+'</td><td>'+(l.notas[k]??'Sin evaluar')+'</td></tr>').join('')+'</table><p id="details">'+esc(l.comentario)+'</p><h3>Correcciones</h3>'+ (l.errores.map(e=>'<p>'+skills[e.seccion]+' · '+esc(e.categoria)+'</p><table><tr><th>Mi respuesta</th><th>Corrección</th></tr><tr><td>'+esc(e.respuesta)+'</td><td>'+esc(e.correccion)+'</td></tr></table><p>'+esc(e.explicacion)+'</p>').join('')||'Sin errores registrados')+'<h3>Vocabulario</h3><table>'+l.vocabulario.map(v=>'<tr><td><b>'+esc(v.palabra)+'</b><br>'+esc(v.traduccion)+'</td><td>'+esc(v.ejemplo)+'</td></tr>').join('')+'</table>'+(l.vocabulario.length?'':'Sin palabras nuevas')+'<h3>Próxima clase</h3>'+(l.proxima.map(t=>'<li>'+esc(t)+'</li>').join('')||'Sin temas pendientes'))}
+demo.onclick=()=>detail(sample,true)
+const str=x=>typeof x==='string'&&x.trim().length>0
+function validate(l){
+if(!l||!Object.hasOwn(languages,l.idioma)||!str(l.idioma)||!Number.isSafeInteger(l.numero)||l.numero<1||!str(l.titulo)||!str(l.fecha)||!/^\d{4}-\d\d-\d\d$/.test(l.fecha)||isNaN(Date.parse(l.fecha))||new Date(l.fecha).toISOString().slice(0,10)!==l.fecha)throw Error('Revisá el idioma, número, título y fecha de la clase.')
+if(!l.notas||Object.keys(l.notas).length!==8||!Object.keys(skills).every(k=>{let n=l.notas[k];return n===null||typeof n==='number'&&n>=1&&n<=10}))throw Error('Incluí las ocho notas de 1 a 10 o null para secciones sin evaluar.')
+if(!(l.nivel===null||str(l.nivel))||typeof l.comentario!=='string'||!Array.isArray(l.proxima)||!l.proxima.every(str)||!Array.isArray(l.errores)||!l.errores.every(e=>e&&str(e.seccion)&&Object.hasOwn(skills,e.seccion)&&[e.respuesta,e.correccion,e.explicacion,e.categoria].every(str))||!Array.isArray(l.vocabulario)||!l.vocabulario.every(v=>v&&[v.palabra,v.traduccion,v.ejemplo].every(str)))throw Error('Faltan datos de la corrección. Pedile a ChatGPT que respete el prompt de cierre.')}
+function save(rows,restore,states=[],personal=[]){
+if(!Array.isArray(personal)||!personal.every(x=>x&&str(x.code)&&Object.hasOwn(languages,x.code)&&typeof x.text==='string'&&x.text.length<=240&&Number.isSafeInteger(x.updated)))throw Error()
+if(!db)throw Error('Almacenamiento no disponible.')
+rows.forEach(validate)
+if(!Array.isArray(states)||!states.every(validReview))throw Error()
+const tx=db.transaction(['lessons','reviews','notes'],'readwrite'),store=tx.objectStore('lessons'),rev=tx.objectStore('reviews')
+const ns=tx.objectStore('notes')
+for(const x of personal){const r=ns.get(x.code);r.onsuccess=()=>{if(!r.result||r.result.updated<x.updated)ns.put(x)}}
+for(const state of states){const r=rev.get(state.id);r.onsuccess=()=>{if(!r.result||r.result.updated<state.updated)rev.put(state)}}
+let added=0
+for(const l of rows){const r=store.get([l.idioma,l.numero]);r.onsuccess=()=>{if(!r.result){store.add(l);added++}}}
+tx.onabort=()=>msg.textContent='No se pudo guardar. Revisá el espacio disponible.'
+tx.oncomplete=()=>{refresh();if(restore)msg.textContent='Clases agregadas: '+added+'. Duplicadas omitidas: '+(rows.length-added)+'.'
+else if(added)detail(rows[0]);else msg.textContent='Ya existe esa lección en este idioma. Conservamos la original.'}}
+add.onclick=()=>{
+show('Importar lección','<p>'+languages[lang.value][0]+' · Pegá la respuesta JSON de ChatGPT.</p><textarea id="raw" aria-label="JSON de la lección" placeholder="Pegá tu clase acá…"></textarea><button class="primary" id="submitLesson">Guardar lección</button><button onclick="closing()">Obtener prompt de cierre</button>')
+submitLesson.onclick=()=>{try{let l=JSON.parse(raw.value.trim().replace(/^`{3}(json)?|`{3}$/gi,''));validate(l);if(l.idioma!==lang.value)throw Error('Elegí '+languages[l.idioma][0]+' antes de importar esta clase.');save([l],false)}catch(e){msg.textContent=e instanceof SyntaxError?'El JSON está incompleto o tiene texto extra. Copiá desde { hasta }.':e.message}}}
+backup.onclick=()=>{
+show('Respaldos','<p>Guardá una copia de todos los idiomas antes de cambiar de dispositivo o borrar datos del navegador. El archivo contiene tus respuestas personales.</p><button class="primary" id="download">Exportar respaldo JSON</button><h3>Importar respaldo</h3><p>Solo se agregarán clases nuevas. Si coinciden idioma y número se conserva la versión local. Para cada tarjeta se conserva el repaso más reciente. Se conserva la última nota personal de cada idioma.</p><input type="file" id="upload" accept=".json" aria-label="Importar respaldo">')
+download.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:3,notasPersonales:[...notes.values()],lecciones:all,repasos:[...reviews.values()]})],{type:'application/json'}));a.download='cuaderno-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+upload.onchange=async()=>{try{const data=JSON.parse(await upload.files[0].text());if(![1,2,3].includes(data.version)||!Array.isArray(data.lecciones))throw Error();save(data.lecciones,true,data.version>=2?data.repasos:[],data.version===3?data.notasPersonales:[])}catch{msg.textContent='Respaldo inválido. No se importaron clases.'}upload.value=''}}
+const el=id=>document.getElementById(id)
+let example=false,offset=0,skill=''
+function tab(progress){
+ el('practice').hidden=true;el('reviewBtn').setAttribute('aria-pressed',false)
+ example=false;offset=0
+ el('home').hidden=progress;el('stats').hidden=!progress
+ el('journal').setAttribute('aria-pressed',!progress);el('progressBtn').setAttribute('aria-pressed',progress)
+ render()
+}
+el('journal').onclick=()=>tab(false)
+el('progressBtn').onclick=()=>tab(true)
+lang.onchange=()=>{localStorage.language=lang.value;el('practice').hidden?tab(!el('stats').hidden):openPractice()}
+function day(d=new Date()){
+ return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000
+}
+const iso=n=>new Date(n*86400000).toISOString().slice(0,10)
+function examples(today){
+ const errors=[sample.errores[0],{respuesta:'Vado a Italia',correccion:'Vado in Italia',categoria:'preposiciones'},{respuesta:'Io parla',correccion:'Io parlo',categoria:'conjugación'},{respuesta:'perche',correccion:'perché',categoria:'ortografía'}]
+ return [-11,-8,-6,-4,-2,-1,0].map((n,i)=>({...sample,numero:i+1,fecha:iso(today+n),nivel:i<4?'A1':'A2',notas:Object.fromEntries(Object.keys(skills).map((k,j)=>[k,j===5&&i<3?null:5+Math.floor(i/2)+(j+i)%3])),errores:[[0,1,2],[0,3],[1,2],[0,1],[2],[0],[]][i].map(k=>errors[k])}))
+}
+function analyze(rows,today){
+ const days=new Set(rows.map(l=>Date.parse(l.fecha)/86400000))
+ const monday=today-(new Date(today*86400000).getUTCDay()+6)%7
+ const week=[...days].filter(d=>d>=monday&&d<=today).length
+ let streak=0,best=0,run=0
+ for(let d=days.has(today)?today:today-1;days.has(d);d--)streak++
+ for(const d of [...days].sort((a,b)=>a-b)){
+  run=days.has(d-1)?run+1:1;best=Math.max(best,run)
+ }
+ const categories=new Map(),pairs=new Map()
+ const clean=s=>s.normalize('NFC').toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'')
+ for(const l of rows)for(const e of l.errores){
+  const c=clean(e.categoria).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  if(!categories.has(c))categories.set(c,{name:e.categoria.trim(),count:0})
+  categories.get(c).count++
+  const key=JSON.stringify([clean(e.respuesta),clean(e.correccion)])
+  if(!pairs.has(key))pairs.set(key,{...e,lessons:new Set()})
+  pairs.get(key).lessons.add(l.numero)
+ }
+ return {days,week,streak,best,rank:[...categories.values()].sort((a,b)=>b.count-a.count),repeat:[...pairs.values()].filter(e=>e.lessons.size>1).sort((a,b)=>b.lessons.size-a.lessons.size)}
+}
+function score(l,k){
+ if(k)return l.notas[k]
+ const grades=Object.values(l.notas).filter(Number.isFinite)
+ return grades.length?grades.reduce((a,b)=>a+b,0)/grades.length:null
+}
+function dashboard(history){
+ if(el('stats').hidden)return
+ const today=day(),rows=example?examples(today):history.filter(l=>l.fecha<=iso(today)).reverse()
+ const {days,week,streak,best,rank,repeat}=analyze(rows,today)
+ const key='goal-'+lang.value,goal=example?3:Number(localStorage.getItem(key)||3)
+ const levelNow=[...rows].reverse().find(l=>l.nivel)?.nivel||languages[lang.value][2]||'Sin nivel'
+ const awards=[['🌱','Primer paso','Completá una clase',rows.length>=1],['🔥','En racha','Estudiá 3 días seguidos',best>=3],['🏆','Constancia','Completá 10 clases',rows.length>=10],['💎','Semana perfecta','Estudiá 7 días seguidos',best>=7]]
+ el('stats').innerHTML=`
+ <div class="row"><h2>${example?'Ejemplo de italiano':languages[lang.value][0]}</h2><button id="simulate">${example?'Volver a mis datos':'Ver ejemplo'}</button></div>
+ ${example?'<p>Datos ficticios de 7 clases. No se guardan.</p>':!rows.length?'<p>Importá tu primera clase o probá el ejemplo para explorar los gráficos.</p>':''}
+ ${!example&&history.length>rows.length?'<p>Las clases con fecha futura se incluirán al llegar ese día.</p>':''}
+ <div class="metrics">${[['🎓',levelNow,'Nivel actual'],['🔥',streak,'Días de racha'],['⚡',rows.length*20,'XP acumulados'],['🏅',awards.filter(a=>a[3]).length+' / 4','Medallas']].map(([i,v,t])=>'<article><b>'+i+' '+esc(v)+'</b><small>'+t+'</small></article>').join('')}</div>
+ <div class="grid"><div><article><div class="row"><h2>Evolución</h2><select id="ability" aria-label="Habilidad"><option value="">Promedio general</option>${Object.entries(skills).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}</select></div>
+ <p>Nota sobre 10 por lección. El promedio excluye las secciones sin evaluar (—).</p><div id="plot"></div></article>
+ <article><h2>Puntos débiles</h2><p>Errores por categoría, de mayor a menor frecuencia.</p>
+ ${rank.map(r=>'<div class="row"><b>'+esc(r.name)+'</b><span class="badge">'+r.count+'</span></div><progress aria-label="Frecuencia" max="'+rank[0].count+'" value="'+r.count+'"></progress>').join('')||'Todavía no hay errores registrados.'}
+ <h3>Errores recurrentes</h3><p>Misma respuesta y corrección en distintas lecciones.</p>
+ ${repeat.map(e=>'<div><s>'+esc(e.respuesta)+'</s> → <b>'+esc(e.correccion)+'</b><p>Lecciones '+[...e.lessons].join(', ')+'</p></div>').join('')||'Sin repeticiones por ahora.'}</article></div>
+ <div><article><div class="row"><h2>Meta semanal</h2><select aria-label="Días por semana" id="target" ${example?'disabled':''}>${Array.from({length:7},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+(i?' días':' día')+'</option>').join('')}</select></div>
+ <p>${week} de ${goal} días desde el lunes. ${week>=goal?'¡Meta cumplida!':''}</p><progress aria-label="Meta semanal" value="${Math.min(week,goal)}" max="${goal}"></progress>
+ <h3>Actividad</h3><div class="row"><button aria-label="Mes anterior" id="prev">‹</button><b id="monthLabel"></b><button aria-label="Mes siguiente" id="nextMonth">›</button></div><div id="calendar"></div><p>Verde indica días de clase. El borde azul marca hoy.</p>
+ <small>Mejor racha de ${best} días. La racha sigue activa si estudiaste hoy o ayer.</small></article>
+ <article><h2>Medallas</h2><p>Sumás 20 XP por cada lección.</p>${awards.map(([i,t,d,ok])=>'<div class="award"><em>'+(ok?i:'🔒')+'</em><div><b>'+t+'</b><small>'+d+'</small></div></div>').join('')}</article></div></div>`
+ el('simulate').onclick=()=>{example=!example;offset=0;render()}
+ el('target').value=goal
+ el('target').onchange=e=>{localStorage.setItem(key,e.target.value);render();el('target').focus()}
+ function graph(){
+  el('plot').innerHTML=rows.map(l=>{
+   const n=score(l,skill)
+   return '<div title="'+l.fecha+'">'+(n===null?'—':n.toLocaleString('es',{maximumFractionDigits:1}))+'<i style="height:'+((n||0)*14)+'px"></i>L'+l.numero+'</div>'
+  }).join('')||'<p>Sin lecciones aún.</p>'
+  el('plot').scrollLeft=el('plot').scrollWidth
+ }
+ el('ability').value=skill
+ el('ability').onchange=e=>{skill=e.target.value;graph()}
+ graph()
+ function calendar(){
+  const d=new Date()
+  d.setDate(1);d.setMonth(d.getMonth()+offset)
+  const start=day(d),skip=(d.getDay()+6)%7
+  el('monthLabel').textContent=d.toLocaleDateString('es',{month:'long',year:'numeric'})
+  d.setMonth(d.getMonth()+1)
+  el('calendar').innerHTML=[...'LMXJVSD'].map(x=>'<b>'+x+'</b>').join('')+'<i></i>'.repeat(skip)+Array.from({length:day(d)-start},(_,i)=>'<span title="'+iso(start+i)+'" class="'+(days.has(start+i)?'active ':'')+(start+i===today?'today':'')+'">'+(i+1)+'</span>').join('')
+  el('nextMonth').disabled=offset===0
+ }
+ el('prev').onclick=()=>{offset--;calendar()}
+ el('nextMonth').onclick=()=>{offset++;calendar()}
+ calendar()
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()})
+let reviews=new Map(),ready=false
+const intervals=[1,3,7,14,30,60,120]
+const normalizeAnswer=s=>s.normalize('NFC').toLowerCase().trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ').replace(/[.!?]+$/,'').trim()
+function cards(rows){
+ const deck=new Map()
+ for(const l of rows){
+  function put(kind,question,answer,hint){
+   const id=JSON.stringify([l.idioma,kind,normalizeAnswer(question),normalizeAnswer(answer)])
+   deck.set(id,{id,kind,question,answer,hint,lesson:l.numero})
+  }
+  for(const v of l.vocabulario)put('v',v.traduccion,v.palabra,v.ejemplo)
+  for(const e of l.errores)put('e',e.respuesta,e.correccion,e.explicacion)
+ }
+ return [...deck.values()]
+}
+function validReview(r){
+ return r&&str(r.id)&&Number.isInteger(r.step)&&r.step>=0&&r.step<=intervals.length&&Number.isSafeInteger(r.due)&&r.due>=0&&r.due<8640000000000000&&Number.isSafeInteger(r.updated)&&r.updated>0&&Number.isSafeInteger(r.misses)&&r.misses>=0
+}
+function practiceHome(){
+ const deck=cards(all.filter(l=>l.idioma===lang.value&&l.fecha<=iso(day())))
+ const due=c=>reviews.get(c.id)?.due||0
+ const pending=deck.filter(c=>due(c)<=Date.now()).sort((a,b)=>(due(a)||Infinity)-(due(b)||Infinity))
+ const future=deck.map(due).filter(n=>n>Date.now()).sort((a,b)=>a-b)
+ const next=future.length?new Date(future[0]).toLocaleString('es',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''
+ const area=el('practice')
+ if(area.hidden)return
+ area.innerHTML=`<div class="grid"><article><div class="row"><h2>Repaso de hoy</h2><span class="badge">${pending.length} pendiente${pending.length===1?"":"s"}</span></div>
+ <p>${!ready?'Esperando el almacenamiento. Si tarda, cerrá las otras pestañas de la app y recargá.':!deck.length?'Importá una clase con palabras o errores para crear tus tarjetas.':pending.length?'Escribí la respuesta de memoria. Después vas a ver la solución.':'¡Estás al día!'}</p>
+ ${[['v','Vocabulario','Traducí del español al idioma de la clase','book'],['e','Correcciones','Reescribí la frase sin el error','copy']].map(([k,title,h,i])=>'<button class="item" id="deck'+k+'" '+(pending.some(c=>c.kind===k)?'':'disabled')+'>'+item(i,title+' · '+pending.filter(c=>c.kind===k).length,h)+'</button>').join('')}
+ ${pending.length?'<button class="primary" id="startAll">Repasar todo</button>':''}
+ <p>${deck.length} tarjetas en total${next?' · Próximo repaso programado el '+next:''}</p></article>
+ <aside><h2>¿Cómo funciona?</h2><p>Si acertás, la tarjeta vuelve en 1, 3, 7, 14, 30, 60 y luego cada 120 días. Si fallás, vuelve en 10 minutos y reinicia la secuencia.</p>
+ <p>Los acentos cuentan. Se ignoran mayúsculas y puntos finales.</p><button id="tryCards">Probar ejemplo en italiano</button></aside></div>`
+ for(const k of ['v','e'])el('deck'+k).onclick=()=>study(pending.filter(c=>c.kind===k),false)
+ if(pending.length)el('startAll').onclick=()=>study(pending,false)
+ el('tryCards').onclick=()=>study(cards([sample]),true)
+}
+function study(queue,trial){
+ const name=trial?'Ejemplo de italiano':languages[lang.value][0]
+ let index=0,hits=0
+ function ask(){
+  if(index===queue.length){
+   show('¡Ronda terminada!',`<h3>${hits} de ${index} respuestas correctas</h3><p>${trial?'Práctica de ejemplo. No se guardó ningún resultado.':hits===index?'¡Excelente! Tus próximos repasos ya están programados.':'Las tarjetas que fallaste vuelven a los 10 minutos de cada intento.'}</p><button class="primary" onclick="modal.close()">Terminar</button>`)
+   return
+  }
+  const c=queue[index]
+  show(name,`<div class="study"><div class="row"><span class="badge">${c.kind==='v'?'Vocabulario':'Corrección'} · L${c.lesson}</span><small>${index+1} de ${queue.length}</small></div>
+  <progress max="${queue.length}" value="${index}"></progress>
+  <form id="question"><label for="answer">${c.kind==='v'?'Traducí al '+(trial?'italiano':languages[lang.value][0].split(' ')[1].toLowerCase()):'Corregí la frase completa'}</label>
+  <h2>${esc(c.question)}</h2><input id="answer" placeholder="Escribí tu respuesta" required autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+  <div class="row" id="actions"><button class="primary">Comprobar</button><button type="button" id="skip">No sé</button></div></form>
+  <div id="result" aria-live="polite"></div></div>`)
+  const input=el('answer')
+  input.focus()
+  el('question').onsubmit=e=>{e.preventDefault();if(input.value.trim())grade(false)}
+  el('skip').onclick=()=>grade(true)
+  function grade(skip){
+   if(input.readOnly)return
+   const ok=!skip&&normalizeAnswer(input.value)===normalizeAnswer(c.answer)
+   const prev=trial?null:reviews.get(c.id)
+   const step=ok?Math.min((prev?.step||0)+1,intervals.length):0
+   const days=intervals[step-1],now=Date.now()
+   const state={id:c.id,step,due:now+(ok?days*86400000:600000),updated:now,misses:(prev?.misses||0)+(ok?0:1)}
+   input.readOnly=true
+   el('actions').hidden=true
+   function feedback(){
+    if(ok)hits++
+    if(!trial){reviews.set(c.id,state);practiceHome()}
+    if(!modal.open||el('answer')!==input)return
+    el('result').innerHTML=`<div class="response"><h3>${ok?'¡Muy bien!':skip?'Para recordar':'Revisá tu respuesta'}</h3><b>${esc(c.answer)}</b><p>${esc(c.hint)}</p><small>${trial?'Ejemplo sin guardar · ':''}Volverá en ${ok?days+(days===1?' día':' días'):'10 minutos'}.</small></div><button id="advance" class="primary">${index+1===queue.length?'Ver resultado':'Siguiente →'}</button>`
+    el('advance').onclick=()=>{index++;ask()}
+    el('advance').focus()
+   }
+   if(trial)return feedback()
+   const tx=db.transaction('reviews','readwrite')
+   tx.oncomplete=feedback
+   tx.onabort=()=>{msg.textContent='No se pudo guardar. Volvé a intentar.';input.readOnly=false;el('actions').hidden=false}
+   tx.objectStore('reviews').put(state)
+  }
+ }
+ ask()
+}
+function openPractice(){
+ tab(false);el('journal').setAttribute('aria-pressed',false);el('reviewBtn').setAttribute('aria-pressed',true)
+ el('home').hidden=true;el('practice').hidden=false;practiceHome()
+}
+el('reviewBtn').onclick=openPractice
+setInterval(()=>{if(!modal.open&&!el('practice').hidden)practiceHome()},15000)
+let notes=new Map()
+function contextFor(code,note){
+ const rows=all.filter(l=>l.idioma===code&&l.fecha<=iso(day())).sort((a,b)=>a.fecha.localeCompare(b.fecha)||a.numero-b.numero)
+ const last=rows.at(-1),{rank,repeat}=analyze(rows,day())
+ const level=[...rows].reverse().find(l=>l.nivel)?.nivel||languages[code][2]||'por determinar'
+ const words=cards(rows).filter(c=>c.kind==='v').reverse()
+ const weight=c=>{const r=reviews.get(c.id);return (r?.due>Date.now()?0:100)+(r?.misses||0)}
+ const vocab=[...new Set(words.sort((a,b)=>weight(b)-weight(a)).map(c=>c.answer))]
+ const clip=(s,n)=>{s=s.trim().replace(/\s+/g,' ');return s.length>n?s.slice(0,n-1)+'…':s}
+ const lines=['Dame la clase '+((last?.numero||0)+1)+' de '+languages[code][0].split(' ')[1]+' ('+clip(level,24)+').']
+ function line(label,data,n){if(data.length)lines.push(label+': '+clip(data.join(', '),n))}
+ line('Reforzar',rank.slice(0,5).map(r=>clip(r.name,30)+' ×'+r.count),195)
+ line('Recurrentes',repeat.slice(0,3).map(e=>clip(e.respuesta,32)+'→'+clip(e.correccion,32)),205)
+ line('Vocabulario',vocab.slice(0,8),110)
+ line('Pendiente',last?.proxima||[],140)
+ if(note.trim())lines.push('Quiero practicar: '+note.trim())
+ lines.push('Repaso, vocabulario con ejercicios y nota propia, gramática, lectura, redacción, escucha, pronunciación y conversación. Una actividad por vez. No me interrumpas. Corregí solo al final, de 1 a 10.')
+ return lines.join('\n')
+}
+el('prepare').innerHTML=item('book','Preparar próxima clase','Notas y contexto para ChatGPT')
+el('prepare').onclick=()=>{
+ if(!ready)return show('Preparar próxima clase','Esperá a que se carguen tus datos. Si tarda, cerrá las otras pestañas de la app y recargá.')
+ const code=lang.value
+ show('Preparar próxima clase','<p>'+languages[code][0]+' · Tus notas se guardan en este navegador y se incluyen en el texto.</p><label for="note">¿Qué querés practicar?</label><textarea maxlength="240" placeholder="Ej. Pedir comida y explicar una alergia" id="note"></textarea><small id="saved" role="status"></small><h3>Texto para ChatGPT</h3><textarea id="brief" readonly aria-label="Contexto"></textarea><button class="primary" id="copyBrief">Copiar contexto</button><p>Pegalo en ChatGPT para empezar la clase. Al terminar usá el prompt de cierre.</p>')
+ const input=el('note'),out=el('brief'),status=el('saved')
+ input.value=notes.get(code)?.text||''
+ out.value=contextFor(code,input.value)
+ input.oninput=()=>{
+  const record={code,text:input.value,updated:Date.now()}
+  out.value=contextFor(code,input.value)
+  status.textContent='Guardando…'
+  const tx=db.transaction('notes','readwrite')
+  tx.objectStore('notes').put(record)
+  tx.oncomplete=()=>{notes.set(code,record);if(input.value===record.text)status.textContent='Guardado · '+record.text.length+'/240'}
+  tx.onabort=()=>status.textContent='No se pudo guardar. Revisá el almacenamiento.'
+ }
+ el('copyBrief').onclick=async()=>{try{await navigator.clipboard.writeText(out.value);msg.textContent='Copiado. Pegalo en ChatGPT.'}catch{out.select();msg.textContent='Tocá Copiar en el texto seleccionado.'}}
+}
+let installer
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e})
+el('install').onclick=async()=>{
+ if(installer){const event=installer;installer=null;await event.prompt();return}
+ show('Instalar la app','<p>Esperá el aviso de disponibilidad sin conexión al pie de la página.</p><h3>Android</h3><p>En Chrome, abrí ⋮ → Agregar a la pantalla principal → Instalar.</p><h3>iPhone</h3><p>En Safari, tocá Compartir → Agregar a inicio. Si aparece, activá Abrir como app web.</p><h3>Computadora</h3><p>En Chrome o Edge, buscá el ícono de instalación en la barra de direcciones.</p><p>El cuaderno funciona sin conexión. Para las clases en ChatGPT necesitás internet. Exportá un respaldo antes de cambiar de navegador o dispositivo.</p>')
+}
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>el('offline').textContent='Disponible sin conexión').catch(()=>el('offline').textContent='No se pudo preparar el modo sin conexión. Recargá con internet.')
+}else el('offline').textContent='Este navegador no admite el modo sin conexión.'
+</script></html>
