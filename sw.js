@@ -1,4 +1,4 @@
-const cacheName='llr-app-v6-2'
+const cacheName='llr-app-v6-3'
 const url=path=>new URL(path,self.registration.scope).href
 const home=url('./')
 const assets=['./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
@@ -7,7 +7,7 @@ for(const code of ["it","fr","en","de","pt"])for(let n=0;n<6;n++)assets.push(url
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
  await Promise.all([home,...assets].map(async path=>{
-  const response=await fetch(path+'?v=62',{cache:'no-store'})
+  const response=await fetch(path+'?v=63',{cache:'no-store'})
   if(!response.ok)throw Error('Offline file missing')
   await cache.put(path,response)
  }))
