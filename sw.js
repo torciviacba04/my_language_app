@@ -1,7 +1,8 @@
-const cacheName='llr-app-v4-6'
+const cacheName='llr-app-v4-7'
 const url=path=>new URL(path,self.registration.scope).href
 const home=url('./')
 const assets=['./app.webmanifest','./192.png','./512.png'].map(url)
+for(const code of ['it','fr','en','de','pt'])for(let n=0;n<8;n++)assets.push(url('./audio/'+code+n+'.mp3'))
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
  await cache.addAll([home,...assets].map(path=>new Request(path,{cache:'reload'})))
