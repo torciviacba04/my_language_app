@@ -18,7 +18,7 @@ function atlasIcon(key){
 }
 function drawAtlas(done,index,due,w){
  const [finished,total]=learningPlan(true)
- const city={it:'ROMA',fr:'PARIS',en:'LONDON',de:'BERLIN',pt:'LISBOA'}[lang.value]
+ const city={it:'ROMA',fr:'PARIS',en:'LONDON',de:'BERLIN',pt:'LISBOA'}[Object.hasOwn(languages,document.body.dataset.city)?document.body.dataset.city:lang.value]
  const date=new Date()
  const formatted=date.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'})
  el('dayline').textContent=formatted.charAt(0).toUpperCase()+formatted.slice(1)
@@ -32,3 +32,45 @@ function drawAtlas(done,index,due,w){
  el('petAccess').innerHTML=atlasIcon('heart')+'<span>'+esc(meta('pet')||'Leo')+'<small>'+w.xp+' XP · '+w.balance+' monedas</small></span>'
 }
 if(ready)render()
+
+function chapter90(i){
+ const hub=el('hub'),tiles=el('studioTiles')
+ const hero=document.createElement('div')
+ hero.className='travel90'
+ const title=hub.querySelector('h2'),summary=hub.querySelector('p')
+ hero.append(title,summary)
+ hub.prepend(hero)
+ const tools=document.createElement('div')
+ tools.className='tools90'
+ tools.innerHTML='<label>'+atlasIcon('search')+'<input type="search" placeholder="Buscar en esta sección" aria-label="Buscar en esta sección"></label><span role="status"></span>'
+ tiles.before(tools)
+ const field=tools.querySelector('input')
+ const fold=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
+ const run=()=>{
+ const term=fold(field.value.trim())
+ let n=0
+ for(const b of tiles.children){
+ b.hidden=!fold(b.textContent).includes(term)
+ if(!b.hidden)n++
+ }
+ tools.lastChild.textContent=n?n+' opciones':'Sin resultados'
+ }
+ field.oninput=run
+ run()
+ const art={1:['suitcase','book','map','compass','cards','chart','wave'],4:['game','cup','house','gift','map'],5:['palette','person','cloud','chart','page','archive','settings']}
+ Array.from(tiles.children).forEach((b,j)=>{
+ b.querySelector('.iconTile').innerHTML=atlasIcon(art[i][j])
+ b.insertAdjacentHTML('beforeend','<span class="goto90">'+atlasIcon('arrow')+'</span>')
+ })
+}
+Object.assign(atlasPaths,{
+ search:'M18 10a8 8 0 1 1-16 0a8 8 0 1 1 16 0M16 16l6 6',
+ suitcase:'M3 7h18v13H3ZM9 7V4h6v3M7 7v13M17 7v13',
+ cards:'M7 7h14v14H7ZM3 16V3h13M11 12h6M11 16h3',
+ cup:'M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v6M7 21h10',
+ house:'M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7',
+ gift:'M3 8h18v4H3ZM5 12v9h14v-9M12 8v13M12 8Q2 9 6 4Q9 1 12 8Q15 1 18 4Q22 9 12 8',
+ palette:'M12 2a10 10 0 1 0 0 20q4 0 2-4t3-4q5 0 5-4Q21 2 12 2ZM7 10h1M11 6h1M16 8h1M6 15h1',
+ archive:'M3 3h18v5H3ZM5 8v13h14V8M9 12h6',
+ settings:'M3 6h4m4 0h10M3 17h10m4 0h4M11 6a2 2 0 1 1-4 0a2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0a2 2 0 1 1 4 0'
+})

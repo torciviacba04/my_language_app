@@ -1,4 +1,4 @@
-const cacheName='llr-app-v8-8'
+const cacheName='llr-app-v9-0'
 const url=path=>new URL(path,self.registration.scope).href
 const home=url('./')
 const assets=['./journey.js','./classics.js','./studio-88.css','./studio-88.js','./courses.js','./reader.js','./coach.js','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs','./vendor/zip.js','./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
@@ -11,7 +11,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
  await Promise.all([home,...assets].map(async path=>{
   const response=await fetch(path+'?v='+cacheName,{cache:'reload'})
-  if(path===home&&!(await response.clone().text()).includes('studio-88.js'))throw Error('Versión pendiente')
+  if(path===home&&!(await response.clone().text()).includes('LLR 9.0 ·'))throw Error('Versión pendiente')
   if(!response.ok)throw Error('Offline file missing')
   await cache.put(path,response)
  }))
@@ -42,4 +42,7 @@ self.addEventListener('fetch',event=>{
    return stored||Response.error()
   }
  })())
+})
+self.addEventListener('message',event=>{
+ if(event.data==='llr-version')event.source?.postMessage({type:'llr-version',version:cacheName})
 })

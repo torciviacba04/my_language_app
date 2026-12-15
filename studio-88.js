@@ -35,7 +35,7 @@ function studioNav(i){
  4:[['Arcade','Ocho maneras de practicar',arcade,'🕹️'],['Misiones y tienda','Premios, accesorios y racha',morePage,'🏆'],['Casa de Leo','Nombre, ropa y decoración',wardrobe,'🦁'],['Cofre diario','Un premio por día de práctica',chest,'🎁'],['Pasaporte','Coleccioná sellos',passport,'🌍']],
  5:[['Apariencia e idioma','Colores, fondos y traducción',design85,'👤'],['Mi perfil','Objetivos y privacidad',settingsPage,'👤'],['Cuenta','Ingreso y sincronización',accountPage,'☁️'],['Análisis','Fortalezas y temas pendientes',insights,'📈'],['Informe mensual','Notas, tiempo y PDF',()=>monthly(),'📊'],['Respaldos','Exportar e importar',()=>el('backup').click(),'🗃️'],['Más herramientas','Prompts, evaluaciones y ayuda',morePage,'⚙️']]
  }
- makeTiles(el('studioTiles'),options[i])
+ makeTiles(el('studioTiles'),options[i]);chapter90(i)
  }
  window.scrollTo(0,0)
 }

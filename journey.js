@@ -330,20 +330,21 @@ Preparar próxima clase|Prepara la prossima lezione|Préparer le prochain cours|
 let interface85='es',uiEngine85,translated85=new WeakMap()
 const uiCache85=new Map()
 function design85(){
- show('Apariencia e idioma',`<div id="design85"><label>Idioma de la interfaz<select id="ui85">${explainOptions.map(r=>'<option value="'+r[1]+'">'+r[2]+'</option>').join('')}</select></label><p id="translation85">Los menús principales funcionan sin conexión. El navegador puede descargar un paquete para traducir más controles. Los ejercicios mantienen su idioma.</p><label>Colores<select id="color85"><option value="green">Bosque</option><option value="plum">Ciruela</option><option value="blue">Océano</option></select></label><label>Fondo<select id="paper85"><option value="plain">Liso</option><option value="dots">Puntos</option><option value="lines">Cuaderno</option><option value="linen">Arena</option></select></label><button id="save85" class="primary">Guardar</button><button onclick="settingsPage()">Mi perfil</button><button onclick="accountPage()">Cuenta</button></div>`)
+ show('Apariencia e idioma',`<div id="design85"><label>Idioma de la interfaz<select id="ui85">${explainOptions.map(r=>'<option value="'+r[1]+'">'+r[2]+'</option>').join('')}</select></label><p id="translation85">Los menús principales funcionan sin conexión. El navegador puede descargar un paquete para traducir más controles. Los ejercicios mantienen su idioma.</p><label>Postal de fondo<select id="city85"><option value="auto">Según el idioma de estudio</option><option value="it">Roma</option><option value="fr">París</option><option value="en">Londres</option><option value="de">Berlín</option><option value="pt">Lisboa</option></select></label><label>Colores<select id="color85"><option value="green">Bosque</option><option value="plum">Ciruela</option><option value="blue">Océano</option></select></label><label>Fondo<select id="paper85"><option value="plain">Liso</option><option value="dots">Puntos</option><option value="lines">Cuaderno</option><option value="linen">Arena</option></select></label><button id="save85" class="primary">Guardar</button><button onclick="settingsPage()">Mi perfil</button><button onclick="accountPage()">Cuenta</button></div>`)
  const pref=meta('design85','global')||{}
- for(const id of ['ui','color','paper'])if(pref[id])el(id+'85').value=pref[id]
+ for(const id of ['ui','color','paper','city'])if(pref[id])el(id+'85').value=pref[id]
  el('save85').onclick=async e=>{
- const data={ui:el('ui85').value,color:el('color85').value,paper:el('paper85').value}
+ const data={city:el('city85').value,ui:el('ui85').value,color:el('color85').value,paper:el('paper85').value}
  e.target.disabled=true
  const translator=getTranslator(data.ui,true).catch(()=>null)
  await remember('design85',data,'global')
- apply85();if(e.target.isConnected)modal.close()
+ apply85();refreshStudio();if(e.target.isConnected)modal.close()
  translator.then(t=>{if(t&&interface85===data.ui){uiEngine85=t;translateUI85()}})
  }
 }
 function apply85(){
  const pref=meta('design85','global')||{}
+ document.body.dataset.city=pref.city||'auto'
  document.body.dataset.color=pref.color||'green'
  document.body.dataset.paper=pref.paper||'plain'
  const code=pref.ui||'es'
