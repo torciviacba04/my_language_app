@@ -87,7 +87,7 @@ main>.switch{display:grid;grid-template-columns:repeat(6,1fr)}
 dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage{display:block;margin-bottom:8px}
 .pathway{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:18px 0}.pathway b{background:var(--soft);padding:10px;border-radius:50%;font-size:13px}.pathway .now{background:#74df32;color:#124110;box-shadow:0 4px #48aa15}.spark{position:absolute;top:0;width:8px;height:14px;pointer-events:none}
 #daily{margin:14px auto 24px;width:100%;max-width:520px}#more h3{margin:18px 0 8px}#more .grid{align-items:start}
-#routeBtn{margin-top:14px;color:var(--green);max-width:100%}#options button{margin:5px 3px}#puzzle{font-size:19px;margin:12px 0}#options input{width:100%}</style>
+#routeBtn{margin-top:14px;color:var(--green);max-width:100%}#options button{margin:5px 3px}#puzzle{font-size:19px;margin:12px 0}#options input{width:100%}.bookCover{padding:22px;background:linear-gradient(120deg,#143b65,#116765);border-left:9px solid #ffbd43;color:white;border-radius:6px 18px 18px 6px}.bookCover h2{font:700 31px Georgia,serif;color:white;margin:15px 0}.bookLine{border-bottom:1px solid #90a5ba66;padding:12px 0;line-height:1.9}.bookLine label{display:inline;font-size:17px}.bookLine input{display:inline-block;width:9em;max-width:100%;font-size:16px;padding:7px;margin:3px;border-radius:8px}.bookLine[data-result=yes] input{border-color:#43ac48}.bookLine[data-result=no] input{border-color:#ef874b}.bookLine div{font-size:14px;font-weight:bold}#bookOpen{margin-bottom:16px;width:100%}#content a{color:inherit;text-decoration:underline}</style>
 
 <header><nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21"/></svg><strong aria-label="Language Learning Revolution"><span>Language Learning Revolution</span><abbr title="Language Learning Revolution">LLR</abbr></strong><select id="lang" aria-label="Idioma"></select><button id="theme" aria-label="Cambiar tema"></button></nav></header>
 <main><div class="cloudRow"><span id="cloudLabel" role="status">Cuaderno local</span><button id="account">Ingresar</button></div><section><div><small id="level"></small><h1 id="hello"></h1><button class="primary" id="add">＋　Importar lección</button></div>
@@ -132,7 +132,7 @@ dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage
 </section>
 <div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button><button id="shelfBtn" aria-pressed="false">Biblioteca</button><button id="moreBtn" aria-pressed="false">Más</button></div><div id="shelf" hidden></div><div id="more" hidden></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><button id="routeBtn">🧭 Mi ruta libre · Aprender sin clase</button> <button class="primary" id="daily">⚡ Empezar entrenamiento diario</button><div id="home" class="grid"><article><div class="row"><h2>Historial de lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
 <aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 6.1 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 6.2 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
 <script src="./supabase.js"></script><script>
 const client=window.supabase?.createClient('https://hjgyrwthmhzjcepwqsyb.supabase.co','sb_publishable_Y1J7d_Z2B8fwm5hva4Ra7Q_nlTVba9c',{auth:{detectSessionInUrl:false,flowType:'pkce',storageKey:'llr-auth'}})
@@ -804,6 +804,7 @@ function library(){
  }
  el('shelf').innerHTML=`<article><div class="row"><h2>Biblioteca</h2><button id="diagnose">Diagnóstico · 12 preguntas</button></div>
  <p>${estimate(lang.value)?'Diagnóstico escrito · '+esc(estimate(lang.value)):'Podés estimar tu nivel inicial antes de la primera clase.'}</p>
+ ${studyBooks[lang.value]?'<button class="primary" id="bookOpen" onclick="workbook()">📚 Libro de actividades · '+(lang.value==='it'?'Piacere!':'Français Interactif')+'</button>':''}
  <div class="switch"><button>Diccionario</button><button>Gramática</button><button>Errores</button></div>
  <div class="row"><input type="search" id="lookup" placeholder="Buscar en tus clases" aria-label="Buscar"><select id="kindFilter" aria-label="Estado"></select></div>
  <p id="voiceHint" role="status"></p><div id="found"></div></article>`
@@ -1303,5 +1304,80 @@ function trailRun(queue){
  draw()
 }
 el('routeBtn').onclick=journey
+
+const studyBooks={"it": [{"url": "esercizio-capitolo-1-avere-e-numeri", "title": "Avere", "task": "Completá con avere en presente.", "tip": "Io ho, tu hai, lui o lei ha, noi abbiamo, voi avete, loro hanno. Para decir la edad también usás avere.", "rows": [["Loro ", "hanno", " due amici."], ["Io ", "ho", " bisogno di tre penne."], ["Marta ", "ha", " diciassette anni."], ["Noi non ", "abbiamo", " una macchina."], ["Tu ", "hai", " sei cani."], ["Tu e Laura non ", "avete", " uno zaino."], ["Marco e Paolo ", "hanno", " ventuno anni."], ["Voi ", "avete", " quattordici penne."], ["Io ", "ho", " nove gatti."], ["Nicola ", "ha", " trentasei libri."]], "license": "by-nc-sa"}, {"url": "esercizio-capitolo-1-avere-e-numeri", "title": "I numeri", "task": "Escribí el número en letras.", "tip": "Antes de uno y otto se pierde la última vocal de la decena, como en ventuno.", "rows": [["7 ", "sette", ""], ["15 ", "quindici", ""], ["31 ", "trentuno", ""], ["19 ", "diciannove", ""], ["100 ", "cento", ""], ["58 ", "cinquantotto", ""], ["46 ", "quarantasei", ""], ["22 ", "ventidue", ""], ["79 ", "settantanove", ""], ["95 ", "novantacinque", ""]], "license": "by-nc-sa"}, {"url": "esercizi-capitolo-2-nomi-e-articolo-indeterminativo", "title": "Dal singolare al plurale", "task": "Pasá al plural.", "tip": "En general, -o y -e pasan a -i. En femenino, -a suele pasar a -e. Las palabras con vocal final acentuada y muchos préstamos quedan iguales.", "rows": [["gatto - ", "gatti", ""], ["parola - ", "parole", ""], ["città - ", "città", ""], ["cane - ", "cani", ""], ["bar - ", "bar", ""]], "license": "by-nc-sa"}, {"url": "esercizi-capitolo-2-nomi-e-articolo-indeterminativo", "title": "Dal plurale al singolare", "task": "Pasá al singular.", "tip": "Para conservar el sonido de la c, algunas palabras suman una h en el plural, como amica y amiche.", "rows": [["bambine - ", "bambina", ""], ["pacchi - ", "pacco", ""], ["lezioni - ", "lezione", ""], ["zaini - ", "zaino", ""], ["amiche - ", "amica", ""]], "license": "by-nc-sa"}, {"url": "esercizi-capitolo-2-nomi-e-articolo-indeterminativo", "title": "Un, uno, una, un’", "task": "Escribí el artículo indefinido. Incluí el apóstrofo cuando corresponda.", "tip": "Usá uno antes de z o s seguida de consonante. Antes de vocal, usá un en masculino y un’ en femenino.", "rows": [["", "un", " bambino"], ["", "una", " stazione"], ["", "uno", " sport"], ["", "un'", "amica"], ["", "un", " cane"], ["", "un", " soldato"], ["", "una", " città"], ["", "uno", " zio"], ["", "un'", "aranciata"], ["", "una", " pizza"]], "license": "by-nc-sa"}, {"url": "esercizi-preposizioni", "title": "Le preposizioni", "task": "Completá con la preposición simple o articulada.", "tip": "Usá a con ciudades e in con países. Delante del artículo, algunas preposiciones se unen a él, como in + il → nel.", "rows": [["Barbara va ", "a", " Roma oggi."], ["I ragazzi studiano ", "in", " biblioteca."], ["Lo zaino ", "degli", " studenti è grande."], ["Vivo ", "a", " Iowa City."], ["Quest'estate vado ", "in", " Italia."], ["Dove sono le chiavi ", "di", " Tommaso?"], ["Vado a letto ", "a", " mezzanotte."], ["Metti il latte ", "nel", " frigorifero."], ["Dai i regali ", "ai", " bambini."]], "license": "by-nc-sa"}, {"url": "esercizi-passato-prossimo", "title": "Oggi e ieri", "task": "Usá el verbo de la primera oración en passato prossimo.", "tip": "En estas oraciones necesitás avere y el participio. Para los verbos regulares en -are, cambiá -are por -ato.", "rows": [["Oggi io e Michela visitiamo il Colosseo. Ieri ", "abbiamo visitato", " i Musei Vaticani."], ["Oggi Francesco e Alì giocano a tennis. Ieri, invece, ", "hanno giocato", " a calcio."], ["Oggi prenoto la visita al museo. Ieri ", "ho prenotato", " l'albergo."], ["Oggi Elisa studia tutto il giorno perché ieri non ", "ha studiato", "."], ["Oggi mangiamo a casa. Ieri sera ", "abbiamo mangiato", " in un nuovo ristorante in centro."], ["Paghi con la carta di credito oggi? Ieri ", "hai pagato", " in contanti."]], "license": "by-nc-sa"}, {"url": "esercizi-passato-prossimo", "title": "Passato prossimo", "task": "Pasá al pasado sin cambiar la persona.", "tip": "Con essere, el participio concuerda con el sujeto. Con avere, en estos ejemplos el participio no cambia.", "rows": [["capisco - ", "ho capito", ""], ["leggono - ", "hanno letto", ""], ["facciamo - ", "abbiamo fatto", ""], ["va - ", "è andato/è andata", ""], ["dai - ", "hai dato", ""], ["prendo - ", "ho preso", ""], ["mangi - ", "hai mangiato", ""], ["siete - ", "siete stati/siete state", ""], ["vengono - ", "sono venuti/sono venute", ""], ["studi - ", "hai studiato", ""], ["dite - ", "avete detto", ""], ["scrivono - ", "hanno scritto", ""], ["esci - ", "sei uscito/sei uscita", ""], ["partiamo - ", "siamo partiti/siamo partite", ""], ["hanno - ", "hanno avuto", ""]], "license": "by-nc-sa"}], "fr": [{"url": "le-verbe-etre", "title": "Être", "task": "Escribí la forma de être en presente.", "tip": "Je suis, tu es, il o elle est, nous sommes, vous êtes, ils o elles sont. Conservá el acento de êtes.", "rows": [["Je ", "suis", ""], ["Tu ", "es", ""], ["Elle ", "est", ""], ["Nous ", "sommes", ""], ["Vous ", "êtes", ""], ["Ils ", "sont", ""]], "license": "by"}, {"url": "les-nombres-0-69", "title": "Les nombres", "task": "Escribí cada número en letras.", "tip": "Del 17 al 19 se combina dix con la unidad y se usa un guion. Hasta el 16 hay formas propias.", "rows": [["15 ", "quinze", ""], ["12 ", "douze", ""], ["4 ", "quatre", ""], ["2 ", "deux", ""], ["14 ", "quatorze", ""], ["17 ", "dix-sept", ""], ["19 ", "dix-neuf", ""], ["22 ", "vingt-deux", ""], ["62 ", "soixante-deux", ""]], "license": "by-nc-sa"}, {"url": "les-articles-indefinis", "title": "Un, une, des", "task": "Agregá el artículo indefinido.", "tip": "Un acompaña a un masculino singular y une a un femenino singular, incluso ante vocal. En plural usá des.", "rows": [["", "un", " tatou"], ["", "un", " bureau"], ["", "une", " université"], ["", "des", " livres"], ["", "une", " feuille"], ["", "des", " universités"]], "license": "by"}, {"url": "le-verbe-avoir", "title": "Avoir", "task": "Escribí la forma de avoir en presente.", "tip": "J’ai, tu as, il o elle a, nous avons, vous avez, ils o elles ont. La e de je desaparece ante la vocal de ai.", "rows": [["J’", "ai", ""], ["Tu ", "as", ""], ["Il ", "a", ""], ["Nous ", "avons", ""], ["Vous ", "avez", ""], ["Elles ", "ont", ""]], "license": "by-sa"}]}
+function workbook(){
+ const k=lang.value,chapters=studyBooks[k]
+ if(!chapters)return
+ const [title,author,root]=k==='it'?['Piacere!','Lucia Gemmani, Irene Lottini y Claudia Sartini-Rideout','https://pressbooks.uiowa.edu/piacere/']:['Français Interactif','Dra. Morgane Haesen','https://utexas.pressbooks.pub/francais-interactif/']
+ const key=(i,j)=>'book1/'+i+'/'+j
+ const state=(i,j)=>meta(key(i,j),k)||{}
+ const correct=(i,j)=>state(i,j).ok===true
+ const count=i=>chapters[i].rows.filter((_,j)=>correct(i,j)).length
+ const total=chapters.reduce((n,c)=>n+c.rows.length,0)
+ const credits='<p><small>© '+author+'. Selección y adaptación de LLR con consignas y pistas en español. Cada página conserva su licencia de origen.</small></p><a href="'+root+'" target="_blank" rel="noopener noreferrer">Abrir libro completo en línea ↗</a>'
+ function contents(){
+ const n=chapters.reduce((n,c,i)=>n+count(i),0)
+ const last=meta('bookmark1',k)
+ show('Libro de actividades','<section class="bookCover"><small>'+languages[k][0]+' · EDICIÓN INTERACTIVA</small><h2>'+title+'</h2><b>'+n+' de '+total+' respuestas correctas</b><progress value="'+n+'" max="'+total+'"></progress></section><p>Escribí en los espacios del libro. Tus respuestas se guardan mientras avanzás, incluso sin conexión.</p><button id="resumeBook" class="primary">'+(Number.isInteger(last)?'Retomar página '+(last+1):'Empezar')+'</button><div class="stack" id="chapterList"></div>'+credits)
+ el('resumeBook').onclick=()=>page(Number.isInteger(last)&&chapters[last]?last:0)
+ chapters.forEach((c,i)=>{
+ const b=document.createElement('button')
+ b.textContent=(count(i)===c.rows.length?'✓ ':'')+(i+1)+'. '+c.title+' · '+count(i)+'/'+c.rows.length
+ b.onclick=()=>page(i);el('chapterList').append(b)
+ })
+ }
+ function page(i){
+ const c=chapters[i]
+ remember('bookmark1',i,k)
+ show(title,'<div class="row wrap"><button id="bookIndex">☰ Índice</button><b>Página '+(i+1)+' de '+chapters.length+'</b></div><h2>'+c.title+'</h2><p>'+c.task+'</p><details><summary>Ver pista</summary><p>'+c.tip+'</p></details><form id="worksheet"><div id="lines"></div><p id="savedBook" role="status"></p><button class="primary" id="markPage">Corregir página</button></form><p id="bookScore" role="status"></p><div class="row wrap"><button id="prevPage">← Anterior</button><button id="nextPage">'+(i===chapters.length-1?'Ver índice':'Siguiente →')+'</button></div><p><a href="'+root+'chapter/'+c.url+'/" target="_blank" rel="noopener noreferrer">Actividad original ↗</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/'+c.license+'/4.0/">CC '+c.license.toUpperCase()+' 4.0</a></p>'+credits)
+ const score=el('bookScore'),saved=el('savedBook'),form=el('worksheet')
+ let pending=0
+ function track(p){
+ pending++;saved.textContent='Guardando…'
+ return p.then(()=>{if(!--pending)saved.textContent='✓ Guardado en este dispositivo'})
+ }
+ function report(){score.textContent=count(i)===c.rows.length?'¡Página completa!':count(i)+' de '+c.rows.length+' correctas'}
+ const fields=c.rows.map(([before,answers,after],j)=>{
+ const line=document.createElement('div'),opts=answers.split('/')
+ line.className='bookLine'
+ line.innerHTML='<label><small>'+(j+1)+'. </small>'+esc(before)+'<input maxlength="70" autocapitalize="none" autocomplete="off" spellcheck="false" lang="'+k+'">'+esc(after)+'</label><div></div>'
+ el('lines').append(line)
+ const input=line.querySelector('input'),feedback=line.lastChild
+ input.value=state(i,j).value||''
+ function paint(ok){
+ line.dataset.result=ok===true?'yes':ok===false?'no':''
+ feedback.textContent=ok===true?'✓ Correcto':ok===false?'Revisá tu respuesta. Modelo del libro · '+opts.join(' / '):''
+ }
+ paint(state(i,j).ok)
+ input.oninput=()=>{paint();score.textContent='';track(remember(key(i,j),{value:input.value},k))}
+ return async()=>{
+ if(!input.value.trim()){feedback.textContent='Pendiente';return}
+ const ok=opts.some(a=>normalizeAnswer(a)===normalizeAnswer(input.value))
+ paint(ok)
+ if(state(i,j).ok===ok&&state(i,j).value===input.value)return
+ const id='@'+k+'/activity/book1-'+i+'-'+j
+ const writes=[remember(key(i,j),{value:input.value,ok},k)]
+ if(ok&&!reviews.has(id))writes.push(remember('activity/book1-'+i+'-'+j,{type:'libro',date:iso(day()),ok:true},k))
+ await track(Promise.all(writes))
+ }
+ })
+ report()
+ form.onsubmit=async e=>{
+ e.preventDefault()
+ const button=el('markPage');button.disabled=true
+ try{await Promise.all(fields.map(fn=>fn()));if(!form.isConnected)return
+ report();render()
+ const missed=form.querySelector('[data-result="no"]')
+ if(missed)missed.scrollIntoView({block:'center'})
+ else if(count(i)===fields.length)celebrate()
+ }finally{button.disabled=false}
+ }
+ el('bookIndex').onclick=contents
+ el('prevPage').disabled=!i;el('prevPage').onclick=()=>page(i-1)
+ el('nextPage').onclick=()=>i+1===chapters.length?contents():page(i+1)
+ }
+ contents()
+}
 
 </script></html>

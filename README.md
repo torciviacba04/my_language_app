@@ -40,3 +40,12 @@ El perfil y el historial de práctica forman parte del cuaderno. La última edic
 
 ## LLR 6.1 · Mi ruta libre
 Sin importar una clase, elegí uno de seis temas o tocá Continuar. Cada idioma tiene 30 frases modelo. Practicá su significado, el orden y la escritura de memoria. El corrector compara con la ficha y puede rechazar alternativas válidas. Los aciertos programan repasos a 1, 3 y 7 días. Los errores vuelven en 10 minutos y se pueden reintentar enseguida. El avance de la ruta se guarda por idioma sin asignar un nivel MCER. Cada tema dominado da una medalla y 15 monedas una sola vez. Hay tres misiones diarias adicionales y nuevos accesorios en Más.
+
+## LLR 6.2 · Libros de actividades
+Elegí Italiano o Francés y entrá en Biblioteca → Libro de actividades. Cada página permite escribir, consultar pistas, guardar borradores y corregir contra las respuestas previstas. Las actividades seleccionadas funcionan sin conexión. Los enlaces a los originales requieren internet. Los borradores, las correcciones y la última página se incluyen en el respaldo del cuaderno y en la sincronización de cuenta.
+
+### Material educativo adaptado
+LLR seleccionó ejercicios y tarjetas, tradujo las consignas al español, agregó pistas, simplificó ejemplos y adaptó la presentación y corrección. Los materiales conservan sus licencias respectivas. Cada página incluye un enlace directo a la fuente y su licencia.
+
+- [Piacere!](https://pressbooks.uiowa.edu/piacere/) © Lucia Gemmani, Irene Lottini y Claudia Sartini-Rideout. Ejercicios sobre avere, números, sustantivos, artículos, preposiciones y passato prossimo bajo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- [Français Interactif](https://utexas.pressbooks.pub/francais-interactif/) © Dr. Morgane Haesen, University of Texas at Austin. [Être](https://utexas.pressbooks.pub/francais-interactif/chapter/le-verbe-etre/) y [artículos indefinidos](https://utexas.pressbooks.pub/francais-interactif/chapter/les-articles-indefinis/) bajo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Números](https://utexas.pressbooks.pub/francais-interactif/chapter/les-nombres-0-69/) bajo [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). [Avoir](https://utexas.pressbooks.pub/francais-interactif/chapter/le-verbe-avoir/) bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
