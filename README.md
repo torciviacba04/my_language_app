@@ -78,3 +78,13 @@ PDF.js 4.10.38, fflate 0.8.4 y WebLLM 0.2.89 se incluyen en vendor con sus licen
 
 ## LLR 8.1 · Cuaderno de viaje
 La portada muestra una postal diferente según el idioma. El menú está a la izquierda en computadora y debajo en el celular. Elegí Juegos → Casa de Leo para personalizar a tu compañero o Hablar → Conversá con Leo para practicar. Las ilustraciones, el ícono y las fuentes se guardan con la app para usarlos sin conexión. Tipografías DM Sans y Fraunces bajo licencia SIL Open Font License, incluida en atlas/.
+
+## LLR 8.5 · Juegos y viajes
+
+En Juegos → Arcade hay doce crucigramas por idioma con guardado por tablero. El plan de inicio propone bloques de cinco minutos según las notas recientes, los repasos y los resultados. Las estimaciones por habilidad son orientativas y las pruebas cortas solo cambian la dificultad de práctica.
+
+En Aprender → Pasaporte elegí un país y una ciudad. Cada parada tiene doce actividades. Los sellos históricos se conservan. El final de país se abre al completar todas las actividades y entrega un recuerdo. En Aprender → Mi vida en otro idioma hay ocho capítulos con decisiones y recompensas. En Casa de Leo podés arrastrar muebles.
+
+Biblioteca → Lecturas por nivel incluye microrrelatos originales con preguntas. La narración usa voces del dispositivo. Los libros importados, notas y marcadores del lector se guardan en este navegador. Los mapas se basan en datos de Natural Earth de dominio público.
+
+Perfil → Apariencia e idioma permite elegir paleta, fondo e idioma de menús. La traducción de controles adicionales depende de Translator del navegador. Algunos textos siguen en español.

@@ -62,7 +62,7 @@ async function readingRoom(){
  e.target.disabled=true;msg.textContent='Leyendo…'
  try{const book=await extractBook(f);if(!area.isConnected||!modal.open||k!==lang.value)return;await bookStore('put',book);readPage(book)}catch(err){msg.textContent='No pude abrir el libro. '+(err.message||'Probá con otro archivo.')}finally{e.target.disabled=false}
  }
- try{for(const b of (await bookStore('getAll')).filter(x=>x.k===lang.value&&!x.id.startsWith('classic-'))){
+ try{for(const b of (await bookStore('getAll')).filter(x=>x.k===lang.value&&!x.id.startsWith('classic-')&&!x.id.startsWith('graded-'))){
  const item=document.createElement('button');item.textContent=b.name+' · '+(b.pos+1)+'/'+b.pages.length;item.onclick=()=>readPage(b);area.append(item)
  }}catch{msg.textContent='El almacenamiento de libros no está disponible.'}
 }
@@ -101,4 +101,5 @@ function readPage(b){
  el('flash8').onclick=async()=>{if(!target.value.trim())return m.textContent='Agregá el significado.';await remember(key,{a:w,q:target.value.trim()},b.k);m.textContent='Tarjeta lista en Repaso.';refreshStudio()}
  }
  })
+ readingTools85(b,n,save)
 }

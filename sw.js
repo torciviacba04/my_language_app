@@ -1,7 +1,7 @@
 const cacheName='llr-app-v8-5'
 const url=path=>new URL(path,self.registration.scope).href
 const home=url('./')
-const assets=['./classics.js','./studio.css','./studio.js','./courses.js','./reader.js','./coach.js','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs','./vendor/zip.js','./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
+const assets=['./journey.js','./classics.js','./studio.css','./studio.js','./courses.js','./reader.js','./coach.js','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs','./vendor/zip.js','./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
 for(const f of ['atlas.js','atlas.css','mark.svg','it.svg','fr.svg','en.svg','de.svg','pt.svg','sans.ttf','bold.ttf','serif.ttf'])assets.push(url('./atlas/'+f))
 for(const k of ["it","fr","en","de","pt"])assets.push(url("./immersion/"+k+".mp4"),url("./immersion/"+k+".mp3"))
 for(const code of ["it","fr","en","de","pt"])assets.push(url("./leo/"+code+".json"))

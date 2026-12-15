@@ -133,7 +133,7 @@ dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage
 </section>
 <div id="hub" hidden></div><div id="todayPlan"></div><div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button><button id="shelfBtn" aria-pressed="false">Biblioteca</button><button id="moreBtn" aria-pressed="false">Más</button></div><div id="shelf" hidden></div><div id="more" hidden></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><div id="home" class="grid"><article><div class="row"><h2>Mis lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
 <aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 8.1 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 8.5 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
 <script src="./supabase.js"></script><script>
 const client=window.supabase?.createClient('https://hjgyrwthmhzjcepwqsyb.supabase.co','sb_publishable_Y1J7d_Z2B8fwm5hva4Ra7Q_nlTVba9c',{auth:{detectSessionInUrl:false,flowType:'pkce',storageKey:'llr-auth'}})
@@ -145,7 +145,7 @@ const cloudLabel=document.getElementById('cloudLabel')
 let syncing=false,again=false,timerCloud,cloudReady=false
 function elMobile(s){const m=document.getElementById("mobileState");m.hidden=!owner;m.textContent=s}
 function statusCloud(s){
- cloudLabel.textContent=s;elMobile(s)
+ cloudLabel.textContent=s;elMobile(s);window.connectivity85?.()
  const state=document.getElementById('stateCloud')
  if(state)state.textContent=s
 }
@@ -315,7 +315,7 @@ tx.oncomplete=()=>{notes=new Map(n.result.map(x=>[x.code,x]));storedLessons=r.re
 lang.value=localStorage.language||'it'
 lang.onchange=()=>{localStorage.language=lang.value;if(!el('hub').hidden)return studioNav(+document.body.dataset.area);render()}
 function render(){
- document.body.dataset.scene=lang.value
+ window.apply85?.();window.connectivity85?.();document.body.dataset.scene=lang.value
 const rows=all.filter(l=>l.idioma===lang.value).sort((a,b)=>b.fecha.localeCompare(a.fecha)||b.numero-a.numero)
 const [name,greet,start]=languages[lang.value]
 const currentLevel=rows.find(l=>l.fecha<=iso(day())&&l.nivel)?.nivel||estimate(lang.value);level.textContent=name.split(' ')[1]+(currentLevel?'　·　'+currentLevel:'')
@@ -812,7 +812,7 @@ function library(){
   for(const e of l.errores)if(e.seccion==='gramatica'||/verbo|conjug|auxiliar|preposici|gram|artículo|concordancia|pronombre/i.test(e.categoria))grammar.push([e.categoria,e.explicacion,e.correccion,l.numero])
  }
  el('shelf').innerHTML=`<div class="atlasHead"><h2>Biblioteca</h2><p>${languages[lang.value][0]} · Lecturas y actividades</p></div>
- <div class="bookRack">
+ <button class="primary" onclick="shelf85()">Lecturas por nivel · A1 a C2</button><div class="bookRack">
  ${studyBooks[lang.value]?'<button id="bookOpen" onclick="workbook()"><small>Libro de actividades</small><b>'+(lang.value==='it'?'Piacere!':'Français Interactif')+'</b>'+atlasIcon('pen')+'</button><button id="readBook" onclick="workbook(true)"><small>Lectura guiada</small><b>'+(lang.value==='it'?'Pinocchio':'Le tour du monde')+'</b>'+atlasIcon('book')+'</button>':''}
  <button class="item" onclick="readingRoom()"><small>Clásicos, PDF y EPUB</small><b>Mis lecturas</b>${atlasIcon('page')}</button></div>
  <article><div class="row wrap"><h2>Mis apuntes</h2><button id="diagnose">Diagnóstico · 12 preguntas</button></div>
@@ -1713,4 +1713,4 @@ function talkSetup(){
  }
 }
 
-</script><script src="./courses.js"></script><script src="./studio.js"></script><script src="./atlas/atlas.js"></script><script src="./classics.js"></script><script src="./reader.js"></script><script src="./coach.js"></script></html>
+</script><script src="./courses.js"></script><script src="./journey.js"></script><script src="./studio.js"></script><script src="./atlas/atlas.js"></script><script src="./classics.js"></script><script src="./reader.js"></script><script src="./coach.js"></script></html>
