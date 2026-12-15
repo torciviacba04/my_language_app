@@ -1060,7 +1060,7 @@ function celebrate(){document.body.classList.add('hooray');setTimeout(()=>docume
 function sprint(){
  const misses=[],questions=shuffled([...exams[lang.value]]),end=Date.now()+60000
  let i=0,hits=0
- show('Contrarreloj','<div id="ticker"></div><div id="speedItem"></div>')
+ show('Contrarreloj','<div class="playBanner">'+gameArt(7)+'<strong id="ticker"></strong></div><div id="speedItem"></div>')
  const clock=el('ticker')
  const timer=setInterval(()=>{if(!clock.isConnected||!modal.open)return clearInterval(timer);clock.textContent=Math.max(0,Math.ceil((end-Date.now())/1000))+' segundos · '+hits+' aciertos';if(Date.now()>=end)finish()},200)
  function finish(){clearInterval(timer);show('Tiempo de descansar','<h2>'+hits+' aciertos en '+i+' intentos</h2>'+misses.map(([q,a,c])=>'<p>'+esc(q)+'<br>Elegiste «'+esc(a)+'». Respuesta correcta · <b>'+esc(c)+'</b></p>').join('')+'<button onclick="arcade()">Juegos</button>');if(hits)celebrate()}

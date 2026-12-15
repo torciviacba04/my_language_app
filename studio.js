@@ -200,20 +200,108 @@ function words8(){
 }
 const games=['Memotest','Sopa de letras','Ahorcado','Crucigrama','Ordenar la frase','Detectar errores','Traducción','Contrarreloj']
 function arcade(){
- const descriptions=['Asociá cuatro palabras con su significado','Encontrá tres palabras a partir de su traducción','Descubrí las letras y cuidá los seis intentos','Completá dos palabras que comparten una letra','Construí una oración y revisá el orden','Probá una regla en dos contextos','Recordá la palabra con una pista opcional','Resolvé en un minuto y revisá tus errores']
- const icons=['◫','⌕','Aa','▦','⇆','✓','文','◷']
+ const descriptions=['Asociá cuatro palabras con su significado','Encontrá tres palabras a partir de su traducción','Descubrí las letras y cuidá los seis intentos','12 tableros con pistas y cruces','Construí una oración y revisá el orden','Probá una regla en dos contextos','Recordá la palabra con una pista opcional','Resolvé en un minuto y revisá tus errores']
+ 
  show('Juegos','<div class="playBanner"><small>LABORATORIO DE IDIOMAS</small><h3>¿Qué querés entrenar?</h3><button id="guided">Ronda guiada · 3 retos</button></div><div id="arcadeMenu"></div>')
  games.forEach((name,i)=>{
  const b=document.createElement('button')
- b.innerHTML='<span aria-hidden="true">'+icons[i]+'</span><strong>'+name+'</strong><small>'+descriptions[i]+'</small>'
+ b.innerHTML='<span aria-hidden="true" class="gameArt">'+gameArt(i)+'</span><strong>'+name+'</strong><small>'+descriptions[i]+'</small>'
  b.onclick=()=>i===7?sprint():play8(i)
  el('arcadeMenu').append(b)
  })
  el('guided').onclick=()=>play8(6,0)
 }
+const crosswordLayouts={"it":[[[44,15,12],[22,19,12],[1,24,12],[6,26,1],[9,34,12],[7,43,1],[0,63,1],[4,65,12],[29,68,12],[17,72,1],[5,73,12],[47,79,1],[41,100,1],[39,120,1]],[[0,0,1],[43,2,12],[46,8,12],[26,17,12],[40,22,12],[24,29,1],[45,36,12],[23,50,1],[29,75,12],[11,79,1],[22,86,1],[7,108,1],[17,113,1]],[[19,1,12],[27,1,1],[31,24,1],[49,30,12],[7,51,12],[48,54,1],[16,60,12],[24,63,1],[2,81,12],[22,84,1],[13,90,1],[11,91,12],[18,120,1],[29,126,1]],[[44,4,12],[0,4,1],[4,6,12],[22,13,1],[11,13,12],[10,34,12],[30,55,12],[1,63,1],[5,73,12],[47,79,1],[24,89,12],[31,96,1],[46,123,1],[17,125,1]],[[14,4,12],[0,7,12],[11,9,12],[48,13,1],[22,37,1],[45,42,12],[6,42,1],[34,48,12],[43,62,1],[19,63,12],[10,80,12],[18,89,1],[5,96,1],[4,125,1]],[[7,0,1],[24,1,12],[13,6,1],[40,9,12],[29,28,12],[44,28,1],[30,36,1],[46,36,12],[43,62,1],[20,63,12],[3,66,12],[6,92,12],[22,101,1],[18,127,1]],[[4,6,12],[41,13,12],[30,16,12],[46,16,1],[48,24,1],[15,46,12],[23,63,1],[19,66,12],[27,87,1],[0,87,12],[7,92,12],[29,96,1],[16,120,1],[3,127,1]],[[26,6,12],[30,9,12],[7,12,1],[13,15,12],[24,18,1],[18,36,1],[19,42,1],[46,61,1],[23,61,12],[17,63,1],[15,82,12],[3,92,12],[49,99,1],[25,123,1]],[[47,3,12],[14,5,1],[32,8,12],[36,25,12],[5,30,12],[4,36,1],[3,41,1],[30,63,1],[23,63,12],[40,69,12],[6,72,1],[44,99,1],[11,108,1],[10,125,1]],[[42,2,1],[46,3,12],[18,8,12],[17,27,12],[44,29,12],[24,34,12],[37,39,1],[4,48,12],[3,68,12],[7,72,1],[47,74,12],[29,77,1],[32,101,1],[22,109,1]],[[40,4,12],[44,4,1],[18,9,12],[11,14,12],[31,24,1],[4,24,12],[20,54,12],[47,58,12],[29,63,1],[6,63,12],[7,85,1],[10,90,1],[17,92,12],[33,123,1]],[[31,1,1],[17,6,12],[0,24,12],[4,33,12],[3,38,12],[9,41,12],[1,41,1],[43,48,1],[13,67,12],[8,82,12],[18,88,1],[6,103,1],[37,108,1]]],"fr":[[[1,1,12],[12,6,12],[16,8,12],[18,12,1],[31,17,1],[8,22,12],[11,32,1],[38,48,1],[14,53,12],[45,73,1],[20,73,12],[32,75,12],[13,78,12],[49,123,1]],[[40,0,12],[25,6,1],[41,8,12],[9,12,1],[8,15,12],[14,27,1],[16,37,12],[6,42,1],[12,53,12],[36,61,1],[10,82,12],[18,84,1],[38,100,1],[11,128,1]],[[16,0,12],[46,2,12],[22,2,1],[37,10,12],[45,19,12],[18,31,1],[32,36,1],[47,40,12],[19,63,1],[3,73,12],[13,79,1],[11,87,1],[14,89,12],[49,109,1]],[[15,10,12],[2,13,12],[10,16,12],[38,16,1],[25,36,1],[26,42,12],[40,42,1],[37,62,1],[11,82,12],[31,87,12],[1,90,1],[48,92,12],[5,97,1],[47,122,1]],[[12,1,1],[9,4,12],[35,18,12],[25,21,12],[19,27,1],[24,36,12],[2,38,12],[28,60,1],[8,68,12],[14,82,12],[48,90,12],[44,100,1],[40,100,12],[20,121,1]],[[11,14,12],[5,18,1],[18,19,12],[21,37,1],[32,41,12],[22,45,12],[46,62,1],[1,63,12],[12,79,12],[24,85,12],[49,89,1],[25,96,1],[9,115,1],[14,125,1]],[[10,2,12],[41,8,12],[40,8,1],[19,12,1],[34,29,12],[3,31,1],[27,36,1],[1,64,1],[12,72,12],[5,75,12],[18,87,1],[14,90,12],[9,108,1],[48,113,1]],[[20,6,12],[21,14,1],[40,40,1],[1,41,12],[36,44,12],[11,44,1],[19,50,12],[32,64,1],[7,70,12],[35,85,1],[31,88,12],[3,91,1],[6,121,1],[48,127,1]],[[3,5,1],[13,6,12],[46,27,1],[9,28,12],[35,34,12],[15,37,12],[18,44,12],[36,61,1],[14,80,1],[25,85,1],[40,87,12],[2,89,12],[20,108,1]],[[28,5,12],[11,8,12],[18,10,12],[22,16,1],[14,32,1],[3,37,12],[45,51,12],[20,53,1],[21,55,12],[49,73,1],[15,89,1],[48,98,1],[24,122,1],[2,127,1]],[[2,3,12],[32,7,12],[9,14,1],[12,17,12],[13,29,1],[6,51,12],[24,61,12],[18,63,1],[41,68,12],[40,70,12],[10,85,1],[14,89,12],[20,91,1],[15,112,1]],[[48,10,12],[49,13,12],[46,18,1],[0,36,1],[47,41,12],[7,43,12],[9,43,1],[6,63,1],[25,69,12],[2,79,1],[31,86,1],[14,88,12],[24,102,12],[45,108,1]]],"en":[[[7,4,12],[30,10,12],[43,14,12],[47,14,1],[48,20,12],[36,37,1],[8,41,12],[6,56,1],[45,64,1],[0,79,12],[38,87,1],[5,105,12],[11,115,1],[12,123,1]],[[34,2,12],[36,12,1],[9,12,12],[27,41,12],[40,41,1],[46,58,12],[45,61,1],[43,68,12],[11,68,1],[23,77,1],[21,84,1],[5,84,12],[4,88,12],[8,108,1]],[[40,5,12],[16,14,12],[9,20,12],[17,25,1],[19,31,1],[18,34,12],[45,54,12],[23,60,12],[11,64,1],[4,64,12],[12,78,1],[1,80,12],[26,84,1],[49,102,1]],[[48,7,12],[47,26,12],[36,28,12],[7,28,1],[1,54,12],[38,62,1],[19,80,12],[23,84,12],[43,86,12],[11,86,1],[27,90,1],[24,94,12],[26,108,1],[40,114,1]],[[20,1,12],[19,7,1],[18,10,12],[30,27,12],[28,37,1],[8,54,12],[12,54,1],[3,56,12],[39,63,1],[46,66,12],[15,84,1],[4,100,1],[11,100,12],[43,109,1]],[[45,7,12],[34,16,12],[25,16,1],[8,37,1],[46,38,1],[36,44,12],[3,46,12],[39,55,1],[5,64,1],[33,66,12],[11,74,1],[44,88,1],[27,96,1],[13,124,1]],[[11,9,12],[16,17,12],[12,17,1],[20,39,12],[9,41,1],[40,44,12],[24,56,1],[28,63,1],[43,84,1],[45,85,12],[47,91,12],[48,101,1],[38,101,1],[10,124,1]],[[25,3,12],[34,3,1],[4,9,12],[24,25,1],[32,30,1],[19,41,12],[46,51,1],[14,61,12],[17,73,1],[22,76,12],[47,91,12],[26,99,1],[40,108,1],[11,123,1]],[[43,5,12],[47,5,1],[19,14,12],[46,31,12],[15,38,1],[42,40,12],[7,46,12],[40,48,1],[8,63,1],[11,80,12],[4,80,1],[20,87,1],[23,90,12],[41,125,1]],[[26,0,1],[32,1,12],[18,17,12],[22,25,1],[47,31,12],[4,41,1],[5,51,1],[13,70,12],[42,72,1],[7,72,12],[3,80,12],[39,89,1],[19,110,1],[46,115,1]],[[29,2,12],[48,7,1],[39,10,12],[38,13,1],[16,36,12],[28,41,12],[10,41,1],[2,44,12],[42,60,1],[24,80,1],[19,86,12],[46,96,1],[45,101,12],[18,122,1]],[[5,9,12],[17,13,12],[18,19,12],[6,24,1],[14,28,1],[47,39,12],[46,48,1],[45,53,12],[24,67,1],[2,75,1],[22,76,12],[40,94,12],[12,102,1],[3,122,1]]],"de":[[[5,1,12],[7,7,12],[32,15,12],[27,21,12],[47,29,12],[4,29,1],[36,48,1],[39,79,1],[12,79,12],[10,85,1],[3,85,12],[45,105,12],[43,114,1],[35,120,1]],[[11,3,12],[29,13,1],[3,38,1],[12,41,12],[39,43,12],[34,57,12],[27,62,1],[10,72,12],[31,87,1],[1,87,12],[44,91,12],[9,108,1]],[[11,6,12],[9,6,1],[45,10,12],[14,13,1],[37,40,1],[39,43,12],[8,51,12],[25,62,1],[20,65,12],[41,73,12],[36,91,12],[26,99,1],[32,120,1]],[[49,0,1],[21,3,12],[7,6,12],[11,9,12],[16,17,1],[32,37,12],[13,37,1],[3,63,1],[46,64,12],[12,66,12],[15,81,12],[33,96,1],[17,114,1]],[[28,6,1],[31,8,12],[30,26,12],[42,29,12],[41,29,1],[39,36,1],[23,52,1],[1,60,1],[49,82,12],[17,85,1],[44,85,12],[26,101,1],[7,109,1],[5,126,1]],[[5,5,1],[25,8,12],[32,12,12],[38,29,12],[23,29,1],[37,48,1],[39,51,12],[44,55,1],[3,74,1],[10,74,12],[1,79,12],[15,93,12],[30,100,1],[46,121,1]],[[13,21,12],[44,24,1],[45,24,12],[27,26,12],[48,41,12],[49,41,1],[4,62,1],[41,72,12],[10,79,12],[39,84,1],[11,88,12],[8,102,1],[17,108,1],[46,124,1]],[[41,7,12],[40,12,12],[23,15,12],[38,15,1],[0,36,1],[6,43,1],[44,63,1],[11,65,12],[3,74,12],[8,79,12],[7,81,12],[14,84,1],[46,101,1],[39,110,1]],[[11,14,12],[7,14,1],[17,22,12],[45,31,12],[15,37,1],[39,40,12],[35,54,12],[19,54,1],[33,60,12],[3,63,1],[1,63,12],[5,89,1],[8,92,12],[41,96,1]],[[21,19,1],[4,21,12],[9,29,12],[8,37,1],[37,39,12],[11,43,12],[7,43,1],[30,62,1],[33,73,12],[46,84,1],[35,101,1],[39,102,12],[38,120,1]],[[10,0,1],[1,0,12],[11,3,12],[35,17,12],[43,17,1],[0,21,12],[15,26,1],[45,44,1],[16,55,12],[31,62,1],[30,62,12],[39,72,1],[46,81,12],[47,112,1]],[[49,4,1],[21,7,12],[8,15,12],[9,36,12],[18,39,1],[43,41,12],[30,58,12],[1,62,1],[10,62,12],[5,67,12],[0,84,1],[45,89,1],[15,109,1],[33,114,1]]],"pt":[[[14,5,12],[2,22,12],[15,24,12],[4,26,12],[43,26,1],[34,48,1],[13,51,12],[6,54,12],[46,54,1],[22,63,1],[7,81,12],[36,98,1],[11,98,12],[39,120,1]],[[18,0,1],[15,2,12],[28,10,12],[37,17,12],[33,19,12],[34,26,1],[4,36,12],[24,48,1],[5,55,1],[23,63,1],[3,63,12],[11,79,1],[13,80,12],[2,115,1]],[[9,17,12],[46,19,12],[42,26,1],[32,34,12],[20,51,12],[38,62,1],[1,66,12],[40,80,12],[6,80,1],[0,85,12],[11,100,12],[14,102,1],[43,109,1],[12,127,1]],[[26,6,12],[17,8,12],[8,14,1],[20,25,12],[44,40,12],[27,49,1],[11,64,1],[22,79,12],[30,81,12],[10,86,12],[43,88,1],[4,96,12],[7,98,1],[24,108,1]],[[27,5,12],[35,13,1],[3,13,12],[38,31,12],[34,40,1],[32,46,12],[23,63,1],[7,73,12],[28,90,1],[10,93,12],[13,97,1],[24,101,12],[48,113,1],[5,122,1]],[[43,1,12],[4,5,12],[13,13,1],[23,21,12],[9,29,1],[28,36,1],[27,39,12],[49,53,12],[5,55,12],[46,63,1],[1,72,12],[0,86,12],[33,96,1],[16,122,1]],[[3,9,12],[16,16,1],[49,19,12],[9,27,12],[27,41,12],[19,50,1],[6,58,12],[28,61,12],[22,67,1],[32,68,12],[38,72,1],[7,76,12],[20,99,1],[24,116,1]],[[27,2,1],[13,3,12],[21,8,12],[38,29,12],[2,38,1],[41,58,12],[15,64,1],[49,75,12],[46,85,1],[6,85,12],[34,91,12],[11,102,1],[17,108,1],[36,123,1]],[[2,6,12],[13,15,1],[5,34,12],[10,36,1],[18,38,12],[12,41,12],[22,41,1],[39,68,12],[3,68,1],[31,74,1],[15,76,12],[11,102,12],[35,112,1],[28,120,1]],[[11,9,12],[39,17,12],[35,17,1],[13,19,12],[21,36,12],[40,39,12],[8,46,12],[5,55,1],[43,62,1],[38,84,1],[47,86,12],[7,88,12],[6,92,1],[33,110,1]],[[43,8,12],[30,10,12],[41,13,12],[36,17,12],[5,19,1],[11,24,1],[4,28,1],[12,48,1],[28,64,1],[34,75,12],[27,84,1],[17,89,1],[7,99,1],[2,108,1]],[[28,1,12],[27,7,1],[45,9,12],[34,12,1],[26,18,12],[39,29,1],[30,39,12],[24,49,1],[47,63,1],[14,68,1],[17,84,12],[12,86,1],[4,88,12],[38,108,1]]]}
+const crossClues=['Lugar donde vivís','Tiene páginas y capítulos','Bebida transparente','Se hornea con harina y levadura','Estrella que ilumina la Tierra','Mascota que maúlla','Mascota que ladra','Satélite de la Tierra','Va sobre rieles','Se usa para preparar un capuchino','Tiene pétalos y tallo','Agua salada que baña la costa','Mueble donde apoyás el plato','Persona con la que compartís una amistad','Vía urbana entre edificios','Se mide en horas y minutos','El día después de hoy','El día que estamos viviendo','El día antes de hoy','Población grande con barrios y avenidas','Bebida que se prepara con granos tostados','Lácteo que se puede rallar sobre la pasta','Fruta que crece en un manzano','Alimento que se obtiene de la pesca','Lo pone la gallina','Endulza el café','Cubierto para la sopa','Cubierto para cortar','Cubierto con dientes','Comida de la noche','Permite cruzar un río','Lugar donde esperás el tren','Transporte aéreo con alas','Desplazamiento a otro destino','Lleva tu ropa cuando viajás','Orilla de arena junto al mar','Elevación natural con una cima','Espacio con plantas y flores','Abertura con vidrio que deja pasar la luz','La abrís para entrar a una habitación','Abre una cerradura','Asiento con respaldo para una persona','Refleja tu cara','Calzado que cubre el pie','Prenda con cuello y botones','Se lleva en la cabeza y tiene ala','Cae en gotas de las nubes','Cae en copos blancos','Aire en movimiento','Masa de gotas suspendida en el cielo']
+function crossword(page=meta('crossPage')||0){
+ const k=lang.value,vocab=words8(),layouts=crosswordLayouts[k]
+ if(!layouts[page])page=0
+ const key='cross85/'+page,state=meta(key)||{},solved=new Set(state.solved||[]),letters=new Map(),numbers=new Map()
+ const entries=layouts[page].map(([id,start,d],i)=>{
+ const [es,word]=vocab[id]
+ if(!numbers.has(start))numbers.set(start,numbers.size+1)
+ const cells=Array.from(word,(_,j)=>start+j*d)
+ return {i,word,es,cells,clue:crossClues[id],tag:numbers.get(start)+(d===1?' →':' ↓'),d}
+ })
+ let active=entries.find(e=>!solved.has(e.i))||entries[0],hints=state.hints||0
+ show('Crucigrama',`<div id="cx"><div class="cxHead"><select aria-label="Elegir crucigrama" id="cxPage">${layouts.map((l,i)=>'<option value="'+i+'">Tablero '+(i+1)+(meta('cross85/'+i)?.solved?.length===l.length?' ✓':'')+'</option>').join('')}</select><strong id="cxCount"></strong></div><progress id="cxBar" max="${entries.length}"></progress><div class="cxLayout"><div><div id="cxBoard"></div><form id="cxForm"><label id="cxPrompt" for="cxEntry"></label><div class="cxHead"><input id="cxEntry" lang="${k}" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="primary">Probar</button></div></form><div id="cxNote" role="status"></div><div id="cxTools"><button id="cxHint">Pista</button><button id="cxListen">Escuchar</button><button id="cxNext">Siguiente →</button></div><div id="voiceHint"></div></div><div id="cxList"></div></div><button onclick="arcade()">← Juegos</button></div>`)
+ const board=el('cxBoard'),input=el('cxEntry'),note=el('cxNote'),list=el('cxList')
+ el('cxPage').value=page
+ el('cxPage').onchange=e=>{const n=+e.target.value;remember('crossPage',n,k);crossword(n)}
+ const tiles=new Map()
+ for(let p=0;p<131;p++){
+ if(p%12===11)continue
+ const matches=entries.filter(e=>e.cells.includes(p))
+ if(!matches.length){board.append(document.createElement('span'));continue}
+ const b=document.createElement('button')
+ b.innerHTML='<sup>'+(numbers.get(p)||'')+'</sup><b></b>'
+ b.setAttribute('aria-label',matches.map(e=>e.tag+' '+e.clue).join(', '))
+ b.onclick=()=>choose(matches.find(e=>e!==active)||matches[0])
+ tiles.set(p,b);board.append(b)
+ }
+ for(const d of [1,12]){
+ const title=document.createElement('h3');title.textContent=d===1?'Horizontales':'Verticales';list.append(title)
+ for(const e of entries.filter(e=>e.d===d)){
+ const b=document.createElement('button');e.button=b;b.onclick=()=>choose(e);list.append(b)
+ }
+ }
+ function paint(){
+ letters.clear()
+ for(const e of entries)if(solved.has(e.i))e.cells.forEach((p,j)=>letters.set(p,e.word[j]))
+ for(const [p,b] of tiles){
+ b.className=(letters.has(p)?'filled ':'')+(active.cells.includes(p)?'current':'')
+ b.lastChild.textContent=letters.get(p)||''
+ }
+ for(const e of entries){
+ e.button.textContent=e.tag+'  '+(solved.has(e.i)?'✓ '+e.word+' · '+e.es:e.clue)
+ e.button.setAttribute('aria-pressed',e===active)
+ }
+ el('cxCount').textContent=solved.size+' de '+entries.length
+ el('cxBar').value=solved.size
+ el('cxPrompt').textContent=active.tag+'  '+active.clue+' ('+active.word.length+')'
+ input.placeholder=active.cells.map(p=>letters.get(p)||'·').join(' ')
+ el('cxForm').querySelector('button').disabled=input.disabled=el('cxHint').disabled=solved.has(active.i)
+ el('cxNext').textContent=solved.size===entries.length?'Otro tablero →':'Siguiente →'
+ }
+ function choose(e){
+ active=e;input.value=solved.has(e.i)?e.word:''
+ note.textContent=solved.has(e.i)?e.word+' · '+e.es:''
+ paint()
+ if(board.getBoundingClientRect().top<0||input.getBoundingClientRect().bottom>innerHeight)board.scrollIntoView({block:'center'})
+ }
+ function save(){return remember(key,{solved:[...solved],hints},k)}
+ el('cxListen').onclick=()=>speakWord(active.word)
+ el('cxHint').onclick=()=>{
+ const j=active.cells.findIndex(p=>!letters.has(p))
+ note.textContent=active.es+(j<0?'':' · Letra '+(j+1)+' de la palabra · '+active.word[j])
+ hints++;save()
+ }
+ el('cxNext').onclick=()=>{
+ const next=[...entries.slice(active.i+1),...entries.slice(0,active.i+1)].find(e=>!solved.has(e.i))
+ if(next){choose(next);input.focus({preventScroll:true})}
+ else {const n=(page+1)%layouts.length;remember('crossPage',n,k);crossword(n)}
+ }
+ el('cxForm').onsubmit=async ev=>{
+ ev.preventDefault()
+ const e=active,value=input.value.trim().normalize().toLowerCase(),expected=e.word.toLowerCase()
+ if(!value||solved.has(e.i))return
+ if(value!==expected){
+ const j=e.cells.findIndex((_,j)=>value[j]!==expected[j])
+ note.textContent=value.length!==expected.length?'La palabra tiene '+expected.length+' letras.':value.normalize('NFD').replace(/\p{M}/gu,'')===expected.normalize('NFD').replace(/\p{M}/gu,'')?'Revisá los acentos.':'Revisá la letra '+(j+1)+' y las palabras que se cruzan.'
+ input.focus();return
+ }
+ solved.add(e.i);input.value=e.word;paint()
+ const complete=solved.size===entries.length
+ note.textContent=complete?'¡Tablero completo! Pistas usadas · '+hints:'✓ '+e.word+' · '+e.es
+ await save()
+ if(complete){await logActivity('arcade',true);if(board.isConnected){celebrate();refreshStudio()}}
+ }
+ choose(active)
+}
 function play8(i,stage=null){
+ if(i===3)return crossword()
  const vocab=shuffled(words8().filter(x=>/^\p{L}+$/u.test(x[1]))),[es,target]=vocab[0],word=target.toLowerCase()
- show(games[i],'<div class="playBanner">'+(stage===null?'Práctica libre':'Ronda guiada · '+(stage+1)+'/3 <progress max="3" value="'+(stage+1)+'"></progress>')+'</div><h3 id="question8"></h3><div id="field8"></div><div id="buttons8"></div><p id="hint8" role="status"></p>')
+ show(games[i],'<div class="playBanner">'+gameArt(i)+(stage===null?'Práctica libre':'Ronda guiada · '+(stage+1)+'/3 <progress max="3" value="'+(stage+1)+'"></progress>')+'</div><h3 id="question8"></h3><div id="field8"></div><div id="buttons8"></div><p id="hint8" role="status"></p>')
  const q=el('question8'),f=el('field8'),buttons=el('buttons8'),hint=el('hint8')
  const button=(label,fn,parent=buttons)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(b);parent.append(b);return b}
  const grid=n=>{f.className='tilesGame';f.style.setProperty('--size',n)}
@@ -285,19 +373,6 @@ function play8(i,stage=null){
  button('Pista',b=>{const ch=[...word].find(c=>!used.has(c));used.add(ch);b.disabled=true;draw()})
  draw()
  for(const ch of new Set('abcdefghijklmnopqrstuvwxyzàáâãäçèéêìíòóôõöùúüß'+word))button(ch,b=>{b.disabled=true;used.add(ch);if(!word.includes(ch))lives--;draw()})
- }else if(i===3){
- const [other,vertical]=vocab.slice(1).find(r=>[...word].some(ch=>r[1].toLowerCase().includes(ch)))
- const a=[...word].findIndex(ch=>vertical.toLowerCase().includes(ch)),d=vertical.toLowerCase().indexOf(word[a])
- q.textContent='→ '+es+' · ↓ '+other
- grid(word.length);const cells=[]
- for(let y=0;y<vertical.length;y++)for(let x=0;x<word.length;x++){
- if(x!==a&&y!==d){f.append(document.createElement('span'));continue}
- const input=document.createElement('input');input.maxLength=1;input.setAttribute('aria-label','Fila '+(y+1)+' columna '+(x+1));f.append(input);cells.push([input,y===d?word[x]:vertical.toLowerCase()[y]])
- }
- button('Comprobar',()=>{let errors=0;for(const [b,c] of cells){const ok=b.value.toLowerCase()===c;b.setAttribute('aria-invalid',!ok);if(!ok)errors++}
- if(errors)hint.textContent='Revisá las casillas marcadas · '+errors
- else end(true,target+' · '+vertical)})
- button('Pista',()=>{const cell=cells.find(([b,c])=>b.value.toLowerCase()!==c);if(cell){cell[0].value=cell[1];cell[0].removeAttribute('aria-invalid')}})
  }else if(i===4){
  const card=shuffled(trailData())[0];q.textContent=card.es
  for(const w of shuffled(card.target.split(' ')))button(w,b=>{f.textContent=(f.textContent+' '+w).trim();b.disabled=true})
@@ -544,4 +619,17 @@ function pronunciation8(){
  r.onerror=()=>{out.textContent='El dictado no pudo reconocer tu voz. Revisá conexión y permisos.';r.onend()}
  try{r.start()}catch{r.onerror()}
  }
+}
+
+function gameArt(i){
+ const symbols=[
+ '<g transform="rotate(-16 31 32)"><rect x="10" y="10" width="32" height="42" rx="6" fill="#ffc16b"/><path d="M26 20l9 10-9 10-9-10Z"/></g><g transform="rotate(12 46 34)"><rect x="29" y="13" width="32" height="42" rx="6"/><path fill="#eb784e" d="M45 44C20 27 43 20 45 30C49 20 69 27 45 44Z"/></g>',
+ '<rect x="9" y="7" width="44" height="45" rx="5"/><path d="M16 17h28M16 26h28M16 35h28M16 43h28" stroke-dasharray="3 5"/><path stroke-width="8" d="M45 40l15 15"/><circle cx="37" cy="31" r="15" fill="#ffce7a"/><text x="29" y="38">A</text>',
+ '<path d="M7 48Q8 19 29 24Q61 25 60 7L64 47Q43 60 7 48Z" fill="#ffb863"/><path d="M10 51L41 8L58 20L29 55Z"/><text x="25" y="40">?</text>',
+ '<rect x="9" y="5" width="52" height="52" rx="5"/><path d="M22 5v52M35 5v52M48 5v52M9 18h52M9 31h52M9 44h52"/><path fill="#1b4841" d="M9 18h13v13H9ZM35 31h13v13H35ZM48 5h13v13H48ZM22 44h13v13H22Z"/><path stroke="#ec7845" stroke-width="6" d="M15 37h12V12"/>',
+ '<rect x="5" y="12" width="36" height="17" rx="5"/><rect x="26" y="36" width="37" height="17" rx="5" fill="#ffc16b"/><path d="M13 21h20M34 45h20M50 19h10l-5-5m5 5-5 5M18 45H7l6-6m-6 6 6 6"/>',
+ '<path d="M11 6h41v50H11Z"/><path d="M19 17h25M19 25h18M19 33h15"/><circle cx="48" cy="40" r="16" fill="#ffc16b"/><path d="M39 40l6 6 12-13" stroke-width="4"/>',
+ '<path d="M5 8h42v28H22L10 45v-9H5Z"/><text x="17" y="30">A</text><path d="M30 28h35v22h-6v9l-11-9H30Z" fill="#ffc16b"/><text x="42" y="45">à</text>',
+ '<circle cx="35" cy="35" r="23"/><path d="M29 4h12M35 5v7M53 17l5-5M12 17l5-5" stroke-width="5"/><path d="M35 18a17 17 0 0 1 17 17H35Z" fill="#ffaf65"/><path d="M35 35L44 25" stroke-width="3"/>']
+ return '<svg aria-hidden="true" viewBox="0 0 70 64" width="70" height="64" fill="#fffaf0" stroke="#163f39" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+symbols[i]+'</svg>'
 }
