@@ -1,4 +1,4 @@
-# Langauge Learning Revolution (LLR)
+# Language Learning Revolution (LLR)
 
 Cada persona empieza sin clases, tarjetas ni nivel asignado. Los ejercicios de audio son material de práctica compartido y no afectan las notas.
 Cuaderno local de italiano, francés, inglés, alemán y portugués.
@@ -30,3 +30,10 @@ Cada idioma ofrece dos rondas de cuatro ejercicios. Los audios sintéticos inclu
 Voces de [Piper](https://huggingface.co/rhasspy/piper-voices) con ritmo ajustado, volumen normalizado y conversión a MP3. Thorsten y Tugão utilizan datos CC0. [Cori, Hi-Fi TTS de NVIDIA, grabaciones de Cori Samuel](https://www.openslr.org/109/), [Serena, committa](https://huggingface.co/datasets/committa/serena-synthetic-it-27h) y [SIWIS, base de voz en francés](https://datashare.is.ed.ac.uk/handle/10283/2353) utilizan datos [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Cliente local @supabase/supabase-js 2.57.4, licencia en SUPABASE-LICENSE.txt.
+
+## LLR 6.0
+En Biblioteca encontrás el diagnóstico orientativo, el diccionario, las reglas y los errores. En Más podés hacer retos, equipar al león, consultar el informe, guardar un PDF desde Imprimir y configurar el perfil. El diagnóstico periódico repite las preguntas como referencia. Una nota de nivel importada tiene prioridad. El tiempo activo se estima entre interacciones. El entrenamiento diario incluye práctica inicial si todavía no hay tarjetas pendientes.
+
+En Audio abrí Diálogos para practicar con dos voces. La grabación para comparar se descarta al salir. Algunas funciones de lectura de palabras necesitan voces instaladas. Los 30 diálogos sintéticos se generaron con Piper, con pausas, ajustes de ritmo y normalización. Además de los créditos anteriores se usaron voces de Paola, Faber, Kerstin, Thorsten y Tugão con datos CC0 y [Alba](https://datashare.ed.ac.uk/handle/10283/3270) con datos CC BY 4.0. Los diálogos talk/fr*.mp3 incluyen material derivado de [UPMC Jessica](https://github.com/marytts/upmc-jessica-data) y [UPMC Pierre](https://github.com/marytts/upmc-pierre-data) y están disponibles bajo [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+El perfil y el historial de práctica forman parte del cuaderno. La última edición o eliminación de una clase prevalece al sincronizar. Eliminar una clase conserva registros independientes de práctica, que pueden contener texto de las tarjetas. Los respaldos personales deben guardarse en privado. Eliminar la cuenta no borra los archivos descargados ni las copias locales de otros dispositivos.
