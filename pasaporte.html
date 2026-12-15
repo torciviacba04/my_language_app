@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Actualizar LLR</title>
+<style>body{font:18px/1.5 system-ui;background:#f8f6ef;color:#173e37;margin:15vh auto;width:min(90%,480px)}a{color:#98482f}h1{font:48px Georgia,serif;display:flex;gap:12px;align-items:center}</style>
+<h1><img width="55" src="./atlas/mark.svg" alt="">LLR</h1><p id="status" role="status">Actualizando el Pasaporte sin borrar tus clases…</p>
+<a href="./?abrir=pasaporte">Abrir Pasaporte</a>
+<script>
+async function upgrade(){
+ if('serviceWorker' in navigator){
+  const reg=await navigator.serviceWorker.register('./sw.js?release=88',{updateViaCache:'none'})
+  if(!reg.installing&&!reg.waiting)await reg.update()
+  const worker=reg.installing||reg.waiting||reg.active
+  if(!worker||!worker.scriptURL.endsWith('release=88'))throw Error()
+  if(worker.state!=='activated')await new Promise((resolve,reject)=>{
+   const timer=setTimeout(reject,90000)
+   worker.onstatechange=()=>{
+    if(worker.state==='activated'){clearTimeout(timer);resolve()}
+    if(worker.state==='redundant'){clearTimeout(timer);reject()}
+   }
+  })
+ }
+ location.replace('./?abrir=pasaporte&actualizacion='+Date.now()+(new URLSearchParams(location.search).get('sellos')==='revisar'?'&sellos=revisar':''))
+}
+upgrade().catch(()=>document.getElementById('status').textContent='No pudimos confirmar la actualización. Revisá tu conexión y recargá esta página.')
+</script></html>

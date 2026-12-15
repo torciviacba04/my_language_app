@@ -502,7 +502,13 @@ function passport(country=0){
  if(alt&&k==='it')y+=i?-10:10
  return '<g role="button" tabindex="0" aria-label="'+esc(route[i][0])+'" data-city="'+i+'" transform="translate('+x+' '+y+')" style="cursor:pointer"><circle r="14" fill="'+(finished(i)?'#155647':count(i)?'#b74524':'#fffaf0')+'" stroke="#155647" stroke-width="2"/><text text-anchor="middle" y="5" font-size="15" fill="'+(count(i)?'white':'#155647')+'">'+(finished(i)?'✓':i+1)+'</text><text x="'+dx+'" y="5" text-anchor="'+(left?'end':'start')+'" font-size="15" fill="#153d36" stroke="#fffaf0" stroke-width="4" paint-order="stroke">'+esc(route[i][0])+'</text></g>'
  }).join('')
- show('Pasaporte','<div class="row"><button onclick="passport(0)">'+region[0]+'</button><button onclick="passport(1)">'+region[1]+'</button></div><h3>'+region[alt]+'</h3><p>'+route.filter((_,i)=>finished(i)).length+' de '+route.length+' ciudades completas · Tocá una ciudad para practicar.</p><div id="routeRetry"></div><svg id="passportMap" role="group" aria-label="Mapa de ciudades" viewBox="0 0 360 328" style="display:block;width:100%;height:auto;aspect-ratio:360/328;max-width:410px;margin:auto;background:#d9eeec;border-radius:18px;font-weight:700"><path fill="#fffaf0" stroke="#80afa5" d="'+outline+'"/><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bb7049" stroke-width="2" stroke-dasharray="4 5"/>'+pins+'</svg><p>Naranja · En curso　 ✓ · Ciudad completa</p><div id="stamps" class="tileList"></div>')
+ show('Pasaporte','<div class="passportTabs"><button aria-pressed="'+(!alt)+'" onclick="passport(0)">'+region[0]+'</button><button aria-pressed="'+!!alt+'" onclick="passport(1)">'+region[1]+'</button></div><p>'+route.filter((_,i)=>finished(i)).length+' de '+route.length+' ciudades completas · Tocá una ciudad para practicar.</p><div id="routeRetry"></div><svg id="passportMap" role="group" aria-label="Mapa de ciudades" viewBox="0 0 360 328" style="display:block;width:100%;height:auto;aspect-ratio:360/328;max-width:410px;margin:auto;background:#d9eeec;border-radius:18px;font-weight:700"><path fill="#fffaf0" stroke="#80afa5" d="'+outline+'"/><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bb7049" stroke-width="2" stroke-dasharray="4 5"/>'+pins+'</svg><p>Naranja · En curso　 ✓ · Ciudad completa</p><div id="stamps" class="tileList"></div>')
+ if(route.some((_,i)=>won(i))){
+ const clear=document.createElement('button')
+ clear.textContent='Revisar y borrar sellos'
+ clear.onclick=stamps87
+ el('routeRetry').after(clear)
+ }
  const finals='tourFinal/'+alt
  const complete=route.every((r,i)=>count(i)===12)
  el('stamps').insertAdjacentHTML('afterend',(route.some((_,i)=>won(i)&&!finished(i))?'<p>Conservás tus sellos anteriores. La actividad original ya cuenta para el nuevo recorrido de 12 actividades por ciudad.</p>':'')+'<p data-explain>'+region[4+alt]+'</p>'+route.map((r,i)=>won(i)?stamp85(i,alt):'').join('')+'<p><button id="final85">'+(meta(finals)?'✓ Recuerdo ganado · '+region[2+alt]:'Desafío final · '+region[alt])+'</button></p><small>Completá las doce actividades de cada ciudad para abrir el desafío y ganar un recuerdo para Leo.</small><p><button onclick="stamps87()">Borrar mis sellos</button></p>')
@@ -716,5 +722,13 @@ if(new URLSearchParams(location.search).get('sellos')==='revisar'){
  const wait87=setInterval(()=>{
  if(!ready||syncing||modal.open)return
  clearInterval(wait87);stamps87()
+ },200)
+}
+
+if(new URLSearchParams(location.search).get('abrir')==='pasaporte'){
+ const openPassport88=setInterval(()=>{
+  if(!ready||syncing||modal.open)return
+  clearInterval(openPassport88)
+  passport()
  },200)
 }

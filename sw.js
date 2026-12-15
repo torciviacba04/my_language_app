@@ -1,7 +1,7 @@
-const cacheName='llr-app-v8-7'
+const cacheName='llr-app-v8-8'
 const url=path=>new URL(path,self.registration.scope).href
 const home=url('./')
-const assets=['./journey.js','./classics.js','./studio.css','./studio.js','./courses.js','./reader.js','./coach.js','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs','./vendor/zip.js','./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
+const assets=['./journey.js','./classics.js','./studio-88.css','./studio-88.js','./courses.js','./reader.js','./coach.js','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs','./vendor/zip.js','./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
 for(const f of ['atlas.js','atlas.css','mark.svg','it.svg','fr.svg','en.svg','de.svg','pt.svg','sans.ttf','bold.ttf','serif.ttf'])assets.push(url('./atlas/'+f))
 for(const k of ["it","fr","en","de","pt"])assets.push(url("./immersion/"+k+".mp4"),url("./immersion/"+k+".mp3"))
 for(const code of ["it","fr","en","de","pt"])assets.push(url("./leo/"+code+".json"))
@@ -10,7 +10,8 @@ for(const code of ["it","fr","en","de","pt"])for(let n=0;n<6;n++)assets.push(url
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
  await Promise.all([home,...assets].map(async path=>{
-  const response=await fetch(path+'?v='+cacheName,{cache:'no-store'})
+  const response=await fetch(path+'?v='+cacheName,{cache:'reload'})
+  if(path===home&&!(await response.clone().text()).includes('studio-88.js'))throw Error('Versión pendiente')
   if(!response.ok)throw Error('Offline file missing')
   await cache.put(path,response)
  }))
@@ -31,7 +32,7 @@ self.addEventListener('fetch',event=>{
   const cache=await caches.open(cacheName)
   const key=page?home:path.href
   const stored=await cache.match(key)
-  if(stored&&!page)return stored
+  if(stored)return stored
   try{
    const response=await fetch(request,{cache:'no-store',signal:globalThis.AbortSignal?.timeout?.(5000)})
    if(!response.ok||response.redirected)return stored||response
