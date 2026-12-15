@@ -868,6 +868,49 @@ function releaseMic(){
 }
 modal.addEventListener('close',()=>{releaseMic();silence();window.speechSynthesis?.cancel()})
 window.addEventListener('pagehide',releaseMic)
+function testInput(){
+ const btn=el('testInput'),bar=el('levelInput'),label=el('inputStatus')
+ let active=true,source,ctx,timer,frame,peak=0
+ const close=()=>{
+ active=false;clearTimeout(timer);cancelAnimationFrame(frame)
+ source?.getTracks().forEach(t=>t.stop())
+ ctx?.close().catch(()=>{})
+ modal.removeEventListener('close',close)
+ window.removeEventListener('pagehide',close)
+ document.removeEventListener('visibilitychange',hidden)
+ observer.disconnect()
+ btn.textContent='Probar micrófono';btn.onclick=testInput
+ }
+ const hidden=()=>{if(document.hidden)close()}
+ const observer=new MutationObserver(()=>{if(!btn.isConnected)close()})
+ observer.observe(content,{childList:true})
+ modal.addEventListener('close',close)
+ window.addEventListener('pagehide',close)
+ document.addEventListener('visibilitychange',hidden)
+ btn.onclick=()=>{close();label.textContent='Prueba detenida.'}
+ btn.textContent='Detener prueba';label.textContent='Esperando permiso…';bar.value=0
+ async function run(){
+ try{
+ ctx=new (window.AudioContext||window.webkitAudioContext)()
+ await ctx.resume()
+ if(!active)return
+ source=await navigator.mediaDevices.getUserMedia({audio:true})
+ if(!active){source.getTracks().forEach(t=>t.stop());return}
+ const node=ctx.createAnalyser(),data=new Float32Array(node.fftSize)
+ ctx.createMediaStreamSource(source).connect(node)
+ label.textContent='Decí una frase durante cinco segundos. No se guarda el audio.'
+ function tick(){
+ node.getFloatTimeDomainData(data)
+ bar.value=Math.min(1,6*Math.sqrt(data.reduce((a,v)=>a+v*v,0)/data.length))
+ peak=Math.max(peak,bar.value)
+ frame=requestAnimationFrame(tick)
+ }
+ tick()
+ timer=setTimeout(()=>{close();label.textContent=peak>.045?'Se detectó sonido. El dictado también necesita un servicio de voz compatible.':'Volumen muy bajo. Acercate al micrófono y revisá la entrada de audio.'},5000)
+ }catch(e){if(active){close();label.textContent=e.name==='NotAllowedError'?'Permití el micrófono en los ajustes del sitio.':'Revisá el micrófono seleccionado y cerrá otras apps que lo estén usando.'}}
+ }
+ run()
+}
 function micControls(){
  const button=el('recordMe'),message=el('micMessage')
  button.onclick=async()=>{
@@ -1015,19 +1058,19 @@ function celebrate(){document.body.classList.add('hooray');setTimeout(()=>docume
  }
 }
 function sprint(){
- const questions=shuffled([...exams[lang.value]]),end=Date.now()+60000
+ const misses=[],questions=shuffled([...exams[lang.value]]),end=Date.now()+60000
  let i=0,hits=0
  show('Contrarreloj','<div id="ticker"></div><div id="speedItem"></div>')
  const clock=el('ticker')
  const timer=setInterval(()=>{if(!clock.isConnected||!modal.open)return clearInterval(timer);clock.textContent=Math.max(0,Math.ceil((end-Date.now())/1000))+' segundos · '+hits+' aciertos';if(Date.now()>=end)finish()},200)
- function finish(){clearInterval(timer);show('Tiempo de descansar','<h2>'+hits+' aciertos en '+i+' intentos</h2><p>Tu nivel de clase se mantiene.</p>');if(hits)celebrate()}
+ function finish(){clearInterval(timer);show('Tiempo de descansar','<h2>'+hits+' aciertos en '+i+' intentos</h2>'+misses.map(([q,a,c])=>'<p>'+esc(q)+'<br>Elegiste «'+esc(a)+'». Respuesta correcta · <b>'+esc(c)+'</b></p>').join('')+'<button onclick="arcade()">Juegos</button>');if(hits)celebrate()}
  function draw(){
   if(i===questions.length)return finish()
   const [q,correct,...opts]=questions[i]
   el('speedItem').innerHTML='<h3>'+esc(q)+'</h3><div id="answers"></div>'
   for(const a of shuffled([correct,...opts])){
    const b=document.createElement('button');b.textContent=a;el('answers').append(b)
-   b.onclick=()=>{if(Date.now()>=end)return finish();const ok=a===correct;hits+=+ok;logActivity('reto',ok);i++;draw()}
+   b.onclick=()=>{if(Date.now()>=end)return finish();const ok=a===correct;if(!ok)misses.push([q,a,correct]);hits+=+ok;logActivity('reto',ok);i++;draw()}
   }
  }
  draw()
@@ -1493,7 +1536,9 @@ function talkSetup(){
  <label>Dificultad<select id="chatLevel"><option>A1–A2 · Frases breves</option><option>B1–B2 · Explicaciones</option><option>C1–C2 · Argumentación</option></select></label>
  <label>Palabra que querés usar (opcional)<input id="goalWord" maxlength="45"></label>
  <p>Podés dictar o escribir. El navegador puede enviar tu voz a su proveedor para transcribirla. LLR registra la práctica, sin guardar tu voz ni el texto de la charla en tu cuenta.</p>
+ <button id="testInput">Probar micrófono</button><meter min="0" max="1" value="0" id="levelInput" aria-label="Nivel de sonido"></meter><p role="status" id="inputStatus"></p>
  <button id="beginTalk" class="primary">Empezar conversación</button>`)
+ el('testInput').onclick=testInput
  el('chatLevel').selectedIndex=Math.floor(currentBand()/2)
  el('goalWord').value=list[0]?.answer.slice(0,45)||''
  el('chatTopic').value=rows.at(-1)?.titulo.slice(0,70)||''

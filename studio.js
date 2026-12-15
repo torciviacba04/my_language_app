@@ -163,31 +163,81 @@ tiempo|tempo|temps|time|Zeit|tempo
 mañana (día siguiente)|domani|demain|tomorrow|morgen|amanhã
 hoy|oggi|aujourd’hui|today|heute|hoje
 ayer|ieri|hier|yesterday|gestern|ontem
-ciudad|città|ville|city|Stadt|cidade`.split('\n').map(r=>r.split('|'))
+ciudad|città|ville|city|Stadt|cidade
+café|caffè|café|coffee|Kaffee|café
+queso|formaggio|fromage|cheese|Käse|queijo
+manzana (fruta)|mela|pomme|apple|Apfel|maçã
+pescado|pesce|poisson|fish|Fisch|peixe
+huevo|uovo|œuf|egg|Ei|ovo
+azúcar|zucchero|sucre|sugar|Zucker|açúcar
+cuchara|cucchiaio|cuillère|spoon|Löffel|colher
+cuchillo|coltello|couteau|knife|Messer|faca
+tenedor|forchetta|fourchette|fork|Gabel|garfo
+cena|cena|dîner|dinner|Abendessen|jantar
+puente|ponte|pont|bridge|Brücke|ponte
+estación de tren|stazione|gare|station|Bahnhof|estação
+avión|aereo|avion|plane|Flugzeug|avião
+viaje|viaggio|voyage|trip|Reise|viagem
+maleta|valigia|valise|suitcase|Koffer|mala
+playa|spiaggia|plage|beach|Strand|praia
+montaña|montagna|montagne|mountain|Berg|montanha
+jardín|giardino|jardin|garden|Garten|jardim
+ventana|finestra|fenêtre|window|Fenster|janela
+puerta|porta|porte|door|Tür|porta
+llave|chiave|clé|key|Schlüssel|chave
+silla|sedia|chaise|chair|Stuhl|cadeira
+espejo|specchio|miroir|mirror|Spiegel|espelho
+zapato|scarpa|chaussure|shoe|Schuh|sapato
+camisa|camicia|chemise|shirt|Hemd|camisa
+sombrero|cappello|chapeau|hat|Hut|chapéu
+lluvia|pioggia|pluie|rain|Regen|chuva
+nieve|neve|neige|snow|Schnee|neve
+viento|vento|vent|wind|Wind|vento
+nube|nuvola|nuage|cloud|Wolke|nuvem`.split('\n').map(r=>r.split('|'))
 function words8(){
  const j=['es','it','fr','en','de','pt'].indexOf(lang.value)
  return lexicon.map(r=>[r[0],r[j]])
 }
 const games=['Memotest','Sopa de letras','Ahorcado','Crucigrama','Ordenar la frase','Detectar errores','Traducción','Contrarreloj']
 function arcade(){
- show('Arcade','<div class="tileList" id="arcadeMenu"></div>')
- makeTiles(el('arcadeMenu'),games.map((g,i)=>[g,['Uní cuatro pares','Encontrá la palabra','Seis intentos','Dos pistas cruzadas','Tocá en orden','Elegí la forma correcta','Escribí de memoria','60 segundos'][i],()=>i===7?sprint():play8(i)]))
+ const descriptions=['Asociá cuatro palabras con su significado','Encontrá tres palabras a partir de su traducción','Descubrí las letras y cuidá los seis intentos','Completá dos palabras que comparten una letra','Construí una oración y revisá el orden','Probá una regla en dos contextos','Recordá la palabra con una pista opcional','Resolvé en un minuto y revisá tus errores']
+ const icons=['◫','⌕','Aa','▦','⇆','✓','文','◷']
+ show('Juegos','<div class="playBanner"><small>LABORATORIO DE IDIOMAS</small><h3>¿Qué querés entrenar?</h3><button id="guided">Ronda guiada · 3 retos</button></div><div id="arcadeMenu"></div>')
+ games.forEach((name,i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<span aria-hidden="true">'+icons[i]+'</span><strong>'+name+'</strong><small>'+descriptions[i]+'</small>'
+ b.onclick=()=>i===7?sprint():play8(i)
+ el('arcadeMenu').append(b)
+ })
+ el('guided').onclick=()=>play8(6,0)
 }
-function play8(i){
+function play8(i,stage=null){
  const vocab=shuffled(words8().filter(x=>/^\p{L}+$/u.test(x[1]))),[es,target]=vocab[0],word=target.toLowerCase()
- show(games[i],'<h3 id="question8"></h3><div id="field8"></div><div id="buttons8"></div><p id="hint8" role="status"></p>')
+ show(games[i],'<div class="playBanner">'+(stage===null?'Práctica libre':'Ronda guiada · '+(stage+1)+'/3 <progress max="3" value="'+(stage+1)+'"></progress>')+'</div><h3 id="question8"></h3><div id="field8"></div><div id="buttons8"></div><p id="hint8" role="status"></p>')
  const q=el('question8'),f=el('field8'),buttons=el('buttons8'),hint=el('hint8')
  const button=(label,fn,parent=buttons)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(b);parent.append(b);return b}
  const grid=n=>{f.className='tilesGame';f.style.setProperty('--size',n)}
  let done=false
  async function end(ok,answer){
- if(done)return;done=true
+ if(done)return
+ if(!ok){
+ hint.textContent='Revisá la solución · '+answer
+ if(i===2){buttons.replaceChildren();button('Otra palabra',()=>play8(i,stage));button('Juegos',arcade)}else if(!el('retryGame')){
+ const retry=button('Ocultar solución',b=>{hint.textContent='';b.remove();f.querySelector('input')?.focus()});retry.id='retryGame'
+ }
+ await logActivity('arcade',false)
+ return
+ }
+ done=true
  f.querySelectorAll('input,button').forEach(b=>b.disabled=true);buttons.replaceChildren()
  hint.textContent=(ok?'¡Bien! ':'Solución · ')+answer
  await logActivity('arcade',ok)
  if(!hint.isConnected)return
  if(ok)celebrate()
- button('Otra ronda',()=>play8(i));button('Juegos',arcade);refreshStudio()
+ if(stage!==null&&ok&&stage<2)button('Siguiente reto',()=>play8([6,4,5][stage+1],stage+1)).className='primary'
+ else if(stage===2&&ok)hint.textContent+=' ¡Completaste los tres retos!'
+ else if(stage===null)button('Otra ronda',()=>play8(i))
+ button('Juegos',arcade);refreshStudio()
  }
  if(i===0){
  grid(2);q.textContent='Uní cada palabra con su traducción.'
@@ -197,27 +247,44 @@ function play8(i){
  if(lock||b===first?.b)return
  b.textContent=text;b.className='picked'
  if(!first){first={b,id,side};return}
- if(first.id===id&&first.side!==side){b.disabled=first.b.disabled=true;first=null;if(++pairs===4)end(true,'Cuatro pares')}
- else{lock=true;setTimeout(()=>{for(const x of [b,first.b]){x.textContent='?';x.className=''}first=null;lock=false},750)}
+ if(first.id===id&&first.side!==side){hint.textContent=vocab[id].join(' · ');q.textContent=(pairs+1)+'/4 pares';b.disabled=first.b.disabled=true;first=null;if(++pairs===4)end(true,'Cuatro pares')}
+ else{hint.textContent='Buscá la pareja de '+first.b.textContent+' · '+vocab[first.id][1-first.side];lock=true;setTimeout(()=>{for(const x of [b,first.b]){x.textContent='?';x.className=''}first=null;lock=false},750)}
  },f);b.style.aspectRatio='auto';b.style.minHeight='54px'
  }
  }else if(i===1){
- const n=Math.max(word.length,7),horizontal=Math.random()<.5,step=horizontal?1:n
- const start=Math.floor(Math.random()*n)*(horizontal?n:1)+Math.floor(Math.random()*(n-word.length+1))*step
- grid(n);q.textContent='Buscá «'+es+'» en horizontal o vertical. Tocá las letras en orden.'
- let selected=[]
- for(let j=0;j<n*n;j++){
- const char=word[(j-start)/step]||String.fromCharCode(97+Math.floor(Math.random()*26))
- button(char,b=>{
- if(selected.length&&![1,n].includes(j-selected[0])&&selected.length===1||selected.length>1&&j-selected.at(-1)!==selected[1]-selected[0]||selected.length&&j-selected.at(-1)===1&&j%n===0||word[selected.length]!==char){selected=[];[...f.children].forEach(x=>x.className='');hint.textContent='Probá de nuevo.';return}
- selected.push(j);b.className='picked';hint.textContent=word.slice(0,selected.length);if(selected.length===word.length)end(true,target)
- },f)
- }
+ const set=vocab.filter(r=>r[1].length<=8).slice(0,3),n=Math.max(7,...set.map(x=>x[1].length))
+ const rows=shuffled(Array.from({length:n},(_,i)=>i)),vertical=Math.random()<.5
+ const letters=Array.from({length:n*n},()=>String.fromCharCode(97+Math.floor(Math.random()*26)))
+ const remaining=new Map()
+ set.forEach(([meaning,w],i)=>{
+ const text=w.toLowerCase(),offset=Math.floor(Math.random()*(n-text.length+1))
+ remaining.set(text,meaning)
+ Array.from(text).forEach((ch,j)=>letters[vertical?(offset+j)*n+rows[i]:rows[i]*n+offset+j]=ch)
+ })
+ grid(n)
+ const draw=()=>q.textContent=(vertical?'De arriba abajo':'De izquierda a derecha')+' · '+[...remaining.values()].join(' · ')
+ draw()
+ let selection=[]
+ const clear=()=>{selection.forEach(v=>v.b.classList.remove('picked'));selection=[]}
+ button('Pista',()=>{const [w,m]=remaining.entries().next().value;hint.textContent=m+' empieza con '+w[0]+' y tiene '+w.length+' letras.'})
+ button('Borrar selección',clear)
+ letters.forEach((ch,j)=>button(ch,b=>{
+ if(selection.length&&(j!==selection.at(-1).j+(vertical?n:1)||(!vertical&&j%n===0)))clear()
+ selection.push({j,b});b.classList.add('picked')
+ const guess=selection.map(v=>letters[v.j]).join('')
+ if(remaining.has(guess)){
+ hint.textContent=guess+' · '+remaining.get(guess)
+ remaining.delete(guess);selection.forEach(v=>{v.b.className='won'});selection=[]
+ draw();if(!remaining.size){q.textContent='¡Encontraste las tres!';end(true,set.map(([m,w])=>w+' = '+m).join(' · '))}
+ }else if(![...remaining.keys()].some(w=>w.startsWith(guess))){clear();hint.textContent='Esa secuencia no coincide. Probá otra letra inicial.'}
+ else hint.textContent=guess
+ },f))
  }else if(i===2){
  const used=new Set();let lives=6
  function draw(){q.textContent=es+' · '+lives+' intentos';f.textContent=[...word].map(c=>used.has(c)?c:'＿').join(' ');if(!lives||!f.textContent.includes('＿'))end(lives>0,target)}
+ button('Pista',b=>{const ch=[...word].find(c=>!used.has(c));used.add(ch);b.disabled=true;draw()})
  draw()
- for(const ch of new Set('abcdefghijklmnopqrstuvwxyzàáâãäçèéêìíòóôõöùúüß'))button(ch,b=>{b.disabled=true;used.add(ch);if(!word.includes(ch))lives--;draw()})
+ for(const ch of new Set('abcdefghijklmnopqrstuvwxyzàáâãäçèéêìíòóôõöùúüß'+word))button(ch,b=>{b.disabled=true;used.add(ch);if(!word.includes(ch))lives--;draw()})
  }else if(i===3){
  const [other,vertical]=vocab.slice(1).find(r=>[...word].some(ch=>r[1].toLowerCase().includes(ch)))
  const a=[...word].findIndex(ch=>vertical.toLowerCase().includes(ch)),d=vertical.toLowerCase().indexOf(word[a])
@@ -227,22 +294,40 @@ function play8(i){
  if(x!==a&&y!==d){f.append(document.createElement('span'));continue}
  const input=document.createElement('input');input.maxLength=1;input.setAttribute('aria-label','Fila '+(y+1)+' columna '+(x+1));f.append(input);cells.push([input,y===d?word[x]:vertical.toLowerCase()[y]])
  }
- button('Comprobar',()=>end(cells.every(([b,c])=>b.value.toLowerCase()===c),target+' · '+vertical))
+ button('Comprobar',()=>{let errors=0;for(const [b,c] of cells){const ok=b.value.toLowerCase()===c;b.setAttribute('aria-invalid',!ok);if(!ok)errors++}
+ if(errors)hint.textContent='Revisá las casillas marcadas · '+errors
+ else end(true,target+' · '+vertical)})
+ button('Pista',()=>{const cell=cells.find(([b,c])=>b.value.toLowerCase()!==c);if(cell){cell[0].value=cell[1];cell[0].removeAttribute('aria-invalid')}})
  }else if(i===4){
  const card=shuffled(trailData())[0];q.textContent=card.es
  for(const w of shuffled(card.target.split(' ')))button(w,b=>{f.textContent=(f.textContent+' '+w).trim();b.disabled=true})
  button('Reiniciar',()=>{f.textContent='';[...buttons.children].forEach(x=>x.disabled=false)})
+ button('Pista',()=>{const parts=f.textContent.split(' '),correct=card.target.split(' ');const n=correct.findIndex((v,j)=>parts[j]!==v);hint.textContent=n<0?'Ya podés comprobar.':'En la posición '+(n+1)+' va «'+correct[n]+'».'})
  button('Comprobar',()=>end(f.textContent===card.target,card.target))
  }else if(i===5){
- const [prompt,right,...wrong]=shuffled([...exams[lang.value]])[0]
- q.textContent=prompt
- for(const opt of shuffled([right,...wrong]))button(opt,()=>end(opt===right,right))
+ const level=Math.max(0,Math.min(5,currentBand()))
+ const [topic,rule,...items]=shuffled(syllabus[lang.value].slice(0,level+1))[0]
+ let round=0
+ function draw(){
+ const [prompt,right,...wrong]=items.slice(round*4,round*4+4)
+ q.textContent=topic+' · '+(round+1)+'/2'
+ f.textContent=prompt;buttons.replaceChildren()
+ for(const opt of shuffled([right,...wrong]))button(opt,b=>{
+ hint.textContent=rule
+ if(opt!==right){b.disabled=true;hint.textContent='Revisá «'+opt+'». '+rule;return}
+ f.textContent=prompt.replace('___',right)
+ if(!round++){buttons.replaceChildren();button('Aplicar la regla',draw)}
+ else end(true,f.textContent+' · '+rule)
+ })
+ }
+ draw()
  }else{
  q.textContent=es;const input=document.createElement('input');input.placeholder='Tu traducción';f.append(input)
- button('Comprobar',()=>end(normalizeAnswer(input.value)===word,target))
+ button('Pista',()=>{hint.textContent=target[0]+' · '+word.length+' letras'})
+ button('Comprobar',()=>end(normalizeAnswer(input.value)===normalizeAnswer(target),target))
  }
 }
-function quiz8(title,questions,done){
+function quiz8(title,questions,done,onAnswer){
  let j=0,hits=0
  function next(){
  const [prompt,right,...rest]=questions[j]
@@ -252,6 +337,7 @@ function quiz8(title,questions,done){
  b.onclick=async()=>{
  const ok=a===right;if(ok)hits++
  const opts=el('options8');opts.textContent=ok?'✓ ¡Bien!':'Respuesta · '+right
+ if(onAnswer)await onAnswer(ok)
  await logActivity('prueba',ok)
  const c=document.createElement('button');c.textContent='Continuar';opts.append(c)
  c.onclick=()=>++j===questions.length?done(hits,questions.length):next()
@@ -291,12 +377,20 @@ function passport(){
  const key=(i,j)=>'visit/'+i+'/'+j
  const done=(i,j)=>meta(key(i,j),k)||(!j&&won(i))
  const count=i=>tasks.filter((_,j)=>done(i,j)).length
+ const pending=(i,j)=>meta('retry/'+key(i,j),k)
+ const queue=route.flatMap((_,i)=>tasks.flatMap((_,j)=>pending(i,j)?[[i,j]]:[]))
  const pins=points.map(([x,y],i)=>{
  const left={it:[1,1,0,1],fr:[1,1,1,0],en:[0,1,1],de:[1,0,1],pt:[0,0,0]}[k][i]
  const dx=left?-19:19
  return '<g data-city="'+i+'" transform="translate('+x+' '+y+')" style="cursor:pointer"><circle r="14" fill="'+(won(i)?'#155647':count(i)?'#b74524':'#fffaf0')+'" stroke="#155647" stroke-width="2"/><text text-anchor="middle" y="5" font-size="15" fill="'+(count(i)?'white':'#155647')+'">'+(won(i)?'✓':i+1)+'</text><text x="'+dx+'" y="5" text-anchor="'+(left?'end':'start')+'" font-size="15" fill="#153d36" stroke="#fffaf0" stroke-width="4" paint-order="stroke">'+esc(route[i][0])+'</text></g>'
  }).join('')
- show('Pasaporte','<p>'+route.filter((_,i)=>won(i)).length+' de '+route.length+' sellos · Tocá una ciudad para practicar.</p><svg viewBox="0 0 360 328" style="display:block;width:100%;max-width:460px;margin:auto;background:#d9eeec;border-radius:18px;font-weight:700"><path fill="#fffaf0" stroke="#80afa5" d="'+outline+'"/>'+pins+'</svg><p>✓ Sello ganado · Naranja indica una visita en curso. Los sellos anteriores siguen vigentes.</p><div id="stamps" class="tileList"></div>')
+ show('Pasaporte','<p>'+route.filter((_,i)=>won(i)).length+' de '+route.length+' sellos · Tocá una ciudad para practicar.</p><div id="routeRetry"></div><svg viewBox="0 0 360 328" style="display:block;width:100%;max-width:460px;margin:auto;background:#d9eeec;border-radius:18px;font-weight:700"><path fill="#fffaf0" stroke="#80afa5" d="'+outline+'"/>'+pins+'</svg><p>✓ Sello ganado · Naranja indica una visita en curso. Los sellos anteriores siguen vigentes.</p><div id="stamps" class="tileList"></div>')
+ if(queue.length){
+ const [i,j]=queue[0],b=document.createElement('button')
+ b.textContent='Repasar pendientes ('+queue.length+') · '+route[i][0];b.className='primary'
+ b.onclick=()=>{visit(i);el('stepsCity').children[j].click()}
+ el('routeRetry').append(b)
+ }
  el('stamps').parentElement.querySelectorAll('[data-city]').forEach(g=>g.onclick=()=>visit(+g.dataset.city))
  makeTiles(el('stamps'),route.map(([name,place],i)=>[(won(i)?'✓ ':'')+name,place+' · '+count(i)+'/4',()=>visit(i)]))
  function visit(i){
@@ -309,13 +403,18 @@ function passport(){
  const gap=words.reduce((m,v,n)=>v.length>words[m].length?n:m,0)
  const choices=route.filter((_,n)=>n!==i).map(c=>c[3].replace(/[.?!]+$/,'').trim().split(/\s+/).sort((a,b)=>b.length-a.length)[0])
  const questions=[[line+' · ¿Qué expresa?',a,b],['¿Dónde se encuentra '+place+'?',name,...route.filter((_,n)=>n!==i).map(c=>c[0])],[words.map((v,n)=>n===gap?'_____':v).join(' '),words[gap],...new Set(choices.filter(v=>v!==words[gap]))]]
- makeTiles(el('stepsCity'),tasks.map((task,j)=>[task,done(i,j)?'✓ Completada':'Practicar',()=>{
- async function finish(ok){
+ makeTiles(el('stepsCity'),tasks.map((task,j)=>[task,pending(i,j)?'Volvé a intentar':done(i,j)?'✓ Completada':'Practicar',()=>{
+ let earned=false
+ const track=async ok=>{
+ await remember('retry/'+key(i,j),!ok,k)
  if(ok)await remember(key(i,j),true,k)
- if(count(i)===4&&!won(i)){await remember('stamp/'+i,true,k);passport();celebrate()}
+ if(ok&&count(i)===4&&!won(i)){await remember('stamp/'+i,true,k);earned=true}
+ }
+ async function finish(ok){
+ if(earned){passport();celebrate()}
  else visit(i)
  }
- if(j<3)return quiz8(task,[questions[j]],finish)
+ if(j<3)return quiz8(task,[questions[j]],finish,track)
  show(task,'<p>'+esc(name)+' · Tocá las palabras en orden.</p><div class="leoBubble" id="phrase"></div><div id="parts"></div><button id="againCity">Reiniciar</button> <button id="checkCity" class="primary" disabled>Comprobar</button><p role="status" id="cityResult"></p>')
  const answer=[],check=el('checkCity')
  el('againCity').onclick=()=>{answer.length=0;el('phrase').textContent='';el('parts').querySelectorAll('button').forEach(b=>b.disabled=false);check.disabled=true}
@@ -329,7 +428,7 @@ function passport(){
  check.disabled=true;el('againCity').disabled=true
  const ok=answer.join(' ')===words.join(' ')
  el('cityResult').textContent=ok?'¡Muy bien!':'Respuesta correcta · '+line
- await logActivity('prueba',ok)
+ await track(ok);await logActivity('prueba',ok)
  check.textContent='Continuar';check.disabled=false;check.onclick=()=>{check.disabled=true;finish(ok)}
  }
  }]))

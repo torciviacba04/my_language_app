@@ -60,3 +60,19 @@ dialog{max-height:90dvh}
 #profileFields #limited{width:20px;height:20px;min-height:0}
 #translationInfo{line-height:1.45}
 #content:has(#profileFields)>label{display:grid;gap:8px;margin:14px 0} #content:has(#profileFields)>label input{width:100%;box-sizing:border-box;min-width:0}
+.playBanner{background:linear-gradient(115deg,#10493f,#216956);color:#fff6df;border-radius:18px;padding:18px;margin-bottom:16px}
+.playBanner h3,.playBanner small{color:inherit}
+.playBanner small{font-size:11px;letter-spacing:2px}
+#arcadeMenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px}
+#arcadeMenu button{display:grid;grid-template-columns:46px 1fr;text-align:left;align-items:center;gap:4px 12px;margin:0;padding:15px}
+#arcadeMenu span{grid-row:span 2;display:grid;place-items:center;background:#f7deb9;color:#8b401c;font:24px Georgia;border-radius:13px;height:46px}
+#arcadeMenu button:nth-child(3n) span{background:#cbe7df;color:#15483c}
+#arcadeMenu button:nth-child(3n+2) span{background:#e2ddfa;color:#473784}
+#arcadeMenu small{font-weight:400;font-size:13px;line-height:1.4}
+#field8{font-size:20px;overflow-wrap:anywhere;margin:15px 0}
+#field8.tilesGame{grid-template-columns:repeat(var(--size),minmax(0,1fr))}
+#field8.tilesGame :is(button,input){min-width:0;padding:1px;min-height:0;margin:0;height:auto;aspect-ratio:1;border-radius:7px}
+#field8.tilesGame .won,#field8.tilesGame .picked{background:#176456;color:white;opacity:1}
+#field8 input[aria-invalid=true]{border:2px solid #c95532}
+#hint8:not(:empty){background:#f9eacd;color:#533820;padding:14px;border-radius:12px;line-height:1.5}
+#levelInput{width:100%;height:22px}

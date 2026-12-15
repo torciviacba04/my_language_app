@@ -1,4 +1,4 @@
-const cacheName='llr-app-v8-3'
+const cacheName='llr-app-v8-4'
 const url=path=>new URL(path,self.registration.scope).href
 const home=url('./')
 const assets=['./classics.js','./studio.css','./studio.js','./courses.js','./reader.js','./coach.js','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs','./vendor/zip.js','./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
