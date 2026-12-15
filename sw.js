@@ -1,11 +1,15 @@
-const cacheName='llr-app-v4-7'
+const cacheName='llr-app-v5-0'
 const url=path=>new URL(path,self.registration.scope).href
 const home=url('./')
-const assets=['./app.webmanifest','./192.png','./512.png'].map(url)
+const assets=['./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
 for(const code of ['it','fr','en','de','pt'])for(let n=0;n<8;n++)assets.push(url('./audio/'+code+n+'.mp3'))
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
- await cache.addAll([home,...assets].map(path=>new Request(path,{cache:'reload'})))
+ await Promise.all([home,...assets].map(async path=>{
+  const response=await fetch(path+'?v=5',{cache:'no-store'})
+  if(!response.ok)throw Error('Offline file missing')
+  await cache.put(path,response)
+ }))
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',event=>event.waitUntil((async()=>{

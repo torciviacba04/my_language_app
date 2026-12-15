@@ -79,10 +79,10 @@ section>svg{right:2%;height:auto;width:min(60%,545px);max-height:100%}
 }
 #listening{max-width:680px;margin:auto}#listening .row{flex-wrap:wrap}#listening .switch,#exercise h3,#exercise details{margin:18px 0}#choices button{width:100%;justify-content:start;margin:9px 0;font-size:16px}#choices .right{background:#dbf9b6;color:#224d03}#choices .wrong{background:#ffe6e4;color:#99222a}#choices button:disabled{opacity:1}summary{cursor:pointer}
 @media(max-width:480px){main>.switch{display:grid;grid-template-columns:1fr 1fr}}
-</style>
+.cloudRow{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:14px 0 -5px;font-size:13px;color:var(--muted)}#account{color:var(--green);padding:7px 14px}#credentials input{display:block;width:100%;margin:6px 0 12px}#credentials button{width:100%}</style>
 
 <header><nav><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21"/></svg><strong aria-label="Langauge Learning Revolution"><span>Langauge Learning Revolution</span><abbr title="Langauge Learning Revolution">LLR</abbr></strong><select id="lang" aria-label="Idioma"></select><button id="theme" aria-label="Cambiar tema"></button></nav></header>
-<main><section><div><small id="level"></small><h1 id="hello"></h1><button class="primary" id="add">＋　Importar lección</button></div>
+<main><div class="cloudRow"><span id="cloudLabel" role="status">Cuaderno local</span><button id="account">Ingresar</button></div><section><div><small id="level"></small><h1 id="hello"></h1><button class="primary" id="add">＋　Importar lección</button></div>
 <svg viewBox="0 0 560 300" aria-hidden="true">
 <defs><path id="cloud" d="M0 0a18 18 0 0 1 21 -19a30 30 0 0 1 58 4a16 16 0 0 1 22 15Z" fill="#fff" opacity=".68"/><path id="star" fill="#fff" d="M0 -17Q3 -3 14 0Q3 3 0 17Q-3 3 -14 0Q-3 -3 0 -17"/></defs>
 <use href="#cloud" transform="translate(12 119) scale(.85)"/><use href="#cloud" transform="translate(403 85)"/><use href="#star" x="134" y="62"/><use href="#star" x="395" y="135"/><use href="#star" x="100" y="210"/>
@@ -124,9 +124,148 @@ section>svg{right:2%;height:auto;width:min(60%,545px);max-height:100%}
 </section>
 <div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><div id="home" class="grid"><article><div class="row"><h2>Historial de lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
 <aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button><button class="item" id="demo"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br>Tus clases se guardan solo en este navegador.<br>LLR 4.7 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 5.0 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
-<script>
+<script src="./supabase.js"></script><script>
+const client=window.supabase?.createClient('https://hjgyrwthmhzjcepwqsyb.supabase.co','sb_publishable_Y1J7d_Z2B8fwm5hva4Ra7Q_nlTVba9c',{auth:{detectSessionInUrl:false,flowType:'pkce',storageKey:'llr-auth'}})
+const owner=localStorage.getItem('llr-owner')||''
+const goalKey=k=>'goal-'+(owner?owner+'-':'')+k
+const accountBtn=document.getElementById('account')
+const cloudLabel=document.getElementById('cloudLabel')
+let syncing=false,again=false,timerCloud,cloudReady=false
+function statusCloud(s){
+ cloudLabel.textContent=s
+ const state=document.getElementById('stateCloud')
+ if(state)state.textContent=s
+}
+function setUser(id){
+ if(id)localStorage.setItem('llr-owner',id)
+ else localStorage.removeItem('llr-owner')
+ location.reload()
+}
+window.addEventListener('storage',e=>{if(e.key==='llr-owner'&&owner!==(e.newValue||''))location.reload()})
+document.getElementById('where').textContent=owner?'Cuaderno de cuenta · copia local y sincronización':'Tus clases se guardan solo en este navegador.'
+if(owner)statusCloud('Cuaderno de cuenta')
+accountBtn.textContent=owner?'Mi cuenta':'Ingresar'
+function accountPage(){
+ if(owner){
+  show('Mi cuenta','<p id="mailCloud"></p><p id="stateCloud"></p><button class="primary" id="pushCloud">Sincronizar ahora</button><button id="reauth">Volver a ingresar</button><button id="exitCloud">Cerrar sesión</button><p>Sin internet podés seguir estudiando. Abrí LLR cuando vuelva la conexión. Si una clase tiene el mismo idioma y número en dos dispositivos, se conserva la primera que llegó a la cuenta. Para notas y tarjetas se usa el cambio más reciente.</p><p>Si tenías clases antes de registrarte, podés traerlas desde el cuaderno local de este navegador.</p><button id="bring">Traer mis datos locales</button>')
+  el('stateCloud').textContent=cloudLabel.textContent
+  el('mailCloud').textContent=localStorage.getItem('llr-email')||''
+  el('pushCloud').onclick=syncCloud
+  el('reauth').onclick=()=>loginForm(false)
+  el('exitCloud').onclick=async()=>{
+   if(!cloudReady&&!confirm('Hay datos que podrían estar solo acá. Al volver a entrar en este navegador estarán disponibles. ¿Salir?'))return
+   try{await client.auth.signOut({scope:'local'})}finally{localStorage.removeItem('llr-auth');localStorage.removeItem('llr-email');setUser('')}
+  }
+  el('bring').onclick=()=>{
+   if(!confirm('¿Copiar las clases, notas y repasos del cuaderno local a esta cuenta privada?'))return
+   const op=indexedDB.open('llr-notebook')
+   op.onsuccess=()=>{
+    const origin=op.result
+    if(!origin.objectStoreNames.contains('lessons')){msg.textContent='No hay clases locales.';origin.close();return}
+    const tables=['lessons','reviews','notes'].filter(k=>origin.objectStoreNames.contains(k))
+    const tx=origin.transaction(tables),reads=tables.map(k=>tx.objectStore(k).getAll())
+    tx.oncomplete=()=>{origin.close();save(reads[0].result,true,reads[1]?.result||[],reads[2]?.result||[])}
+   }
+  }
+ }else loginForm(false)
+}
+function loginForm(create){
+ show(create?'Crear cuenta':'Ingresar a LLR',`<p>Usá tu Gmail y una contraseña exclusiva para LLR. Las clases de tu cuenta se guardan en este dispositivo y en Supabase. Usá un dispositivo de confianza.</p>
+ <form id="credentials"><label>Correo electrónico<input type="email" required autocomplete="username" id="address" placeholder="nombre@gmail.com"></label>
+ <label>Contraseña de LLR<input required type="password" minlength="8" id="secret" placeholder="Al menos 8 caracteres" autocomplete="${create?'new':'current'}-password"></label>
+ <button class="primary">${create?'Crear cuenta':'Ingresar'}</button></form>
+ ${owner?'':'<button id="toggleLogin">'+(create?'Ya tengo cuenta':'Crear cuenta')+'</button>'}
+ <p>El cuaderno sin cuenta sigue separado. Podés copiarlo después desde Mi cuenta.</p>`)
+ if(el('toggleLogin'))el('toggleLogin').onclick=()=>loginForm(!create)
+ if(owner){el('address').value=localStorage.getItem('llr-email')||'';el('address').readOnly=true}
+ el('credentials').onsubmit=async e=>{
+  e.preventDefault()
+  const email=el('address').value.trim(),password=el('secret').value,submit=e.target.querySelector('button')
+  submit.disabled=true;msg.textContent='Conectando…'
+  try{
+   const {data,error}=create?await client.auth.signUp({email,password,options:{emailRedirectTo:new URL('./',location.href).href}}):await client.auth.signInWithPassword({email,password})
+   if(error){msg.textContent=error.status===429?'Demasiados intentos. Esperá unos minutos.':error.code==='email_not_confirmed'?'Confirmá tu correo antes de entrar.':error.code==='invalid_credentials'?'Revisá tu correo y la contraseña de LLR.':'No pudimos completar el acceso. Revisá tu conexión y los datos.';return}
+   if(!data.session){loginForm(false);el('address').value=email;msg.textContent='Revisá Gmail y Spam. Confirmá tu correo y volvé a esta pantalla para ingresar, incluso si el enlace termina en una página que no carga. Si ya tenés cuenta, ingresá directamente.';return}
+   localStorage.setItem('llr-email',data.user.email)
+   setUser(data.user.id)
+  }catch{msg.textContent='Necesitás conexión para ingresar.'}finally{submit.disabled=false}
+ }
+}
+accountBtn.onclick=accountPage
+function scheduleCloud(){
+ if(!owner)return
+ cloudReady=false;statusCloud('Cambios pendientes')
+ clearTimeout(timerCloud);timerCloud=setTimeout(syncCloud,900)
+}
+function combined(a,b,key){
+ const map=new Map()
+ for(const x of [...a,...b]){
+  const prev=map.get(key(x))
+  if(!prev||x.updated>prev.updated)map.set(key(x),x)
+ }
+ return [...map.values()]
+}
+function mergeBooks(remote,local){
+ return {lessons:combined(remote.lessons,local.lessons,l=>l.idioma+':'+l.numero),
+ reviews:combined(remote.reviews,local.reviews,r=>r.id),notes:combined(remote.notes,local.notes,n=>n.code),goals:combined(remote.goals||[],local.goals,g=>g.code)}
+}
+async function syncCloud(){
+ if(!owner||!ready||localStorage.getItem('llr-owner')!==owner)return
+ if(syncing){again=true;return}
+ if(!navigator.onLine){statusCloud('Sin conexión · guardado local');return}
+ syncing=true;cloudReady=false;statusCloud('Sincronizando…')
+ try{
+  const {data:{session}}=await client.auth.getSession()
+  if(session?.user.id!==owner){statusCloud('Volvé a ingresar desde Mi cuenta');return}
+  const query=()=>client.from('llr_notebooks')
+  const {data,error}=await query().select('revision,notebook').eq('owner_id',owner).maybeSingle()
+  if(error)throw error
+  const remote=data?.notebook||{lessons:[],reviews:[],notes:[],goals:[]}
+  const local={lessons:all,reviews:[...reviews.values()],notes:[...notes.values()],goals:Object.keys(languages).map(code=>({code,value:Number(localStorage.getItem(goalKey(code))||3),updated:Number(localStorage.getItem(goalKey(code)+'-time')||0)})).filter(g=>g.updated)}
+  const book=mergeBooks(remote,local)
+  book.lessons.forEach(validate)
+  if(!book.reviews.every(validReview)||!book.notes.every(n=>Object.hasOwn(languages,n.code)&&typeof n.text==='string'))throw Error()
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+  if(!same(remote,book)){
+   const result=await (data?query().update({notebook:book,revision:data.revision+1}).eq('owner_id',owner).eq('revision',data.revision):query().insert({owner_id:owner,notebook:book,revision:1})).select('revision')
+   if(result.error&&result.error.code!=='23505')throw result.error
+   if(!result.data?.length){again=true;return}
+  }
+  if(!same(local,book)){
+   await new Promise((resolve,reject)=>{
+    const tx=db.transaction(['lessons','reviews','notes'],'readwrite')
+    tx.oncomplete=resolve;tx.onabort=reject
+    for(const table of ['lessons','reviews','notes']){
+     const store=tx.objectStore(table)
+     for(const x of book[table]){
+      const r=store.get(table==='lessons'?[x.idioma,x.numero]:table==='reviews'?x.id:x.code)
+      r.onsuccess=()=>{if(!r.result||x.updated>r.result.updated)store.put(x)}
+     }
+    }
+   })
+   for(const g of book.goals){
+    const k=goalKey(g.code)
+    if(Object.hasOwn(languages,g.code)&&g.value>=1&&g.value<=7&&g.updated>Number(localStorage.getItem(k+'-time')||0)){localStorage.setItem(k,g.value);localStorage.setItem(k+'-time',g.updated)}
+   }
+   refresh()
+  }
+  const conflict=local.lessons.some(l=>book.lessons.some(r=>r.idioma===l.idioma&&r.numero===l.numero&&(r.fecha!==l.fecha||r.titulo!==l.titulo)))
+  cloudReady=!conflict
+  statusCloud(conflict?'Clases con número repetido · revisá tu respaldo':'Sincronizado · '+new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'}))
+ }catch{statusCloud('Guardado local · reintentaremos sincronizar')}finally{
+  syncing=false
+  if(again){again=false;scheduleCloud()}
+ }
+}
+if(owner){
+ window.addEventListener('online',syncCloud)
+ window.addEventListener('offline',()=>statusCloud('Sin conexión · guardado local'))
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncCloud()})
+ setInterval(()=>{if(!document.hidden)syncCloud()},60000)
+}
+
 const languages={it:['🇮🇹 Italiano','Ciao','A1/A2'],fr:['🇫🇷 Francés','Bonjour','Principiante'],en:['🇬🇧 Inglés','Hello'],de:['🇩🇪 Alemán','Hallo'],pt:['🇵🇹 Portugués','Olá']}
 const icons={moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',sun:'M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',copy:'M9 9h12v13H9zM5 16H3V2h12v3',box:'M3 4h18v5H3zM5 9v12h14V9M10 13h4',book:'M12 6Q7 2 2 4V19Q7 17 12 21Q17 17 22 19V4Q17 2 12 6V21',next:'M9 6l6 6-6 6'}
 function icon(i){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'}
@@ -149,7 +288,7 @@ promptText.value='Cerrá la lección de '+languages[lang.value][0]+'. Solo si te
 copyText.onclick=async()=>{try{await navigator.clipboard.writeText(promptText.value);msg.textContent='Copiado. Pegalo en ChatGPT.'}catch{promptText.select();msg.textContent='Seleccioná Copiar en el texto marcado.'}}}
 promptBtn.onclick=closing
 let db,all=[]
-const request=indexedDB.open('llr-notebook',3)
+const request=indexedDB.open(owner?'llr-notebook-'+owner:'llr-notebook',3)
 request.onupgradeneeded=e=>{
  if(e.oldVersion<1)request.result.createObjectStore('lessons',{keyPath:['idioma','numero']})
  request.result.createObjectStore('notes',{keyPath:'code'})
@@ -161,7 +300,7 @@ request.onsuccess=()=>{db=request.result;db.onversionchange=()=>db.close();refre
 function refresh(){
 const tx=db.transaction(['lessons','reviews','notes'])
 const n=tx.objectStore('notes').getAll(),r=tx.objectStore('lessons').getAll(),v=tx.objectStore('reviews').getAll()
-tx.oncomplete=()=>{notes=new Map(n.result.map(x=>[x.code,x]));all=r.result;reviews=new Map(v.result.map(x=>[x.id,x]));ready=true;render()}}
+tx.oncomplete=()=>{notes=new Map(n.result.map(x=>[x.code,x]));all=r.result;reviews=new Map(v.result.map(x=>[x.id,x]));const firstLoad=!ready;ready=true;render();if(firstLoad)syncCloud()}}
 lang.value=localStorage.language||'it'
 lang.onchange=()=>{localStorage.language=lang.value;render()}
 function render(){
@@ -276,7 +415,7 @@ for(const state of states){const r=rev.get(state.id);r.onsuccess=()=>{if(!r.resu
 let added=0
 for(const l of rows){const r=store.get([l.idioma,l.numero]);r.onsuccess=()=>{if(!r.result){store.add(l);added++}}}
 tx.onabort=()=>msg.textContent='No se pudo guardar. Revisá el espacio disponible.'
-tx.oncomplete=()=>{refresh();if(restore)msg.textContent='Clases agregadas: '+added+'. Duplicadas omitidas: '+(rows.length-added)+'.'
+tx.oncomplete=()=>{refresh();scheduleCloud();if(restore)msg.textContent='Clases agregadas: '+added+'. Duplicadas omitidas: '+(rows.length-added)+'.'
 else if(added)detail(rows[0]);else msg.textContent='Ya existe esa lección en este idioma. Conservamos la original.'}}
 add.onclick=()=>{
 show('Importar lección','<p>'+languages[lang.value][0]+' · Pegá el JSON corto o detallado de ChatGPT.</p><textarea id="raw" aria-label="JSON de la lección" placeholder="Pegá tu clase acá…"></textarea><button class="primary" id="submitLesson">Guardar lección</button><button onclick="closing()">Obtener prompt de cierre</button>')
@@ -338,7 +477,7 @@ function dashboard(history){
  if(el('stats').hidden)return
  const today=day(),rows=example?examples(today):history.filter(l=>l.fecha<=iso(today)).reverse()
  const {days,week,streak,best,rank,repeat}=analyze(rows,today)
- const key='goal-'+lang.value,goal=example?3:Number(localStorage.getItem(key)||3)
+ const key=goalKey(lang.value),goal=example?3:Number(localStorage.getItem(key)||3)
  const levelNow=[...rows].reverse().find(l=>l.nivel)?.nivel||languages[lang.value][2]||'Sin nivel'
  const awards=[['🌱','Primer paso','Completá una clase',rows.length>=1],['🔥','En racha','Estudiá 3 días seguidos',best>=3],['🏆','Constancia','Completá 10 clases',rows.length>=10],['💎','Semana perfecta','Estudiá 7 días seguidos',best>=7]]
  el('stats').innerHTML=`
@@ -359,7 +498,7 @@ function dashboard(history){
  <article><h2>Medallas</h2><p>Sumás 20 XP por cada lección.</p>${awards.map(([i,t,d,ok])=>'<div class="award"><em>'+(ok?i:'🔒')+'</em><div><b>'+t+'</b><small>'+d+'</small></div></div>').join('')}</article></div></div>`
  el('simulate').onclick=()=>{example=!example;offset=0;render()}
  el('target').value=goal
- el('target').onchange=e=>{localStorage.setItem(key,e.target.value);render();el('target').focus()}
+ el('target').onchange=e=>{localStorage.setItem(key,e.target.value);localStorage.setItem(key+'-time',Date.now());scheduleCloud();render();el('target').focus()}
  function graph(){
   el('plot').innerHTML=rows.map(l=>{
    const n=score(l,skill)
@@ -451,7 +590,7 @@ function study(queue,trial){
    el('actions').hidden=true
    function feedback(){
     if(ok)hits++
-    if(!trial){reviews.set(c.id,state);practiceHome()}
+    if(!trial){reviews.set(c.id,state);scheduleCloud();practiceHome()}
     if(!modal.open||el('answer')!==input)return
     el('result').innerHTML=`<div class="response"><h3>${ok?'¡Muy bien!':skip?'Para recordar':'Revisá tu respuesta'}</h3><b>${esc(c.answer)}</b><p>${esc(c.hint)}</p><small>${trial?'Ejemplo sin guardar · ':''}Volverá en ${ok?days+(days===1?' día':' días'):'10 minutos'}.</small></div><button id="advance" class="primary">${index+1===queue.length?'Ver resultado':'Siguiente →'}</button>`
     el('advance').onclick=()=>{index++;ask()}
@@ -505,7 +644,7 @@ el('prepare').onclick=()=>{
   status.textContent='Guardando…'
   const tx=db.transaction('notes','readwrite')
   tx.objectStore('notes').put(record)
-  tx.oncomplete=()=>{notes.set(code,record);if(input.value===record.text)status.textContent='Guardado · '+record.text.length+'/240'}
+  tx.oncomplete=()=>{notes.set(code,record);scheduleCloud();if(input.value===record.text)status.textContent='Guardado · '+record.text.length+'/240'}
   tx.onabort=()=>status.textContent='No se pudo guardar. Revisá el almacenamiento.'
  }
  el('copyBrief').onclick=async()=>{try{await navigator.clipboard.writeText(out.value);msg.textContent='Copiado. Pegalo en ChatGPT.'}catch{out.select();msg.textContent='Tocá Copiar en el texto seleccionado.'}}
@@ -526,7 +665,7 @@ let playback,token=0,modeAudio=0,slow=false
 function silence(){
  token++
  if(playback){playback.pause();URL.revokeObjectURL(playback.src);playback=null}
- window.speechSynthesis?.cancel()
+ 
 }
 function shuffled(a){
  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
@@ -562,14 +701,14 @@ function openAudio(){
   el('pace').onchange=()=>{slow=!!el('pace').selectedIndex;el('playSound').click()}
   el('playSound').onclick=async()=>{
    silence()
-   const seq=token,status=el('audioStatus'),rate=slow?.75:1
+   const seq=token,status=el('audioStatus'),rate=slow ? .83 : 1
    el('playSound').textContent='↻ Repetir'
    status.textContent='Reproduciendo…'
    const finish=()=>{if(seq===token)status.textContent='Podés repetir el audio.'}
    async function fallback(){
     if(seq!==token)return
     try{
-     const r=await fetch('./audio/'+code+n+'.mp3')
+     const r=await fetch('./audio/'+code+n+'.mp3?v=5')
      if(!r.ok)throw Error()
      const blob=await r.blob()
      if(seq!==token)return
@@ -577,11 +716,7 @@ function openAudio(){
      await playback.play()
     }catch{if(seq===token)status.textContent='No se pudo reproducir. Abrí la transcripción o volvé a intentar con conexión.'}
    }
-   const voice=window.speechSynthesis?.getVoices().find(v=>v.localService&&v.lang.replace('_','-').toLowerCase()===locales[code].toLowerCase())
-   if(!voice)return fallback()
-   const u=new SpeechSynthesisUtterance(text)
-   u.voice=voice;u.lang=locales[code];u.rate=rate*.92;u.onend=finish;u.onerror=fallback
-   speechSynthesis.speak(u)
+   await fallback()
   }
   for(const option of shuffled([correct,...others])){
    const btn=document.createElement('button')

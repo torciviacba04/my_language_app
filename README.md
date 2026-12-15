@@ -11,12 +11,21 @@ Cuaderno local de italiano, francés, inglés, alemán y portugués.
 3. Copiá el JSON de la respuesta y pegalo en Importar lección. Revisá Mi progreso y Repaso.
 4. En Respaldos exportá tu archivo JSON con frecuencia e importalo para cambiar de dispositivo. Nunca subas ese archivo al repositorio.
 
-Las clases, notas y tarjetas se guardan en este navegador. El modo privado o borrar datos del sitio puede eliminarlas. Las metas semanales y el tema son preferencias locales. ChatGPT requiere conexión.
+Sin cuenta, las clases, notas y tarjetas se guardan solo en este navegador. El modo privado o borrar datos del sitio puede eliminarlas. El tema es una preferencia local. ChatGPT requiere conexión.
 
 ## Publicación gratuita
 En GitHub, Settings → Pages → Deploy from a branch → main → / (root) → Save. Esperá unos minutos. Al actualizar la app cambiá la versión de la caché en sw.js y el número al pie de index.html.
 
 Si ves una versión anterior, [actualizá LLR](https://torciviacba04.github.io/my_language_app/actualizar.html) desde el mismo navegador donde guardaste tus clases.
 
+## Cuenta opcional
+En Ingresar → Crear cuenta, usá tu correo y una contraseña nueva para LLR. Confirmá el correo y volvé a la app para ingresar. Si el enlace de confirmación termina en una página que no carga, volvé a abrir LLR e intentá ingresar. Desde Mi cuenta → Traer mis datos locales podés copiar clases, notas y repasos de este navegador. Exportá antes una copia de respaldo.
+
+La cuenta guarda clases, repasos, notas y metas en Supabase. Cada cuenta tiene su propia copia local en este dispositivo. Mantené la sesión iniciada para estudiar sin conexión. Volvé a abrir LLR con internet y esperá a ver Sincronizado antes de pasar de dispositivo. Las clases se identifican por idioma y número. Evitá importar versiones diferentes de una misma lección en distintos dispositivos. Para notas, metas y tarjetas prevalece el cambio más reciente. Usá un dispositivo de confianza. Cerrar sesión conserva la copia local para la próxima vez que ingreses.
+
 ## Audio
-Cada idioma ofrece dos rondas de cuatro ejercicios. Se usa la voz local del dispositivo cuando está disponible. Las grabaciones sintéticas de respaldo se generaron con eSpeak NG. Para usarlas sin internet esperá que termine la descarga inicial.
+Cada idioma ofrece dos rondas de cuatro ejercicios. Los audios sintéticos incluidos se generaron con Piper. Esperá que termine la descarga inicial para practicar sin conexión.
+
+Voces de [Piper](https://huggingface.co/rhasspy/piper-voices) con ritmo ajustado, volumen normalizado y conversión a MP3. Paola, Thorsten y Tugão utilizan datos CC0. [Alba, Universidad de Edimburgo](https://datashare.ed.ac.uk/handle/10283/3270) y [SIWIS, base de voz en francés](https://datashare.is.ed.ac.uk/handle/10283/2353) utilizan datos [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Cliente local @supabase/supabase-js 2.57.4, licencia en SUPABASE-LICENSE.txt.
