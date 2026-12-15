@@ -75,3 +75,6 @@ Las preguntas grabadas en leo/ se sintetizaron con Piper y las voces Serena, SIW
 Selecciones de textos originales de dominio público disponibles en Project Gutenberg. [Collodi](https://www.gutenberg.org/ebooks/52484), [Verne](https://www.gutenberg.org/ebooks/800), [Carroll](https://www.gutenberg.org/ebooks/11), [Andersen en alemán](https://www.gutenberg.org/ebooks/19163) y [Machado de Assis](https://www.gutenberg.org/ebooks/55752). Conservan usos históricos del idioma.
 
 PDF.js 4.10.38, fflate 0.8.4 y WebLLM 0.2.89 se incluyen en vendor con sus licencias. [Modelo opcional de MLC](https://huggingface.co/mlc-ai/Qwen2.5-1.5B-Instruct-q4f32_1-MLC). La descarga incluye archivos de Hugging Face y GitHub. Puede eliminarse al borrar datos del sitio, lo cual también borra el progreso local. Exportá primero un respaldo.
+
+## LLR 8.1 · Cuaderno de viaje
+La portada muestra una postal diferente según el idioma. El menú está a la izquierda en computadora y debajo en el celular. Elegí Juegos → Casa de Leo para personalizar a tu compañero o Hablar → Conversá con Leo para practicar. Las ilustraciones, el ícono y las fuentes se guardan con la app para usarlos sin conexión. Tipografías DM Sans y Fraunces bajo licencia SIL Open Font License, incluida en atlas/.

@@ -1,13 +1,13 @@
 const dock=document.createElement('div')
 dock.id='dock';dock.role='navigation';dock.setAttribute('aria-label','Secciones')
-document.body.append(dock)
+el('dockSpot').append(dock)
 const paths=['M3 10L12 3L21 10V21H15V14H9V21H3Z','M12 6Q7 3 2 5V19Q7 17 12 21Q17 17 22 19V5Q17 3 12 6V21','M8 7a4 4 0 018 0v5a4 4 0 01-8 0ZM5 11a7 7 0 0014 0M12 18v4','M4 4v16M9 4v16M14 5l6 14','M6 6H18Q21 6 22 18Q22 22 16 16H8Q2 22 2 18Q3 6 6 6ZM6 11h4M8 9v4M15 12h.5M18 10h.5','M8 7a4 4 0 108 0a4 4 0 10-8 0M4 21a8 7 0 0116 0Z']
 const navNames=['Inicio','Aprender','Hablar','Biblioteca','Juegos','Perfil']
 function makeTiles(box,items){
  box.replaceChildren()
  items.forEach(([name,description,fn,icon])=>{
  const b=document.createElement('button')
- b.innerHTML=(icon?'<span class="iconTile">'+esc(icon)+'</span>':'')+esc(name)+'<small>'+esc(description)+'</small>'
+ b.innerHTML=(icon?'<span class="iconTile">'+atlasIcon(icon)+'</span>':'')+esc(name)+'<small>'+esc(description)+'</small>'
  b.disabled=!fn;b.onclick=fn;box.append(b)
  })
 }
@@ -29,7 +29,7 @@ function studioNav(i){
  else if(i){
  el('home').hidden=true
  const hub=el('hub');hub.hidden=false
- hub.innerHTML='<h2>'+navNames[i]+'</h2><p>'+esc(languages[lang.value][0])+' · '+wallet().xp+' XP · 🪙 '+wallet().balance+'</p><div id="studioTiles"></div>'
+ hub.innerHTML='<h2>'+navNames[i]+'</h2><p>'+esc(languages[lang.value][0])+' · '+wallet().xp+' XP · '+wallet().balance+' monedas'+'</p><div id="studioTiles"></div>'
  const options={
  1:[['Academia','De A1 a C2 · teoría y pruebas',academy,'🎓'],['Pasaporte','Ciudades, historia y cultura',passport,'🗺️'],['Mi ruta libre','Aprendé a tu ritmo',journey,'🧭'],['Repaso','Tarjetas por vencer y errores',openPractice,'🗂️'],['Mi diagnóstico','Estimá tu nivel',()=>placement(),'📍'],['Inmersión','Recetas, noticias y videos',cultureRoom,'🎧']],
  4:[['Arcade','Ocho maneras de practicar',arcade,'🕹️'],['Misiones y tienda','Premios, accesorios y racha',morePage,'🏆'],['Casa de Leo','Nombre, ropa y decoración',wardrobe,'🦁'],['Cofre diario','Un premio por día de práctica',chest,'🎁'],['Pasaporte','Coleccioná sellos',passport,'🌍']],
@@ -269,7 +269,7 @@ function refreshStudio(){
  if(!ready)return
  decorate()
  const {index,due}=metrics8(),w=wallet(),done=[...reviews.values()].filter(x=>x.id.startsWith('@'+lang.value+'/plan/'+iso(day())+'/')&&x.value).length
- el('todayPlan').innerHTML='<article><div class="row wrap"><h2>Tu día · '+done+'/5</h2><span class="badge">⚡ '+w.xp+' XP　🪙 '+w.balance+'</span></div><progress value="'+done+'" max="5"></progress><p>'+due.length+' tarjetas pendientes · '+index+'% del material dominado</p><div class="row wrap"><button class="primary" onclick="plan8()">Ver mi plan · 25 min</button><button onclick="insights()">Análisis</button></div></article>'
+ window.drawAtlas?.(done,index,due,w)
 }
 window.addEventListener('DOMContentLoaded',()=>{if(ready)render()})
 const immersion={
