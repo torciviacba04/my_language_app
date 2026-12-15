@@ -1,4 +1,4 @@
-const name='llr-app-v4-1'
+const name='llr-app-v4-2'
 const files=['./','./index.html','./app.webmanifest','./192.png','./512.png']
 const urls=files.map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(name).then(c=>c.addAll(urls))))
