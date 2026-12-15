@@ -6,7 +6,7 @@
 <script>
 async function upgrade(){
  if('serviceWorker' in navigator){
-  const reg=await navigator.serviceWorker.register('./sw.js?release=86',{updateViaCache:'none'})
+  const reg=await navigator.serviceWorker.register('./sw.js?release=87',{updateViaCache:'none'})
   await reg.update()
   const worker=reg.installing||reg.waiting||reg.active
   if(worker&&worker.state!=='activated')await new Promise((resolve,reject)=>{
@@ -17,7 +17,7 @@ async function upgrade(){
    }
   })
  }
- location.replace('./?actualizacion='+Date.now())
+ location.replace('./?actualizacion='+Date.now()+(new URLSearchParams(location.search).get('sellos')==='revisar'?'&sellos=revisar':''))
 }
 upgrade().catch(()=>document.getElementById('status').textContent='No pudimos confirmar la actualización. Revisá tu conexión y recargá esta página.')
 </script></html>

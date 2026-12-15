@@ -165,3 +165,24 @@ dialog[open] #content{animation:enter85 .18s ease-out}
 #room.home85:after{content:"";pointer-events:none;position:absolute;left:20%;width:60%;height:40px;bottom:3px;border-radius:50%;background:repeating-radial-gradient(ellipse,#c5633e 0 9px,#fcc888 10px 12px);z-index:0}
 #room.home85 #animal,#room.home85 button{z-index:1}
 #room.home85 #ball85{z-index:5}
+#hang87{max-width:570px;margin:auto;container-type:inline-size}
+.riddle87{padding:20px 5px 16px;text-align:center;color:#fffaf1;background:radial-gradient(circle at 100% 0%,#f5c879 0 8%,transparent 8.4%),repeating-radial-gradient(circle at 100% 0%,transparent 0 15px,#fff1 15px 16px),#18483e;border-radius:18px}
+#hang87 .riddle87 small{font:bold 11px DM,sans-serif;color:#ffda97;letter-spacing:2px}
+#hang87 .riddle87 h3{color:white;margin:6px auto 17px;font:500 clamp(22px,6cqw,34px)/1.1 var(--title)}
+#letters87,#life87,#tools87,#keyboard87>div,#after87{display:flex;align-items:center;justify-content:center;gap:clamp(3px,1cqw,7px)}
+#letters87 b{display:grid;place-items:center;background:#fff9ec;color:#17483e;border-radius:6px;box-shadow:0 3px #dccbad;width:min(40px,calc(89cqw / var(--len)));aspect-ratio:.82;font:700 min(23px,calc(64cqw / var(--len))) DM,sans-serif}
+#letters87 b:empty{background:#ffffff22;box-shadow:0 2px #b6d1c5}
+#letters87 b.lost{color:#a5371f;background:#ffddc2}
+#life87{margin-top:20px;font-size:13px}
+#life87 i{width:10px;height:10px;border-radius:50%;background:#ffffff35}
+#life87 i.on{background:#ffd589}
+#life87 span{margin-left:7px}
+#tools87{justify-content:space-between;margin:12px 0;font-size:14px;text-align:right}
+#tools87 button,#after87 button{margin:0;padding:9px;font-size:13px}
+#tools87 button{flex:none}
+#keyboard87{display:grid;gap:7px;padding:12px 4px;background:var(--soft);border-radius:14px}
+#keyboard87>div>button{display:grid;place-items:center;min-width:0;width:9%;height:clamp(41px,10cqw,51px);padding:0;margin:0;font:bold clamp(13px,4cqw,18px) DM,sans-serif;border:1px solid var(--line);border-radius:7px;box-shadow:0 2px #15332b38;color:var(--ink);background:var(--paper);text-transform:none}
+#keyboard87>div>button:disabled{opacity:1;box-shadow:none}
+#keyboard87>div>button.hit{background:#17634f;color:white}
+#keyboard87>div>button.miss{background:#f2d6ca;color:#863824;text-decoration:line-through}
+#after87:not(:empty){margin-top:14px;flex-wrap:wrap}

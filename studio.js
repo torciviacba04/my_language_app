@@ -298,9 +298,55 @@ function crossword(page=meta('crossPage')||0){
  }
  choose(active)
 }
+function hang87(es,target){
+ const word=target.toLowerCase(),used=new Set(),keys=new Map()
+ let lives=6,over=false
+ show('Ahorcado',`<div id="hang87"><div class="riddle87"><small>TRADUCÍ AL ${esc(languages[lang.value][0].split(' ').at(-1).toUpperCase())}</small><h3>${esc(es)}</h3><div id="letters87"></div><div id="life87"></div></div><div id="tools87"><button id="tip87">Revelar letra</button><span id="info87" role="status">Elegí una letra</span></div><div id="keyboard87" aria-label="Teclado"></div><div id="after87"></div><small id="voiceHint"></small></div>`)
+ const box=el('keyboard87'),tip=el('tip87'),info=el('info87')
+ const extra=[...new Set([...( {it:'àèéìòù',fr:'àâæçéèêëîïôœùûüÿ',de:'äöüß',pt:'áàâãçéêíóôõú',en:''})[lang.value],...words8().flatMap(r=>[...r[1].toLowerCase()]).filter(c=>/^\p{L}$/u.test(c)&&!/[a-z]/.test(c))])].sort().join('')
+ for(const chars of ['qwertyuiop','asdfghjkl','zxcvbnm',extra.slice(0,9),extra.slice(9)].filter(Boolean)){
+ const row=document.createElement('div');box.append(row)
+ for(const ch of chars){
+ const b=document.createElement('button')
+ b.textContent=ch==='ß'?ch:ch.toUpperCase()
+ b.onclick=()=>pick(ch);keys.set(ch,b);row.append(b)
+ }
+ }
+ function draw(){
+ el('letters87').style.setProperty('--len',word.length)
+ el('letters87').innerHTML=[...word].map((c,i)=>'<b class="'+(!used.has(c)&&over?'lost':'')+'">'+(used.has(c)||over?esc(target[i]):'')+'</b>').join('')
+ el('life87').innerHTML=Array.from({length:6},(_,i)=>'<i class="'+(i<lives?'on':'')+'"></i>').join('')+'<span>'+lives+' de 6 intentos</span>'
+ }
+ function pick(ch){
+ if(over||used.has(ch)||!keys.has(ch))return
+ used.add(ch)
+ const ok=word.includes(ch),b=keys.get(ch)
+ b.disabled=true;b.className=ok?'hit':'miss'
+ if(!ok)lives--
+ info.textContent=ok?'¡Bien! '+ch.toUpperCase()+' está en la palabra.':'No hay '+ch.toUpperCase()+'.'
+ const won=[...word].every(c=>used.has(c))
+ over=won||!lives;draw()
+ if(!over)return
+ tip.disabled=true
+ for(const key of keys.values())key.disabled=true
+ info.textContent=(won?'¡Acertaste! ':'Era ')+target+' · '+es
+ el('after87').innerHTML='<button id="hear87">Escuchar</button><button onclick="arcade()">Juegos</button><button class="primary" onclick="play8(2)">Otra palabra</button>'
+ el('hear87').onclick=()=>speakWord(target)
+ logActivity('arcade',won).then(refreshStudio)
+ if(won)celebrate()
+ }
+ tip.onclick=()=>{tip.disabled=true;pick([...word].find(c=>!used.has(c)))}
+ draw()
+}
+document.addEventListener('keydown',e=>{
+ if(!modal.open||!el('keyboard87')||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.isComposing)return
+ const key=[...el('keyboard87').querySelectorAll('button')].find(b=>b.textContent.toLowerCase()===e.key.toLowerCase())
+ if(key){e.preventDefault();key.click()}
+})
 function play8(i,stage=null){
  if(i===3)return crossword()
  const vocab=shuffled(words8().filter(x=>/^\p{L}+$/u.test(x[1]))),[es,target]=vocab[0],word=target.toLowerCase()
+ if(i===2)return hang87(es,target)
  show(games[i],'<div class="playBanner">'+gameArt(i)+(stage===null?'Práctica libre':'Ronda guiada · '+(stage+1)+'/3 <progress max="3" value="'+(stage+1)+'"></progress>')+'</div><h3 id="question8"></h3><div id="field8"></div><div id="buttons8"></div><p id="hint8" role="status"></p>')
  const q=el('question8'),f=el('field8'),buttons=el('buttons8'),hint=el('hint8')
  const button=(label,fn,parent=buttons)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(b);parent.append(b);return b}
@@ -310,7 +356,7 @@ function play8(i,stage=null){
  if(done)return
  if(!ok){
  hint.textContent='Revisá la solución · '+answer
- if(i===2){buttons.replaceChildren();button('Otra palabra',()=>play8(i,stage));button('Juegos',arcade)}else if(!el('retryGame')){
+ if(!el('retryGame')){
  const retry=button('Ocultar solución',b=>{hint.textContent='';b.remove();f.querySelector('input')?.focus()});retry.id='retryGame'
  }
  await logActivity('arcade',false)
@@ -367,12 +413,6 @@ function play8(i,stage=null){
  }else if(![...remaining.keys()].some(w=>w.startsWith(guess))){clear();hint.textContent='Esa secuencia no coincide. Probá otra letra inicial.'}
  else hint.textContent=guess
  },f))
- }else if(i===2){
- const used=new Set();let lives=6
- function draw(){q.textContent=es+' · '+lives+' intentos';f.textContent=[...word].map(c=>used.has(c)?c:'＿').join(' ');if(!lives||!f.textContent.includes('＿'))end(lives>0,target)}
- button('Pista',b=>{const ch=[...word].find(c=>!used.has(c));used.add(ch);b.disabled=true;draw()})
- draw()
- for(const ch of new Set('abcdefghijklmnopqrstuvwxyzàáâãäçèéêìíòóôõöùúüß'+word))button(ch,b=>{b.disabled=true;used.add(ch);if(!word.includes(ch))lives--;draw()})
  }else if(i===4){
  const card=shuffled(trailData())[0];q.textContent=card.es
  for(const w of shuffled(card.target.split(' ')))button(w,b=>{f.textContent=(f.textContent+' '+w).trim();b.disabled=true})
@@ -465,7 +505,7 @@ function passport(country=0){
  show('Pasaporte','<div class="row"><button onclick="passport(0)">'+region[0]+'</button><button onclick="passport(1)">'+region[1]+'</button></div><h3>'+region[alt]+'</h3><p>'+route.filter((_,i)=>finished(i)).length+' de '+route.length+' ciudades completas · Tocá una ciudad para practicar.</p><div id="routeRetry"></div><svg id="passportMap" role="group" aria-label="Mapa de ciudades" viewBox="0 0 360 328" style="display:block;width:100%;height:auto;aspect-ratio:360/328;max-width:410px;margin:auto;background:#d9eeec;border-radius:18px;font-weight:700"><path fill="#fffaf0" stroke="#80afa5" d="'+outline+'"/><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bb7049" stroke-width="2" stroke-dasharray="4 5"/>'+pins+'</svg><p>Naranja · En curso　 ✓ · Ciudad completa</p><div id="stamps" class="tileList"></div>')
  const finals='tourFinal/'+alt
  const complete=route.every((r,i)=>count(i)===12)
- el('stamps').insertAdjacentHTML('afterend',(route.some((_,i)=>won(i)&&!finished(i))?'<p>Conservás tus sellos anteriores. La actividad original ya cuenta para el nuevo recorrido de 12 actividades por ciudad.</p>':'')+'<p data-explain>'+region[4+alt]+'</p>'+route.map((r,i)=>won(i)?stamp85(i,alt):'').join('')+'<p><button id="final85">'+(meta(finals)?'✓ Recuerdo ganado · '+region[2+alt]:'Desafío final · '+region[alt])+'</button></p><small>Completá las doce actividades de cada ciudad para abrir el desafío y ganar un recuerdo para Leo.</small>')
+ el('stamps').insertAdjacentHTML('afterend',(route.some((_,i)=>won(i)&&!finished(i))?'<p>Conservás tus sellos anteriores. La actividad original ya cuenta para el nuevo recorrido de 12 actividades por ciudad.</p>':'')+'<p data-explain>'+region[4+alt]+'</p>'+route.map((r,i)=>won(i)?stamp85(i,alt):'').join('')+'<p><button id="final85">'+(meta(finals)?'✓ Recuerdo ganado · '+region[2+alt]:'Desafío final · '+region[alt])+'</button></p><small>Completá las doce actividades de cada ciudad para abrir el desafío y ganar un recuerdo para Leo.</small><p><button onclick="stamps87()">Borrar mis sellos</button></p>')
  el('final85').disabled=!complete
  el('final85').onclick=()=>quiz8(region[alt],shuffled(scene85.map((_,i)=>situation85(i,k,i%3))).slice(0,6),async hits=>{
  if(hits>=5)await remember(finals,true,k)
@@ -494,7 +534,7 @@ function passport(country=0){
  const track=async ok=>{
  await remember('retry/'+key(i,j),!ok,k)
  if(ok)await remember(key(i,j),true,k)
- if(ok&&finished(i)&&!wasComplete){if(!won(i))await remember(prefix+'stamp/'+i,true,k);earned=true}
+ if(ok&&finished(i)&&(!wasComplete||!won(i))){if(!won(i))await remember(prefix+'stamp/'+i,true,k);earned=true}
  }
  async function finish(ok){
  if(earned){passport(alt);celebrate()}
@@ -648,4 +688,33 @@ function gameArt(i){
  '<path d="M5 8h42v28H22L10 45v-9H5Z"/><text x="17" y="30">A</text><path d="M30 28h35v22h-6v9l-11-9H30Z" fill="#ffc16b"/><text x="42" y="45">à</text>',
  '<circle cx="35" cy="35" r="23"/><path d="M29 4h12M35 5v7M53 17l5-5M12 17l5-5" stroke-width="5"/><path d="M35 18a17 17 0 0 1 17 17H35Z" fill="#ffaf65"/><path d="M35 35L44 25" stroke-width="3"/>']
  return '<svg aria-hidden="true" viewBox="0 0 70 64" width="70" height="64" fill="#fffaf0" stroke="#163f39" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+symbols[i]+'</svg>'
+}
+
+function stamps87(){
+ const rows=[...reviews.values()].filter(r=>r.value===true&&/^@(it|fr|en|de|pt)\/(extra\/)?stamp\/\d+$/.test(r.id))
+ const text=rows.map(r=>{
+ const [code,path]=r.id.slice(1).split('/'),index=+r.id.split('/').at(-1)
+ return (path==='extra'?routes85[code][6]:cities[code])[index]?.[0]||code
+ })
+ show('Borrar mis sellos','<p>'+esc(owner?'Cuaderno de tu cuenta':'Cuaderno local de este navegador')+'</p><p>'+esc(text.join(' · ')||'No hay sellos guardados acá.')+'</p><p>Se conservan tus clases, actividades resueltas, monedas y recuerdos. Los sellos antiguos que daban una actividad automática dejan de contar.</p><button id="erase87" class="primary">Borrar '+rows.length+' sellos</button> <button onclick="modal.close()">Cancelar</button>')
+ const btn=el('erase87')
+ btn.disabled=!rows.length
+ if(!rows.length)msg.textContent=owner?'Si todavía se está sincronizando, volvé a abrir el Pasaporte.':'Si usás una cuenta, ingresá y abrí Pasaporte → Borrar mis sellos.'
+ btn.onclick=()=>{
+ btn.disabled=true
+ const tx=db.transaction('reviews','readwrite')
+ const changes=rows.map(r=>({...r,value:false,updated:Math.max(Date.now(),r.updated+1)}))
+ changes.forEach(r=>tx.objectStore('reviews').put(r))
+ tx.onabort=()=>{msg.textContent='No se pudieron borrar los sellos.';btn.disabled=false}
+ tx.oncomplete=()=>{
+ changes.forEach(r=>reviews.set(r.id,r));scheduleCloud()
+ if(btn.isConnected)show('Sellos borrados','<p>Se borraron '+changes.length+' sellos de este cuaderno.</p><button onclick="passport()">Ver Pasaporte</button><button onclick="play8(2)">Jugar al Ahorcado</button>')
+ }
+ }
+}
+if(new URLSearchParams(location.search).get('sellos')==='revisar'){
+ const wait87=setInterval(()=>{
+ if(!ready||syncing||modal.open)return
+ clearInterval(wait87);stamps87()
+ },200)
 }
