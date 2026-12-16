@@ -190,3 +190,47 @@ dialog[open] #content{animation:enter85 .18s ease-out}
 .passportTabs button{flex:1;margin:0;border:0;background:transparent}
 .passportTabs button[aria-pressed=true]{background:#194c40;color:#fff}
 #content svg#passportMap{width:100%;height:auto!important;aspect-ratio:360/328;margin:14px auto!important}
+/* Pasatiempos */
+#cx .press91{border-block:4px double currentColor;font:clamp(27px,6cqw,44px) var(--title);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0}
+#cx .press91 small{font:600 11px DM;letter-spacing:1px;text-transform:uppercase;max-width:46%;text-align:right}
+#cx #cxBoard{border-color:var(--ink);background:var(--ink);gap:1px;border-radius:0}
+#cx #cxBoard button{border-radius:0}
+#cx #cxBoard button.current{background:#ffc978}
+#cx #cxList h3{border-block:1px solid currentColor;padding:6px 0;font:600 19px var(--title);margin:10px 0}
+#cxTools [hidden]{display:none}
+.pick91{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:10px auto;font:600 14px DM}
+.pick91 select{min-width:0;width:auto;font-size:14px;padding:10px 7px;margin:0}
+#hang87 .riddle87{padding-top:0}
+#flight91 svg{display:block;width:100%;height:auto;max-height:95px;margin:0 auto 6px}
+#balloon91{transition:transform .6s ease-in-out}
+#balloon91 path{animation:float91 2s ease-in-out infinite alternate}
+@keyframes float91{to{transform:translateY(3px)}}
+#album91{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:640px;margin:auto;perspective:1000px}
+#album91 button{min-width:0;width:100%;position:relative;aspect-ratio: .79;border:0;padding:0;background:none;margin:0;opacity:1;filter:none}
+#album91 button.turned span:first-child{transform:rotateY(-180deg)}
+#album91 button.turned span+span{transform:rotateY(0)}
+#album91 button span{transition:transform .32s ease}
+#album91 span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;backface-visibility:hidden;border-radius:13px;border:4px double #eacda0;color:#ffdea6;background:repeating-linear-gradient(45deg,#1c4942 0 6px,#214f47 6px 8px);font-size:15px;line-height:1.1;overflow-wrap:anywhere;padding:3px}
+#album91 span+span{background:#fff2dc;color:#1e413d;border:2px solid #c18449;transform:rotateY(180deg)}
+#album91 button:disabled span+span{background:#d5efe0;border-color:#1e7664}
+#album91 small{font:700 10px DM;color:inherit;text-transform:uppercase!important;letter-spacing:1px}
+#album91 svg{width:45%;height:auto;max-height:43%;stroke:currentColor;stroke-width:2.3;fill:#ffae62;stroke-linecap:round;stroke-linejoin:round}
+#album91 span:first-child svg{fill:none;stroke-width:1}
+#field8.search91{touch-action:none;user-select:none;-webkit-user-select:none}
+#field8.search91 button{touch-action:none;cursor:crosshair}
+#field8.search91 button.tracing,#field8.search91 button.picked{background:#ffc97a;color:#203931}
+#field8.search91 button.won{background:#98e2c2;color:#103832}
+#list91{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#list91 span{padding:6px 11px;border-radius:16px;background:var(--soft);font-weight:600}
+#list91 .found{background:#ade5c5;color:#143d32}
+@media(max-width:540px){
+ #album91{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #album91 button{aspect-ratio:1.55;min-height:94px}
+ #album91 span{font-size:13px;gap:2px}
+ #album91 svg{width:34px;height:34px}
+ #content:has(#album91,#field8.search91) .playBanner{display:none}
+}
+#cx .pick91{white-space:nowrap}
+#cx .pick91 select{flex:1;min-width:0;max-width:275px}
+#album91 span+span{overflow-wrap:anywhere}
+@media(max-width:365px){#cx .pick91{display:grid;gap:4px;grid-template-columns:1fr}#cx .pick91 select{width:100%;max-width:none}}

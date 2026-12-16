@@ -224,7 +224,10 @@ function crossword(page=meta('crossPage')||0){
  return {i,word,es,cells,clue:crossClues[id],tag:numbers.get(start)+(d===1?' →':' ↓'),d}
  })
  let active=entries.find(e=>!solved.has(e.i))||entries[0],hints=state.hints||0
- show('Crucigrama',`<div id="cx"><div class="cxHead"><select aria-label="Elegir crucigrama" id="cxPage">${layouts.map((l,i)=>'<option value="'+i+'">Tablero '+(i+1)+(meta('cross85/'+i)?.solved?.length===l.length?' ✓':'')+'</option>').join('')}</select><strong id="cxCount"></strong></div><progress id="cxBar" max="${entries.length}"></progress><div class="cxLayout"><div><div id="cxBoard"></div><form id="cxForm"><label id="cxPrompt" for="cxEntry"></label><div class="cxHead"><input id="cxEntry" lang="${k}" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="primary">Probar</button></div></form><div id="cxNote" role="status"></div><div id="cxTools"><button id="cxHint">Pista</button><button id="cxListen">Escuchar</button><button id="cxNext">Siguiente →</button></div><div id="voiceHint"></div></div><div id="cxList"></div></div><button onclick="arcade()">← Juegos</button></div>`)
+ show('Crucigrama',`<div id="cx"><div class="press91">El viajero <small>Pasatiempos · Edición ${page+1}</small></div><label class="pick91">Dificultad<select id="level91"><option value="easy">Guiada · inicial y traducción</option><option value="normal">Clásica · con pistas</option><option value="hard">Experta · sin ayudas</option></select></label><div class="cxHead"><select aria-label="Elegir crucigrama" id="cxPage">${layouts.map((l,i)=>'<option value="'+i+'">Tablero '+(i+1)+(meta('cross85/'+i)?.solved?.length===l.length?' ✓':'')+'</option>').join('')}</select><strong id="cxCount"></strong></div><progress id="cxBar" max="${entries.length}"></progress><div class="cxLayout"><div><div id="cxBoard"></div><form id="cxForm"><label id="cxPrompt" for="cxEntry"></label><div class="cxHead"><input id="cxEntry" lang="${k}" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="primary">Probar</button></div></form><div id="cxNote" role="status"></div><div id="cxTools"><button id="cxHint">Pista</button><button id="cxListen">Escuchar</button><button id="cxNext">Siguiente →</button></div><div id="voiceHint"></div></div><div id="cxList"></div></div><button onclick="arcade()">← Juegos</button></div>`)
+ const difficulty=el('level91')
+ difficulty.value=meta('difficulty91')||'normal'
+ difficulty.onchange=()=>{remember('difficulty91',difficulty.value);paint()}
  const board=el('cxBoard'),input=el('cxEntry'),note=el('cxNote'),list=el('cxList')
  el('cxPage').value=page
  el('cxPage').onchange=e=>{const n=+e.target.value;remember('crossPage',n,k);crossword(n)}
@@ -246,7 +249,10 @@ function crossword(page=meta('crossPage')||0){
  }
  }
  function paint(){
+ const guided=difficulty.value==='easy',hard=difficulty.value==='hard'
+ el('cxHint').hidden=el('cxListen').hidden=hard
  letters.clear()
+ if(guided)for(const e of entries)letters.set(e.cells[0],e.word[0])
  for(const e of entries)if(solved.has(e.i))e.cells.forEach((p,j)=>letters.set(p,e.word[j]))
  for(const [p,b] of tiles){
  b.className=(letters.has(p)?'filled ':'')+(active.cells.includes(p)?'current':'')
@@ -258,7 +264,7 @@ function crossword(page=meta('crossPage')||0){
  }
  el('cxCount').textContent=solved.size+' de '+entries.length
  el('cxBar').value=solved.size
- el('cxPrompt').textContent=active.tag+'  '+active.clue+' ('+active.word.length+')'
+ el('cxPrompt').textContent=active.tag+'  '+active.clue+(guided?' · '+active.es:'')+' ('+active.word.length+')'
  input.placeholder=active.cells.map(p=>letters.get(p)||'·').join(' ')
  el('cxForm').querySelector('button').disabled=input.disabled=el('cxHint').disabled=solved.has(active.i)
  el('cxNext').textContent=solved.size===entries.length?'Otro tablero →':'Siguiente →'
@@ -287,7 +293,7 @@ function crossword(page=meta('crossPage')||0){
  if(!value||solved.has(e.i))return
  if(value!==expected){
  const j=e.cells.findIndex((_,j)=>value[j]!==expected[j])
- note.textContent=value.length!==expected.length?'La palabra tiene '+expected.length+' letras.':value.normalize('NFD').replace(/\p{M}/gu,'')===expected.normalize('NFD').replace(/\p{M}/gu,'')?'Revisá los acentos.':'Revisá la letra '+(j+1)+' y las palabras que se cruzan.'
+ note.textContent=difficulty.value==='hard'?'Revisá la respuesta y los cruces.':value.length!==expected.length?'La palabra tiene '+expected.length+' letras.':value.normalize('NFD').replace(/\p{M}/gu,'')===expected.normalize('NFD').replace(/\p{M}/gu,'')?'Revisá los acentos.':'Revisá la letra '+(j+1)+' y las palabras que se cruzan.'
  input.focus();return
  }
  solved.add(e.i);input.value=e.word;paint()
@@ -301,7 +307,8 @@ function crossword(page=meta('crossPage')||0){
 function hang87(es,target){
  const word=target.toLowerCase(),used=new Set(),keys=new Map()
  let lives=6,over=false
- show('Ahorcado',`<div id="hang87"><div class="riddle87"><small>TRADUCÍ AL ${esc(languages[lang.value][0].split(' ').at(-1).toUpperCase())}</small><h3>${esc(es)}</h3><div id="letters87"></div><div id="life87"></div></div><div id="tools87"><button id="tip87">Revelar letra</button><span id="info87" role="status">Elegí una letra</span></div><div id="keyboard87" aria-label="Teclado"></div><div id="after87"></div><small id="voiceHint"></small></div>`)
+ show('Ahorcado',`<div id="hang87"><label class="pick91">Categoría<select id="category91"></select></label><div class="riddle87"><div id="flight91"></div><small>TRADUCÍ AL ${esc(languages[lang.value][0].split(' ').at(-1).toUpperCase())}</small><h3>${esc(es)}</h3><div id="letters87"></div><div id="life87"></div></div><div id="tools87"><button id="tip87">Revelar letra</button><span id="info87" role="status">Elegí una letra</span></div><div id="keyboard87" aria-label="Teclado"></div><div id="after87"></div><small id="voiceHint"></small></div>`)
+ flight91()
  const box=el('keyboard87'),tip=el('tip87'),info=el('info87')
  const extra=[...new Set([...( {it:'àèéìòù',fr:'àâæçéèêëîïôœùûüÿ',de:'äöüß',pt:'áàâãçéêíóôõú',en:''})[lang.value],...words8().flatMap(r=>[...r[1].toLowerCase()]).filter(c=>/^\p{L}$/u.test(c)&&!/[a-z]/.test(c))])].sort().join('')
  for(const chars of ['qwertyuiop','asdfghjkl','zxcvbnm',extra.slice(0,9),extra.slice(9)].filter(Boolean)){
@@ -313,6 +320,7 @@ function hang87(es,target){
  }
  }
  function draw(){
+ el('balloon91').style.transform='translate('+(over&&lives?291:28+used.size*10%210)+'px,'+(over&&lives?0:(6-lives)*5)+'px)'
  el('letters87').style.setProperty('--len',word.length)
  el('letters87').innerHTML=[...word].map((c,i)=>'<b class="'+(!used.has(c)&&over?'lost':'')+'">'+(used.has(c)||over?esc(target[i]):'')+'</b>').join('')
  el('life87').innerHTML=Array.from({length:6},(_,i)=>'<i class="'+(i<lives?'on':'')+'"></i>').join('')+'<span>'+lives+' de 6 intentos</span>'
@@ -339,14 +347,14 @@ function hang87(es,target){
  draw()
 }
 document.addEventListener('keydown',e=>{
- if(!modal.open||!el('keyboard87')||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.isComposing)return
+ if(e.target?.id==='category91'||!modal.open||!el('keyboard87')||e.ctrlKey||e.altKey||e.metaKey||e.repeat||e.isComposing)return
  const key=[...el('keyboard87').querySelectorAll('button')].find(b=>b.textContent.toLowerCase()===e.key.toLowerCase())
  if(key){e.preventDefault();key.click()}
 })
 function play8(i,stage=null){
  if(i===3)return crossword()
  const vocab=shuffled(words8().filter(x=>/^\p{L}+$/u.test(x[1]))),[es,target]=vocab[0],word=target.toLowerCase()
- if(i===2)return hang87(es,target)
+ if(i===2)return hang87(...shuffled(themes91()[category91].map(j=>words8()[j]).filter(r=>/^\p{L}+$/u.test(r[1])))[0])
  show(games[i],'<div class="playBanner">'+gameArt(i)+(stage===null?'Práctica libre':'Ronda guiada · '+(stage+1)+'/3 <progress max="3" value="'+(stage+1)+'"></progress>')+'</div><h3 id="question8"></h3><div id="field8"></div><div id="buttons8"></div><p id="hint8" role="status"></p>')
  const q=el('question8'),f=el('field8'),buttons=el('buttons8'),hint=el('hint8')
  const button=(label,fn,parent=buttons)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>fn(b);parent.append(b);return b}
@@ -374,17 +382,7 @@ function play8(i,stage=null){
  button('Juegos',arcade);refreshStudio()
  }
  if(i===0){
- grid(2);q.textContent='Uní cada palabra con su traducción.'
- let first=null,pairs=0,lock=false
- for(const [id,text,side] of shuffled(vocab.slice(0,4).flatMap((r,n)=>r.map((w,j)=>[n,w,j])))){
- const b=button('?',b=>{
- if(lock||b===first?.b)return
- b.textContent=text;b.className='picked'
- if(!first){first={b,id,side};return}
- if(first.id===id&&first.side!==side){hint.textContent=vocab[id].join(' · ');q.textContent=(pairs+1)+'/4 pares';b.disabled=first.b.disabled=true;first=null;if(++pairs===4)end(true,'Cuatro pares')}
- else{hint.textContent='Buscá la pareja de '+first.b.textContent+' · '+vocab[first.id][1-first.side];lock=true;setTimeout(()=>{for(const x of [b,first.b]){x.textContent='?';x.className=''}first=null;lock=false},750)}
- },f);b.style.aspectRatio='auto';b.style.minHeight='54px'
- }
+ memory91(vocab,f,q,hint,button,end)
  }else if(i===1){
  const set=vocab.filter(r=>r[1].length<=8).slice(0,3),n=Math.max(7,...set.map(x=>x[1].length))
  const rows=shuffled(Array.from({length:n},(_,i)=>i)),vertical=Math.random()<.5
@@ -396,23 +394,35 @@ function play8(i,stage=null){
  Array.from(text).forEach((ch,j)=>letters[vertical?(offset+j)*n+rows[i]:rows[i]*n+offset+j]=ch)
  })
  grid(n)
- const draw=()=>q.textContent=(vertical?'De arriba abajo':'De izquierda a derecha')+' · '+[...remaining.values()].join(' · ')
+ f.classList.add('search91')
+ q.textContent='Arrastrá o tocá en orden '+(vertical?'↓ Vertical':'→ Horizontal')
+ q.insertAdjacentHTML('afterend','<div id="list91"></div>')
+ function draw(){
+ el('list91').innerHTML=set.map(([m,w])=>'<span class="'+(remaining.has(w.toLowerCase())?'':'found')+'">'+esc(remaining.has(w.toLowerCase())?m:'✓ '+w)+'</span>').join('')
+ }
  draw()
  let selection=[]
- const clear=()=>{selection.forEach(v=>v.b.classList.remove('picked'));selection=[]}
+ const clear=()=>{selection.forEach(b=>b.classList.remove('picked'));selection=[]}
+ function accept(path){
+ const guess=path.map(b=>b.textContent).join('')
+ const key=remaining.has(guess)?guess:[...guess].reverse().join('')
+ clear()
+ if(!remaining.has(key)){hint.textContent='Seguí en línea recta hasta la última letra.';return}
+ hint.textContent=key+' · '+remaining.get(key)
+ remaining.delete(key);path.forEach(b=>b.classList.add('won'));draw()
+ if(!remaining.size){q.textContent='¡Encontraste las tres!';end(true,set.map(([m,w])=>w+' = '+m).join(' · '))}
+ }
  button('Pista',()=>{const [w,m]=remaining.entries().next().value;hint.textContent=m+' empieza con '+w[0]+' y tiene '+w.length+' letras.'})
  button('Borrar selección',clear)
  letters.forEach((ch,j)=>button(ch,b=>{
- if(selection.length&&(j!==selection.at(-1).j+(vertical?n:1)||(!vertical&&j%n===0)))clear()
- selection.push({j,b});b.classList.add('picked')
- const guess=selection.map(v=>letters[v.j]).join('')
- if(remaining.has(guess)){
- hint.textContent=guess+' · '+remaining.get(guess)
- remaining.delete(guess);selection.forEach(v=>{v.b.className='won'});selection=[]
- draw();if(!remaining.size){q.textContent='¡Encontraste las tres!';end(true,set.map(([m,w])=>w+' = '+m).join(' · '))}
- }else if(![...remaining.keys()].some(w=>w.startsWith(guess))){clear();hint.textContent='Esa secuencia no coincide. Probá otra letra inicial.'}
+ if(selection.length&&(f.children[j-(vertical?n:1)]!==selection.at(-1)||(!vertical&&j%n===0)))clear()
+ selection.push(b);b.classList.add('picked')
+ const guess=selection.map(x=>x.textContent).join('')
+ if(remaining.has(guess))accept(selection)
+ else if(![...remaining.keys()].some(w=>w.startsWith(guess))){clear();hint.textContent='Probá otra letra inicial.'}
  else hint.textContent=guess
  },f))
+ drag91(f,n,vertical,remaining,clear,accept)
  }else if(i===4){
  const card=shuffled(trailData())[0];q.textContent=card.es
  for(const w of shuffled(card.target.split(' ')))button(w,b=>{f.textContent=(f.textContent+' '+w).trim();b.disabled=true})
