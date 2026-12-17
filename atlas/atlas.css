@@ -191,7 +191,7 @@ body #hub #studioTiles button{position:relative;display:grid;grid-template-colum
 #hub #studioTiles small{grid-column:1/-1;font:400 15px/1.4 DM,sans-serif;color:var(--muted);margin:0}
 .goto90{position:absolute;top:30px;right:18px;color:var(--green)}
 #studioTiles button:nth-child(3n) .iconTile{background:#e1e6f8;color:#364b7d}
-#modal:has(:is(#cx,#hang87,#arcadeMenu,#question8,#passage8,#speedItem,#challenge,#myTurn,#stepsCity,#options8,#passportMap,#parts,#choices85)){
+#modal:has(:is(#trip92,#cx,#hang87,#arcadeMenu,#question8,#passage8,#speedItem,#challenge,#myTurn,#stepsCity,#options8,#passportMap,#parts,#choices85)){
  width:100vw;max-width:none;height:100dvh;max-height:none;inset:0;margin:0;padding:0 max(5vw,calc((100vw - 940px)/2)) max(28px,env(safe-area-inset-bottom));
  border:0;border-radius:0;box-sizing:border-box;overscroll-behavior:contain}
 #modal[open]>.row:first-child{position:sticky;top:0;background:var(--paper);padding:14px 0;z-index:10;gap:10px;margin-bottom:12px;flex-wrap:nowrap}
