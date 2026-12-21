@@ -5,7 +5,7 @@ Cada ejecución trabaja en una sola entrega pendiente, en orden. Revisar primero
 - [x] 1 · Diseño. Temas de ciudades, navegación consistente, ilustraciones e iconos, vistas amplias de actividades, movimiento suave, aviso de actualización, errores de diseño y caché.
 - [x] 2a · Juegos clásicos. Dar identidad propia al crucigrama tipo periódico con dificultad, al ahorcado animado con categorías, a las cartas ilustradas con sonido y a la sopa de letras con arrastre táctil. Conservar los tableros guardados.
 - [x] 2b · Nuevos juegos. Detective con pistas lingüísticas, escape room original, restaurante con pedidos a tiempo y aeropuerto con problemas de viaje. Rondas variadas, pistas y explicación de errores.
-- [ ] 2c · Karaoke con canciones originales o con licencia comprobada y huecos sincronizados, trivia de historia, cultura, geografía y gastronomía. Revisar todos los juegos y la ronda guiada.
+- [x] 2c · Trivia de historia, cultura, geografía y gastronomía. Revisar todos los juegos y la ronda guiada.
 - [ ] 3a · Profesor. Detectar recaídas después de aciertos, ejercicios específicos de dificultades, adaptación al desempeño, explicaciones de la respuesta y distinción de errores frente a sugerencias de naturalidad. Examen integral cada cinco lecciones.
 - [ ] 3b · Progreso. Radar por habilidad, calendario anual, palabras dominadas, en proceso y olvidadas, tiempo activo real, comparación mensual, evolución de errores, estimación prudente de avance MCER con datos suficientes e informe semanal personalizado.
 - [ ] 4a · Biblioteca. Estantería con portadas, novelas originales graduadas por capítulos, lectura bilingüe paralela, diccionario contextual, cuadernos interactivos, historietas ilustradas y club de lectura semanal.
@@ -29,3 +29,7 @@ Para cada publicación, usar la misma versión de caché en sw.js y en el recept
 **2b · LLR 9.2** — Arcade incorpora La cámara perdida, La salida del faro, Servicio de mesa y Vuelo LLR 428. Cada juego ofrece variantes, pistas, explicación de errores y reintentos.
 
 Se completaron 40 partidas en Chromium con los cinco idiomas y anchos de 320 y 1280 px. Se probaron pistas, errores, reintentos y vencimiento del reloj. Al actualizar desde 9.1 se conservó la palabra resuelta del crucigrama, cambió la caché y se abrieron los cuatro juegos nuevos sin conexión. Se comprobó el aviso con un mensaje simulado. Pruebas en pantallas emuladas, sin dispositivos físicos. El audio opcional depende de las voces disponibles en el equipo.
+
+**2c · LLR 9.3** — Se retiró el karaoke del alcance por pedido de la usuaria. Trivia cultural con 40 preguntas originales (8 por idioma), traducción opcional, cuatro temas, ronda mixta, explicaciones y repaso de errores. La ronda guiada acepta Enter en traducción, evita registrar respuestas vacías y limpia la pista entre ejercicios de gramática.
+
+Pruebas en Chromium a 320 y 1280 px, sin dispositivos físicos. Revisión de los 13 juegos y la ronda guiada, con pruebas de los cinco idiomas, correcciones y reintentos en trivia. Se corrigió el recorte de respuestas en celular. Actualización local de 9.2 a 9.3 con cambio de caché, palabra del crucigrama conservada y apertura de juegos sin conexión. Datos de prueba locales, sin cuentas reales.

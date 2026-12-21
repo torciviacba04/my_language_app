@@ -133,7 +133,7 @@ dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage
 </section>
 <div id="hub" hidden></div><div id="todayPlan"></div><div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button><button id="shelfBtn" aria-pressed="false">Biblioteca</button><button id="moreBtn" aria-pressed="false">Más</button></div><div id="shelf" hidden></div><div id="more" hidden></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><div id="home" class="grid"><article><div class="row"><h2>Mis lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
 <aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 9.2 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 9.3 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
 <script src="./supabase.js"></script><script>
 const client=window.supabase?.createClient('https://hjgyrwthmhzjcepwqsyb.supabase.co','sb_publishable_Y1J7d_Z2B8fwm5hva4Ra7Q_nlTVba9c',{auth:{detectSessionInUrl:false,flowType:'pkce',storageKey:'llr-auth'}})
@@ -668,9 +668,9 @@ if('serviceWorker' in navigator){
  const checkRelease=()=>{
   workers.controller?.postMessage('llr-version')
  }
- workers.addEventListener('message',event=>{if(event.data?.type==='llr-version'&&event.source===workers.controller)el('update90').hidden=event.data.version==='llr-app-v9-2'})
+ workers.addEventListener('message',event=>{if(event.data?.type==='llr-version'&&event.source===workers.controller)el('update90').hidden=event.data.version==='llr-app-v9-3'})
  workers.addEventListener('controllerchange',checkRelease)
- workers.register('./sw.js?release=92',{updateViaCache:'none'}).then(async reg=>{
+ workers.register('./sw.js?release=93',{updateViaCache:'none'}).then(async reg=>{
   await workers.ready
   el('offline').textContent='Disponible sin conexión'
   checkRelease()
@@ -1728,4 +1728,4 @@ function talkSetup(){
  }
 }
 
-</script><script src="./courses.js"></script><script src="./journey.js"></script><script src="./clasicos.js"></script><script src="./aventuras.js"></script><script src="./studio-88.js"></script><script src="./atlas/atlas.js"></script><script src="./classics.js"></script><script src="./reader.js"></script><script src="./coach.js"></script></html>
+</script><script src="./courses.js"></script><script src="./journey.js"></script><script src="./clasicos.js"></script><script src="./trivia.js"></script><script src="./aventuras.js"></script><script src="./studio-88.js"></script><script src="./atlas/atlas.js"></script><script src="./classics.js"></script><script src="./reader.js"></script><script src="./coach.js"></script></html>
