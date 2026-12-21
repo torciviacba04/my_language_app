@@ -51,7 +51,8 @@ function chapter90(i){
  const term=fold(field.value.trim())
  let n=0
  for(const b of tiles.children){
- b.hidden=!fold(b.textContent).includes(term)
+ const aliases={1:{1:'gramática ejercicios contexto a1 a2 b1 b2 c1 c2'},5:{0:'tema modo oscuro claro fondo idioma',1:'nombre meta preferencias',2:'contraseña correo gmail sincronizar sesión',5:'copias seguridad json recuperar restaurar'}}
+ b.hidden=!fold(b.textContent+' '+(aliases[i]?.[Array.prototype.indexOf.call(tiles.children,b)]||'')).includes(term)
  if(!b.hidden)n++
  }
  tools.lastChild.textContent=n?n+' opciones':'Sin resultados'

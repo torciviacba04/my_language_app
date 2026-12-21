@@ -1,7 +1,7 @@
-const cacheName='llr-app-v10-0'
+const cacheName='llr-app-v11-0'
 const url=path=>new URL(path,self.registration.scope).href
 const home=url('./')
-const assets=['./puente.js','./puente.css','./radio.js','./cuaderno.js','./cuaderno.css','./trivia.js','./aventuras.js','./aventuras.css','./clasicos.js','./journey.js','./classics.js','./studio-88.css','./studio-88.js','./courses.js','./reader.js','./coach.js','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs','./vendor/zip.js','./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
+const assets=['./taller.js','./puente.js','./puente.css','./radio.js','./cuaderno.js','./cuaderno.css','./trivia.js','./aventuras.js','./aventuras.css','./clasicos.js','./journey.js','./classics.js','./studio-88.css','./studio-88.js','./courses.js','./reader.js','./coach.js','./vendor/pdf.min.mjs','./vendor/pdf.worker.min.mjs','./vendor/zip.js','./supabase.js','./app.webmanifest','./192.png','./512.png'].map(url)
 for(const f of ['atlas.js','atlas.css','mark.svg','it.svg','fr.svg','en.svg','de.svg','pt.svg','sans.ttf','bold.ttf','serif.ttf'])assets.push(url('./atlas/'+f))
 for(const k of ["it","fr","en","de","pt"])assets.push(url("./immersion/"+k+".mp4"),url("./immersion/"+k+".mp3"))
 for(const code of ["it","fr","en","de","pt"])assets.push(url("./leo/"+code+".json"))
@@ -9,9 +9,13 @@ for(const code of ['it','fr','en','de','pt'])for(let n=0;n<8;n++)assets.push(url
 for(const code of ["it","fr","en","de","pt"])for(let n=0;n<6;n++)assets.push(url("./talk/"+code+n+".mp3"))
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName)
+ // These media files are byte-identical in releases 10 and 11.
+ const previous=await caches.has('llr-app-v10-0')?await caches.open('llr-app-v10-0'):null
  await Promise.all([home,...assets].map(async path=>{
+  const reused=previous&&/\.(mp3|mp4|ttf)$/.test(path)&&await previous.match(path)
+  if(reused?.status===200)return cache.put(path,reused)
   const response=await fetch(path+'?v='+cacheName,{cache:'reload'})
-  if(path===home&&!(await response.clone().text()).includes('LLR 10.0 ·'))throw Error('Versión pendiente')
+  if(path===home&&!(await response.clone().text()).includes('LLR 11.0 ·'))throw Error('Versión pendiente')
   if(!response.ok)throw Error('Offline file missing')
   await cache.put(path,response)
  }))

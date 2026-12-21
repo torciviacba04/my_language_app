@@ -165,17 +165,17 @@ function miss(source,q,a,why,k=lang.value){
 }
 function pending(){
  const prefix='@'+lang.value+'/miss10/'
- return [...reviews.values()].filter(r=>r.id.startsWith(prefix)&&r.value?.run<2).map(r=>({...r.value,id:r.id.slice(prefix.length),priority:Math.min(120,90+r.value.count*3)-20*r.value.run})).sort((a,b)=>b.priority-a.priority)
+ return [...reviews.values()].filter(r=>r.id.startsWith(prefix)&&r.value?.run<2&&!(r.value.next>day())).map(r=>({...r.value,id:r.id.slice(prefix.length),priority:Math.min(120,90+r.value.count*3)-20*r.value.run})).sort((a,b)=>b.priority-a.priority)
 }
 function score(id,ok,k){
  const key='miss10/'+id,x=meta(key,k)
- if(x)return remember(key,{...x,run:ok?x.run+1:0},k).then(()=>{if(k===lang.value)home()})
+ if(x&&!(x.next>day()))return remember(key,{...x,next:day()+1,run:ok?x.run+1:0},k).then(()=>{if(k===lang.value)home()})
 }
 function summary(box){
  const list=pending()
  if(!list.length)return
  const top=list[0]
- box.insertAdjacentHTML('beforebegin','<div class="accent94"><b>Para recuperar · '+list.length+'</b><p>'+esc(top.source)+' · '+esc(top.q)+'</p><small>Practicá en Mi sesión de hoy. Dos aciertos sin ayuda retiran cada pendiente.</small></div>')
+ box.insertAdjacentHTML('beforebegin','<div class="accent94"><b>Para recuperar · '+list.length+'</b><p>'+esc(top.source)+' · '+esc(top.q)+'</p><small>Practicá en Mi sesión de hoy. Dos aciertos sin ayuda en días distintos retiran cada pendiente.</small></div>')
 }
 function history(){
  const lost=[...reviews.values()].filter(r=>r.id.includes('/history10/')&&r.value?.titulo)
@@ -294,29 +294,31 @@ function play(i,m){
  text('<small>El dictado puede enviar audio al proveedor del navegador. La charla no se guarda.</small>')
  modal.addEventListener('close',stop,{once:true})
  }
- let turn=0,needsPractice=false
+ let turn=0,firstAnswer=''
  button('Responder',()=>{
- if(!field.value.trim()){field.focus();return}
+ if(!/\p{L}/u.test(field.value)){field.focus();return}
  stop()
  const norm=x=>normalizeAnswer(x).replace(/[^\p{L}]+/gu,' ').trim()
- const words=norm(field.value).split(' '),hit=norm(a).split(' ').some(x=>x.length>=3&&words.includes(x))||words.length>=4
+ const words=norm(field.value).split(' '),hit=norm(a).split(' ').some(x=>x.length>=3&&words.includes(x))
+ if(turn===0)firstAnswer=field.value.trim()
  if(turn<2){
  turn++
- if(turn===1)needsPractice=!hit
+
  const follow=turn===1&&hit?replies[i][c-1]:(turn===2&&words.length>3?['E se avessimo solo un giorno, cosa faresti prima?','Et si on n’avait qu’une journée, par quoi commencerais-tu ?','If we only had one day, what would you do first?','Wenn wir nur einen Tag hätten, womit würdest du anfangen?','Se tivéssemos só um dia, por onde começarias?']:turn===2?['E tu cosa ne pensi?','Et toi, qu’en penses-tu ?','And what do you think?','Und was denkst du darüber?','E tu, o que achas?']:['Puoi spiegarmelo in un altro modo?','Tu peux me le dire autrement ?','Could you put that another way?','Kannst du das anders sagen?','Podes explicar de outra forma?'])[c-1]
  box.querySelector('.speech10').insertAdjacentHTML('beforeend','<div>'+esc(field.value)+'</div><p>'+follow+'</p>')
  field.value='';field.focus();box.querySelector('.listen10').onclick=()=>speakWord(follow);return
  }
  box.replaceChildren()
- text('<p>Modelo · '+a+'<br>'+answer[0]+'</p><p>Compará tu respuesta con el ejemplo. Otras formulaciones pueden ser válidas.</p>')
- if(needsPractice)button('Practicar este modelo después',e=>{miss('Conversación',answer[0],a,question[0],k);e.currentTarget.disabled=true;e.currentTarget.textContent='Agregado'})
- if(side(i)!=null)return finish('Tu decisión · '+choices[i][side(i)])
+ text('<p>Tu primera respuesta · '+esc(firstAnswer)+'</p><p>Modelo · '+a+'<br>'+answer[0]+'</p><p>Compará tu respuesta con el ejemplo. Otras formulaciones pueden ser válidas.</p>')
+ const saveModel=()=>button('Practicar este modelo después',e=>{miss('Conversación',answer[0],a,question[0],k);e.currentTarget.disabled=true;e.currentTarget.textContent='Agregado'})
+ if(side(i)!=null){saveModel();return finish('Tu decisión · '+choices[i][side(i)])}
  text('<h3>¿Cómo querés contribuir al proyecto?</h3>')
  choices[i].forEach((x,v)=>button(x,async()=>{
  box.querySelectorAll('button').forEach(b=>b.disabled=true)
  await remember('path10/'+i,v,k)
  if(box.isConnected)finish(x+' · +1 '+(v?'Radio':'Biblioteca'))
  }))
+ saveModel()
  },true)
  }else if(m===4){
  const group=sample(i,5),deck=shuffled(group.flatMap(j=>[0,c].map(l=>[j,l])))

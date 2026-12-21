@@ -51,3 +51,10 @@
 #modal .journal94 .head94{background:radial-gradient(ellipse at 110% 100%,#ffffff08 0 35%,transparent 35.5%),repeating-radial-gradient(ellipse at 100% 120%,transparent 0 20px,#ffffff0d 21px 22px),#164940}
 #modal .journal94 button:not(.cover94,.radio95,.seal94){border-radius:14px}
 #modal .journal94 button:focus-visible{outline:3px solid #de7d42;outline-offset:2px}
+#contexts11{margin-block:1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.55rem}
+#contexts11 button{text-align:left;white-space:normal;border-left:4px solid var(--green)}
+#review95 p button{display:block;margin-top:.7rem}
+@media(prefers-reduced-motion:no-preference){
+ #hero10 .story10:is(:hover,:focus-visible) svg{animation:leo11 .68s ease-in-out;transform-origin:55% 85%}
+ @keyframes leo11{40%{transform:translateY(-4%) rotate(-4deg)}75%{transform:rotate(2deg)}}
+}

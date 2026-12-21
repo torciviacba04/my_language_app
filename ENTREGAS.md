@@ -65,3 +65,12 @@ Pruebas locales en Chromium a 320 y 1280 px con cinco idiomas y datos sintético
 - Actualización de IndexedDB más tolerante, comparación de cuadernos independiente del orden de las propiedades, protección contra cambios durante la sincronización y copia recuperable en Mi cuenta de una clase local reemplazada al descargar otra versión. Las ediciones del mismo registro usan la marca de tiempo. Se redujeron escrituras de tiempo de uso.
 
 Pruebas en Chromium con datos sintéticos. Campaña completa a 320 px y muestra de escritorio a 1280 px, claro y oscuro, cinco idiomas, regresiones de Arcade, rutas, cuaderno, radio, audio simulado, ciudad, colecciones y jardín. Actualización desde 9.5 conservando crucigrama, reinicio offline y audio local. Dos contextos de navegador con servicio simulado para ediciones independientes sin conexión, reconexión, sincronización repetida sin escrituras redundantes y copia anterior de clase. No se utilizaron cuentas reales ni dispositivos físicos. No se comprobó la calidad acústica de las voces.
+
+## LLR 11.0 · Práctica en contexto
+
+- Academia ofrece 30 pares de consignas en italiano, francés, inglés, alemán y portugués. Cada par trabaja una construcción en dos contextos. La práctica libre por banda A1–C2 muestra la regla y la frase completa y permite oírla si el dispositivo tiene voz compatible. Son muestras orientativas, sin certificación ni ascenso automático.
+- Profesor personal alterna temas, prioriza dificultades y refuerza la banda anterior tras una sesión por debajo del 50 %. Los segundos intentos no reemplazan el resultado inicial. Los pendientes de la campaña requieren dos aciertos sin pista en días diferentes.
+- La conversación guiada permite comparar la primera intervención con el modelo y guardar el modelo. Se ampliaron los términos de búsqueda y Leo reacciona al foco respetando la reducción de movimiento.
+- La sincronización conserva también la versión remota desplazada por una clase más reciente. La actualización reutiliza audio, videos y fuentes sin cambios de 10.0.
+
+Pruebas con datos sintéticos en Chromium a 320 y 1280 px, los cinco idiomas, días simulados, campaña, juegos, biblioteca, ciudad, jardín, radio, navegación y actualización offline desde 10.0 conservando el crucigrama. Formulario de alta y dos dispositivos con servicio simulado. Queda pendiente la validación en equipos físicos, con correo real y con docentes nativos.

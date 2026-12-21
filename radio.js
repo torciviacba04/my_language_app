@@ -137,11 +137,11 @@ function mission(){
  }else{btn94('Repasar mis diálogos',()=>plan(true));btn94('Volver a leer la historia',library)}
  btn94('Volver a mi ciudad',city94)
 }
-function questions(){
+function questions(unit=null){
  const k=lang.value,cards=pool94(myRows()).filter(c=>!c.style),bank=[]
  const add=(id,task,answer,hint,why,weight,alt,topic)=>{
  const state=meta('tutor95/'+id)||{}
- const score=(state.next>day()&&!id.startsWith('bridge/')?-1000:0)+(state.last===false?150:0)+weight
+ const score=(state.next>day()?-1000:0)+(state.last===false?150:0)+weight
  bank.push({id,task,answer,hint,why,alt,score,topic,run:state.run||0})
  }
  for(const x of puente10.pending())add('bridge/'+x.id,x.q,x.a,x.a.slice(0,1),x.why,x.priority,null,x.source+' · Recuperá la respuesta')
@@ -157,15 +157,31 @@ function questions(){
  }
  if(route){const phrase=route[4+lang94()];add('radio'+i+'-'+e.routes.indexOf(route),route[0],phrase,phrase.split(' ')[0],phrase+' · '+route[3],50,null,'Reconstruí tu frase de la radio')}
  })
- const n=Math.min(5,currentBand())
+ const n=unit??Math.min(5,currentBand())
+ const prev=meta('session95')
+ const level=prev?.total&&prev.hits/prev.total<.5?Math.max(0,n-1):n
+ taller11[k].slice(0,n+1).forEach(([title,rule,...pairs],j)=>{
+  for(const t of [0,2]){
+   const [answer,alt]=pairs[t+1].split('|')
+   add('context/'+j+'/'+t,pairs[t],answer,answer[0],rule, j===level?38:j===n?31:14,alt,bands[j]+' · '+title)
+  }
+ })
  syllabus[k].slice(0,n+1).forEach(([title,rule,...items],j)=>{
  for(let t=0;t<2;t++)add('grammar'+j+'-'+t,items[t*4],items[t*4+1],items[t*4+1][0],rule,24+j,null,'Gramática · '+title)
  })
  words8().forEach(([es,target],j)=>add('word'+j,es,target,target[0],target+' · '+es,10,null,'Traducí'))
- return shuffled(bank).sort((a,b)=>b.score-a.score)
+ const sorted=shuffled(bank).sort((a,b)=>b.score-a.score)
+ // Interleave topics so a worked answer does not give away the next one.
+ const result=[]
+ while(sorted.length){
+  const index=sorted.findIndex(x=>x.topic!==result.at(-1)?.topic&&(x.score>=0)===(sorted[0].score>=0))
+  result.push(...sorted.splice(Math.max(0,index),1))
+ }
+ return result
 }
-function plan(onlyRadio=false){
- const bank=questions().filter(q=>onlyRadio!==true||q.id.startsWith('radio')),k=lang.value,ready=bank.filter(x=>x.score>=0),due=ready.filter(x=>meta('tutor95/'+x.id)?.last===false)
+function plan(onlyRadio=false,unit=null){
+ const bank=questions(unit).filter(q=>unit===null||q.id.startsWith("context/"+unit+"/")).filter(q=>onlyRadio!==true||q.id.startsWith('radio')),k=lang.value,ready=bank.filter(x=>x.score>=0),due=ready.filter(x=>meta('tutor95/'+x.id)?.last===false)
+ if(unit!==null)return run(bank)
  const prev=meta('session95')
  page94('Profesor personal','SESIÓN ADAPTATIVA','¿Cuánto querés practicar?',
  '<p>'+esc(due.length?'Primero recuperamos '+due.length+(due.length===1?' respuesta pendiente':' respuestas pendientes'):'Primera prioridad · '+bank[0].topic)+'. Después combinamos clases, lecturas, diálogos y gramática según tu actividad.</p><div id="length95" class="grid94"></div><p>Si fallás, volvés a probar al final. Los aciertos sin pista se espacian 1, 3, 7 y 14 días. Si faltan preguntas nuevas, se adelanta un repaso.</p>'+(prev?'<p>Última sesión · '+esc(prev.date)+' · '+Number(prev.hits)+'/'+Number(prev.total)+' sin ayuda</p>':''))
@@ -177,9 +193,9 @@ function plan(onlyRadio=false){
  function draw(){
  const q=deck[idx],retry=idx>=total
  if(!q){
- remember('session95',{date:iso(day()),hits,total},k)
+ if(unit===null)remember('session95',{date:iso(day()),hits,total},k)
  page94('Profesor personal','BALANCE DE HOY',hits+' de '+total+' sin ayuda','<p>'+recovered+' recuperadas en el segundo intento. Los resultados de práctica no cambian tu nivel MCER.</p>'+errors.map(x=>'<div class="paper94">'+esc(x.task)+'<b>'+esc(x.answer)+'</b>'+esc(x.why)+'</div>').join(''))
- btn94('Nueva sesión',plan);btn94('Volver al taller',prof94);return
+ if(unit!==null)btn94('Volver a Academia',academy);btn94('Nueva sesión',()=>plan());btn94('Volver al taller',prof94);return
  }
  page94('Profesor personal',retry?'SEGUNDO INTENTO':(idx+1)+' / '+total,q.topic,'<progress max="'+deck.length+'" value="'+idx+'"></progress><h3>'+esc(q.task)+'</h3><small>'+(q.task.includes('___')?'Escribí solo lo que falta.':'Respondé según el modelo de la actividad.')+'</small><form id="form95"><input required autocomplete="off" aria-label="Respuesta" placeholder="Tu respuesta"><div class="bank95"><button class="primary">Comprobar</button></div></form><div role="status" id="review95"></div>')
  const f=el('form95'),field=f.querySelector('input'),out=el('review95')
@@ -196,9 +212,15 @@ function plan(onlyRadio=false){
  else if(!retry){errors.push(q);deck.push(q)}
  const streak=ok&&!help&&!retry?q.run+1:0,delay=streak?[1,3,7,14][Math.min(3,streak-1)]:ok?1:0
  out.innerHTML='<div class="accent94"><b>'+(!ok?'Modelo':help?'Con pista':'¡Bien!')+' · '+esc(q.answer)+'</b><p>'+esc(q.why)+'</p>'+(!ok?'<p>'+esc(puente10.explain(answer,q.answer))+'</p>':'')+'</div>'
- if(q.id.startsWith('bridge/'))await puente10.score(q.id.slice(7),ok&&!help,k)
- await remember('tutor95/'+q.id,{run:streak,last:ok,next:day()+delay},k)
+ if(q.id.startsWith('bridge/')&&!retry)await puente10.score(q.id.slice(7),ok&&!help,k)
+ if(!retry && (!ok||help||!(meta('tutor95/'+q.id)?.next>day())))
+ await remember('tutor95/'+q.id,{run:streak,last:ok&&!help,next:day()+Math.max(1,delay)},k)
  await remember('activity/'+crypto.randomUUID(),{date:iso(day()),type:'prueba',ok},k)
+ if(out.isConnected&&q.task.includes('___')){
+  const model=q.task.replace('___',q.answer).replace(/ *\([^()]*\) *$/,'')
+  const example=document.createElement('p');example.textContent=model;example.lang=k;out.append(example)
+  if(puente10.voice(k))btn94('Escuchar ejemplo',()=>speakWord(model),example)
+ }
  if(out.isConnected)btn94(idx+1===deck.length?'Ver balance':'Continuar',()=>{idx++;draw()},out,true).focus()
  }
  field.focus()

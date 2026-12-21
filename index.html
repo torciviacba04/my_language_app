@@ -133,7 +133,7 @@ dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage
 </section>
 <div id="hub" hidden></div><div id="todayPlan"></div><div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button><button id="shelfBtn" aria-pressed="false">Biblioteca</button><button id="moreBtn" aria-pressed="false">Más</button></div><div id="shelf" hidden></div><div id="more" hidden></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><div id="home" class="grid"><article><div class="row"><h2>Mis lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
 <aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 10.0 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 11.0 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
 <script src="./supabase.js"></script><script>
 const client=window.supabase?.createClient('https://hjgyrwthmhzjcepwqsyb.supabase.co','sb_publishable_Y1J7d_Z2B8fwm5hva4Ra7Q_nlTVba9c',{auth:{detectSessionInUrl:false,flowType:'pkce',storageKey:'llr-auth'}})
@@ -250,6 +250,16 @@ async function syncCloud(){
   const local={lessons:storedLessons,reviews:[...reviews.values()],notes:[...notes.values()],goals:Object.keys(languages).map(code=>({code,value:Number(localStorage.getItem(goalKey(code))||3),updated:Number(localStorage.getItem(goalKey(code)+'-time')||0)})).filter(g=>g.updated)}
   const book=mergeBooks(remote,local)
   book.lessons.forEach(validate)
+  // Retain the displaced copy even when this device wins the revision.
+  const winners=new Map(book.lessons.map(l=>[l.idioma+':'+l.numero,l]))
+  const ids=new Set(book.reviews.map(x=>x.id))
+  for(const old of remote.lessons){
+   const winner=winners.get(old.idioma+':'+old.numero)
+   if(old.deleted||winner.deleted||equal10(old,winner))continue
+   validate(old)
+   const id='@'+old.idioma+'/history10/'+old.numero+'/'+old.updated
+   if(!ids.has(id))book.reviews.push({id,step:0,misses:0,due:0,updated:Date.now(),value:old})
+  }
   if(!book.reviews.every(validReview)||!book.notes.every(n=>Object.hasOwn(languages,n.code)&&typeof n.text==='string'))throw Error()
   const same=equal10
   if(localStorage.getItem('llr-owner')!==owner)return
@@ -689,9 +699,9 @@ if('serviceWorker' in navigator){
  const checkRelease=()=>{
   workers.controller?.postMessage('llr-version')
  }
- workers.addEventListener('message',event=>{if(event.data?.type==='llr-version'&&event.source===workers.controller)el('update90').hidden=event.data.version==='llr-app-v10-0'})
+ workers.addEventListener('message',event=>{if(event.data?.type==='llr-version'&&event.source===workers.controller)el('update90').hidden=event.data.version==='llr-app-v11-0'})
  workers.addEventListener('controllerchange',checkRelease)
- workers.register('./sw.js?release=100',{updateViaCache:'none'}).then(async reg=>{
+ workers.register('./sw.js?release=110',{updateViaCache:'none'}).then(async reg=>{
   await workers.ready
   el('offline').textContent='Disponible sin conexión'
   checkRelease()
@@ -833,9 +843,9 @@ function errorState(c){
 function speakWord(word){
  const synth=window.speechSynthesis
  const voice=window.puente10?.voice(lang.value)
- const warn=()=>{if(el("voiceHint"))el("voiceHint").textContent='Instalá la voz del idioma en el dispositivo para escuchar las palabras.'}
+ const warn=()=>{const target=modal.open?msg:el('voiceHint');if(target)target.textContent='Instalá la voz del idioma en el dispositivo para escuchar las palabras.'}
  if(!voice)return warn()
- synth.cancel();const u=new SpeechSynthesisUtterance(word);u.voice=voice;u.lang=voice.lang;u.rate=puente10.rate(lang.value);u.onerror=warn;synth.speak(u)
+ synth.cancel();const u=new SpeechSynthesisUtterance(word);u.voice=voice;u.lang=voice.lang;u.rate=puente10.rate(lang.value);u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))warn()};synth.speak(u)
 }
 function library(){
  window.speechSynthesis?.getVoices()
@@ -1745,4 +1755,4 @@ function talkSetup(){
  }
 }
 
-</script><script src="./courses.js"></script><script src="./journey.js"></script><script src="./clasicos.js"></script><script src="./puente.js"></script><script src="./radio.js"></script><script src="./cuaderno.js"></script><script src="./trivia.js"></script><script src="./aventuras.js"></script><script src="./studio-88.js"></script><script src="./atlas/atlas.js"></script><script src="./classics.js"></script><script src="./reader.js"></script><script src="./coach.js"></script></html>
+</script><script src="./courses.js"></script><script src="./journey.js"></script><script src="./clasicos.js"></script><script src="./puente.js"></script><script src="./taller.js"></script><script src="./radio.js"></script><script src="./cuaderno.js"></script><script src="./trivia.js"></script><script src="./aventuras.js"></script><script src="./studio-88.js"></script><script src="./atlas/atlas.js"></script><script src="./classics.js"></script><script src="./reader.js"></script><script src="./coach.js"></script></html>

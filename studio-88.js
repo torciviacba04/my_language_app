@@ -494,8 +494,9 @@ function quiz8(title,questions,done,onAnswer){
 }
 function academy(){
  const k=lang.value,course=syllabus[k]
- show('Academia','<p>Seis unidades de muestra por idioma. Avanzá con 3 de 4 aciertos o hacé el diagnóstico para empezar más adelante. Tu nivel de clase se mantiene.</p><button id="test8">Diagnóstico</button><div class="tileList" id="course8"></div><button id="cert8">Preparación de examen</button>')
+ show('Academia','<p>Seis unidades de muestra por idioma. Avanzá con 3 de 4 aciertos o hacé el diagnóstico para empezar más adelante. Tu nivel de clase se mantiene.</p><button id="test8">Diagnóstico</button><details><summary>Práctica en contexto · A1 a C2</summary><p>Dos frases por tema. Escribí la parte que falta y compará tu respuesta con la regla.</p><div id="contexts11" class="stack"></div></details><div class="tileList" id="course8"></div><button id="cert8">Preparación de examen</button>')
  el('test8').onclick=()=>placement()
+ taller11[k].forEach(([title],i)=>btn94(bands[i]+' · '+title,()=>radio95.plan(false,i),el('contexts11')))
  el('cert8').onclick=()=>{
  const exam={it:'CILS',fr:'DELF / DALF',en:'Cambridge English',de:'Goethe-Zertifikat',pt:'CAPLE'}[k]
  show(exam+' · práctica orientativa','<p>Entrená comprensión, producción y uso de la lengua. Los ejercicios no son oficiales.</p><div class="stack"><button onclick="lab(currentBand())">Comprensión oral</button><button onclick="talkSetup()">Entrevista</button><button id="written8">Redacción</button><button onclick="placement(true)">Prueba de gramática</button></div>')
