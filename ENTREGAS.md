@@ -47,3 +47,11 @@ Por pedido de continuar con todo el plan se probaron los módulos por etapas y s
 - **7.** Juegos → Colecciones. Sellos ilustrados vinculados al pasaporte, postales con notas, trofeos, eventos mensuales y certificados internos imprimibles.
 
 Pruebas locales con datos sintéticos en Chromium a 320 y 1280 px. Cinco idiomas, navegación, exámenes, recuperación, radar en modo oscuro, persistencia de apuntes y tarjetas, aislamiento por idioma, lecturas, micrófono simulado, jardín, ciudad, teléfono, colecciones y regresión de Arcade. Actualización desde 9.3 con palabra del crucigrama conservada, recarga sin red y audio local. Sin cuentas reales, dispositivos físicos ni verificación acústica de micrófonos reales.
+
+### LLR 9.5 · Radio del barrio
+
+- **Biblioteca → Novelas y club semanal → Cinco campanadas.** Historia original de cuatro capítulos A2–B1+ en los cinco idiomas. Lectura paralela, tarjetas, notas, preguntas de comprensión y escucha con la voz del dispositivo.
+- **Aprender → Mi ciudad → En el aire.** Cuatro decisiones con dos alternativas cada una. Reconstrucción de frases, pistas, consecuencias en el saldo y los vínculos, diario y repaso de los diálogos elegidos. También se entra por el celular virtual. La trama es guiada.
+- **Aprender → Profesor personal → Mi sesión de hoy.** Tres, cinco u ocho ejercicios. Combina material de clase, gramática, vocabulario, lectura y diálogos según los datos disponibles. Segundo intento al final y calendario propio de práctica de 1, 3, 7 o 14 días. Valida contra modelos y alternativas guardadas, sin calificar el MCER.
+
+Pruebas locales en Chromium a 320 y 1280 px con cinco idiomas y datos sintéticos. Dos recorridos de la radio, comprensión, errores y reintentos, sesión de cuatro aciertos, persistencia del saldo y del próximo repaso, navegación, comportamiento anterior de la ciudad y aislamiento por idioma. Actualización desde 9.4 conservando el crucigrama y apertura sin conexión. Sin teléfonos físicos ni cuentas reales. La narración requiere una voz compatible.

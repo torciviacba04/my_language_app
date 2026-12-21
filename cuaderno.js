@@ -36,6 +36,7 @@ function prof94(){
  const group=main.filter(c=>c.topic===topic)
  btn94(topic+' · '+group.length,()=>drill94(group),box)
  }
+ radio95.entry('teacher',box)
  if(style.length)btn94('Comparar '+style.length+' sugerencias',()=>drill94(style),el('style94'))
  else el('style94').textContent='Sin sugerencias de estilo pendientes.'
  for(let n=5;n<=rows.length;n+=5){
@@ -223,12 +224,13 @@ const stories94=[
 function book94(i){
  const k=lang.value,col=lang94(),week=Math.floor((day()+3)/7)
  if(i===undefined){
- page94('Estantería','EDICIONES LLR','Historias por entregas','<p>Dos novelas breves de dificultad progresiva. Cada capítulo incluye una viñeta, lectura paralela y cuaderno.</p><div class="grid94" id="covers94"></div>')
+ page94('Estantería','EDICIONES LLR','Historias por entregas','<p>Tres historias originales. Leé en paralelo, consultá expresiones y guardá apuntes.</p><div class="grid94" id="covers94"></div>')
  stories94.forEach(([name,title],j)=>{
  const b=btn94('',()=>book94(j),el('covers94'))
  b.className='cover94';b.style.setProperty('--cover',j<3?'#19585c':'#73412d')
  b.innerHTML='<small>'+bands[j]+' · '+(j%3+1)+'/3 '+(meta('story94/'+j)?'✓':'')+'</small>'+atlasIcon(j<3?'page':'sun')+'<b>'+name+'</b>'+title
  })
+ radio95.entry('book',el('covers94'))
  btn94('Club semanal · '+stories94[week%6][1],()=>book94(week%6),undefined,true)
  return
  }
@@ -420,6 +422,7 @@ function city94(){
  btn94('Abrir celular',phone,el('daily94'),true)
  btn94('Dormir · día siguiente',()=>{s.day++;commit('Descanso',0,seen(5)?10:seen(1)?7:4,0)},el('daily94'))
  const shift=btn94(seen(4)?'Trabajar · +18 / −3 energía':'Hacer un recado · +5 / −2 energía',()=>commit('Trabajo',seen(4)?18:5,seen(4)?-3:-2,0),el('daily94'))
+ radio95.entry('city',el('daily94'))
  shift.disabled=s.energy<(seen(4)?3:2)
  for(const [title,list] of [['Llegada',[0,1]],['Centro',[2,3,6,8,9]],['Barrio de los talleres',[4,5,7]]]){
  const div=document.createElement('div');div.className='grid94'
@@ -459,6 +462,7 @@ function city94(){
  b.innerHTML='<b>'+label+'</b><br>'+message94(j)+'<br><small>'+esc(gate(i)||'Abrir →')+'</small>'
  b.disabled=!!gate(i)
  })
+ radio95.entry('city',el('apps94'))
  btn94('Volver a la ciudad',home)
  }
  function scene(i,j){

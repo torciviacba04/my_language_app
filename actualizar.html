@@ -6,10 +6,10 @@
 <script>
 async function upgrade(){
  if('serviceWorker' in navigator){
-  const reg=await navigator.serviceWorker.register('./sw.js?release=94',{updateViaCache:'none'})
+  const reg=await navigator.serviceWorker.register('./sw.js?release=95',{updateViaCache:'none'})
   if(!reg.installing&&!reg.waiting)await reg.update()
   const worker=reg.installing||reg.waiting||reg.active
-  if(!worker||!worker.scriptURL.endsWith('release=94'))throw Error()
+  if(!worker||!worker.scriptURL.endsWith('release=95'))throw Error()
   if(worker.state!=='activated')await new Promise((resolve,reject)=>{
    const timer=setTimeout(reject,90000)
    worker.onstatechange=()=>{
