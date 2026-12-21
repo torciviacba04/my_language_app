@@ -6,14 +6,14 @@ Cada ejecución trabaja en una sola entrega pendiente, en orden. Revisar primero
 - [x] 2a · Juegos clásicos. Dar identidad propia al crucigrama tipo periódico con dificultad, al ahorcado animado con categorías, a las cartas ilustradas con sonido y a la sopa de letras con arrastre táctil. Conservar los tableros guardados.
 - [x] 2b · Nuevos juegos. Detective con pistas lingüísticas, escape room original, restaurante con pedidos a tiempo y aeropuerto con problemas de viaje. Rondas variadas, pistas y explicación de errores.
 - [x] 2c · Trivia de historia, cultura, geografía y gastronomía. Revisar todos los juegos y la ronda guiada.
-- [ ] 3a · Profesor. Detectar recaídas después de aciertos, ejercicios específicos de dificultades, adaptación al desempeño, explicaciones de la respuesta y distinción de errores frente a sugerencias de naturalidad. Examen integral cada cinco lecciones.
-- [ ] 3b · Progreso. Radar por habilidad, calendario anual, palabras dominadas, en proceso y olvidadas, tiempo activo real, comparación mensual, evolución de errores, estimación prudente de avance MCER con datos suficientes e informe semanal personalizado.
-- [ ] 4a · Biblioteca. Estantería con portadas, novelas originales graduadas por capítulos, lectura bilingüe paralela, diccionario contextual, cuadernos interactivos, historietas ilustradas y club de lectura semanal.
-- [ ] 4b · Pronunciación. Voz propia y referencia comparables, ondas reales, reproducción lenta por fragmentos, sonidos difíciles para hispanohablantes, dictados progresivos y práctica de entonación. Sin falsas puntuaciones fonéticas. Privacidad y alternativa sin micrófono.
-- [ ] 5 · Leo. Mejorar ilustración, perspectiva de habitaciones, caminar, comer, dormir y estudiar animados, jardín con crecimiento, ropa y decoración, clima y estaciones, mascotas desbloqueables y álbum de viajes.
-- [ ] 6a · Simulador. Personaje configurable, ciudad, trabajo, alojamiento, dinero, energía, relaciones, barrios y establecimientos desbloqueables. Escenarios ilustrados, entrevistas, médico y encuentros sociales. Respuestas escritas libres con evaluación acotada y decisiones con consecuencias persistentes.
-- [ ] 6b · Celular virtual enlazado al simulador. Chats ficticios, correo, redes simuladas, noticias graduadas, menús, anuncios inmobiliarios, recetas, formularios y trámites. Conectar mensajes, reservas y pedidos orales dentro de una historia.
-- [ ] 7 · Colecciones. Pasaporte tipo documento con sellos ilustrados de monumentos, álbum de postales, trofeos y vitrinas, eventos culturales de calendario, premios por constancia y superación, certificados internos de nivel. Auditoría final de las entregas y regresiones.
+- [x] 3a · Profesor. Detectar recaídas después de aciertos, ejercicios específicos de dificultades, adaptación al desempeño, explicaciones de la respuesta y distinción de errores frente a sugerencias de naturalidad. Examen integral cada cinco lecciones.
+- [x] 3b · Progreso. Radar por habilidad, calendario anual, palabras dominadas, en proceso y olvidadas, tiempo activo real, comparación mensual, evolución de errores, estimación prudente de avance MCER con datos suficientes e informe semanal personalizado.
+- [x] 4a · Biblioteca. Estantería con portadas, novelas originales graduadas por capítulos, lectura bilingüe paralela, diccionario contextual, cuadernos interactivos, historietas ilustradas y club de lectura semanal.
+- [x] 4b · Pronunciación. Voz propia y referencia comparables, ondas reales, reproducción lenta por fragmentos, sonidos difíciles para hispanohablantes, dictados progresivos y práctica de entonación. Sin falsas puntuaciones fonéticas. Privacidad y alternativa sin micrófono.
+- [x] 5 · Leo. Mejorar ilustración, perspectiva de habitaciones, caminar, comer, dormir y estudiar animados, jardín con crecimiento, ropa y decoración, clima y estaciones, mascotas desbloqueables y álbum de viajes.
+- [x] 6a · Simulador. Personaje configurable, ciudad, trabajo, alojamiento, dinero, energía, relaciones, barrios y establecimientos desbloqueables. Escenarios ilustrados, entrevistas, médico y encuentros sociales. Respuestas escritas libres con evaluación acotada y decisiones con consecuencias persistentes.
+- [x] 6b · Celular virtual enlazado al simulador. Chats ficticios, correo, redes simuladas, noticias graduadas, menús, anuncios inmobiliarios, recetas, formularios y trámites. Conectar mensajes, reservas y pedidos orales dentro de una historia.
+- [x] 7 · Colecciones. Pasaporte tipo documento con sellos ilustrados de monumentos, álbum de postales, trofeos y vitrinas, eventos culturales de calendario, premios por constancia y superación, certificados internos de nivel. Auditoría final de las entregas y regresiones.
 
 ## Verificación
 
@@ -33,3 +33,17 @@ Se completaron 40 partidas en Chromium con los cinco idiomas y anchos de 320 y 1
 **2c · LLR 9.3** — Se retiró el karaoke del alcance por pedido de la usuaria. Trivia cultural con 40 preguntas originales (8 por idioma), traducción opcional, cuatro temas, ronda mixta, explicaciones y repaso de errores. La ronda guiada acepta Enter en traducción, evita registrar respuestas vacías y limpia la pista entre ejercicios de gramática.
 
 Pruebas en Chromium a 320 y 1280 px, sin dispositivos físicos. Revisión de los 13 juegos y la ronda guiada, con pruebas de los cinco idiomas, correcciones y reintentos en trivia. Se corrigió el recorte de respuestas en celular. Actualización local de 9.2 a 9.3 con cambio de caché, palabra del crucigrama conservada y apertura de juegos sin conexión. Datos de prueba locales, sin cuentas reales.
+
+### LLR 9.4 · Entregas 3a a 7
+
+Por pedido de continuar con todo el plan se probaron los módulos por etapas y se agruparon en una sola actualización de la PWA. Se mantuvo fuera el karaoke.
+
+- **3a.** Aprender → Profesor personal. El taller prioriza recaídas y errores repetidos, reduce las pistas con los aciertos y separa las sugerencias etiquetadas solo como estilo. Examen por cada cinco clases registradas con ejercicios escritos, escucha y autoevaluación. La comparación de respuestas usa modelos y alternativas guardadas.
+- **3b.** Aprender → Mi evolución. Radar de cinco clases, calendario, informe de siete días, comparación de tres meses y proyección orientativa solo con diez registros y dos avances sostenidos. Se estima tiempo activo entre interacciones cercanas desde esta versión.
+- **4a.** Biblioteca → Novelas y club semanal. Dos historias originales muy breves con tres capítulos cada una, viñetas, texto paralelo, expresiones seleccionadas, ejercicios y debate personal semanal. Sin red social ni diccionario universal.
+- **4b.** Hablar → Estudio de voz. Ocho pistas por idioma, ondas de audio, reproducción lenta por mitades, dictado y contrastes. El micrófono es optativo. Las grabaciones se descartan al salir. No se puntúa la fonética.
+- **5.** Juegos → Casa de Leo → Jardín y álbum. Perspectiva de la habitación, crecimiento, movimientos, plantas, compañeros, clima y recuerdos ilustrados.
+- **6a y 6b.** Aprender → Mi ciudad. Simulación independiente de los ocho capítulos originales. Decisiones persistentes, diez situaciones y teléfono ficticio con comunicaciones guionadas y noticias en tres franjas. El dictado depende del navegador y puede usar servicios externos. La validación comprueba palabras en orden, no interpreta libremente cualquier frase.
+- **7.** Juegos → Colecciones. Sellos ilustrados vinculados al pasaporte, postales con notas, trofeos, eventos mensuales y certificados internos imprimibles.
+
+Pruebas locales con datos sintéticos en Chromium a 320 y 1280 px. Cinco idiomas, navegación, exámenes, recuperación, radar en modo oscuro, persistencia de apuntes y tarjetas, aislamiento por idioma, lecturas, micrófono simulado, jardín, ciudad, teléfono, colecciones y regresión de Arcade. Actualización desde 9.3 con palabra del crucigrama conservada, recarga sin red y audio local. Sin cuentas reales, dispositivos físicos ni verificación acústica de micrófonos reales.

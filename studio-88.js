@@ -35,6 +35,9 @@ function studioNav(i){
  4:[['Arcade','Trece maneras de practicar',arcade,'🕹️'],['Misiones y tienda','Premios, accesorios y racha',morePage,'🏆'],['Casa de Leo','Nombre, ropa y decoración',wardrobe,'🦁'],['Cofre diario','Un premio por día de práctica',chest,'🎁'],['Pasaporte','Coleccioná sellos',passport,'🌍']],
  5:[['Apariencia e idioma','Colores, fondos y traducción',design85,'👤'],['Mi perfil','Objetivos y privacidad',settingsPage,'👤'],['Cuenta','Ingreso y sincronización',accountPage,'☁️'],['Análisis','Fortalezas y temas pendientes',insights,'📈'],['Informe mensual','Notas, tiempo y PDF',()=>monthly(),'📊'],['Respaldos','Exportar e importar',()=>el('backup').click(),'🗃️'],['Más herramientas','Prompts, evaluaciones y ayuda',morePage,'⚙️']]
  }
+ if(i===1)options[i].push(['Profesor personal','Dificultades y exámenes',prof94,'🎓'],['Mi evolución','Radar e informe semanal',()=>report94(),'📈'])
+ if(i===1)options[i].push(['Mi ciudad','Simulador y celular virtual',city94,'🗺️'])
+ if(i===4)options[i].push(['Colecciones','Pasaporte, postales y trofeos',collection94,'🏆'])
  makeTiles(el('studioTiles'),options[i]);chapter90(i)
  }
  window.scrollTo(0,0)
@@ -136,6 +139,8 @@ function wardrobe(){
  clone.querySelector('#extraLion')?.remove();clone.append(el('extraLion').cloneNode(true));clone.querySelectorAll('.place').forEach(g=>g.style.display=g.classList.contains(lang.value)?'inline':'none')
  clone.removeAttribute('id');clone.removeAttribute('transform');clone.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'))
  el('animal').innerHTML='<svg viewBox="110 -10 310 305"></svg>';el('animal').firstChild.append(clone);setupRoom();house85()
+ el("room").insertAdjacentHTML("afterbegin",'<div class="depth94" aria-hidden="true"></div>')
+ el("room").insertAdjacentHTML("afterend",'<button id="garden94" class="primary" onclick="garden94()">Jardín y álbum de Leo</button>')
  for(const [key,name,cost] of [['scarf','Bufanda',6],['pin','Broche',4],['plant','Planta',8],['lamp','Lámpara',12],['guitar','Guitarra',18],['night','Cielo nocturno',24]]){
  const owned=meta('buy/'+key),b=document.createElement('button')
  b.textContent=name+' · '+(owned?meta(key)?'Quitar':'Usar':cost+' 🪙')
@@ -524,6 +529,7 @@ function passport(country=0){
  return '<g role="button" tabindex="0" aria-label="'+esc(route[i][0])+'" data-city="'+i+'" transform="translate('+x+' '+y+')" style="cursor:pointer"><circle r="14" fill="'+(finished(i)?'#155647':count(i)?'#b74524':'#fffaf0')+'" stroke="#155647" stroke-width="2"/><text text-anchor="middle" y="5" font-size="15" fill="'+(count(i)?'white':'#155647')+'">'+(finished(i)?'✓':i+1)+'</text><text x="'+dx+'" y="5" text-anchor="'+(left?'end':'start')+'" font-size="15" fill="#153d36" stroke="#fffaf0" stroke-width="4" paint-order="stroke">'+esc(route[i][0])+'</text></g>'
  }).join('')
  show('Pasaporte','<div class="passportTabs"><button aria-pressed="'+(!alt)+'" onclick="passport(0)">'+region[0]+'</button><button aria-pressed="'+!!alt+'" onclick="passport(1)">'+region[1]+'</button></div><p>'+route.filter((_,i)=>finished(i)).length+' de '+route.length+' ciudades completas · Tocá una ciudad para practicar.</p><div id="routeRetry"></div><svg id="passportMap" role="group" aria-label="Mapa de ciudades" viewBox="0 0 360 328" style="display:block;width:100%;height:auto;aspect-ratio:360/328;max-width:410px;margin:auto;background:#d9eeec;border-radius:18px;font-weight:700"><path fill="#fffaf0" stroke="#80afa5" d="'+outline+'"/><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#bb7049" stroke-width="2" stroke-dasharray="4 5"/>'+pins+'</svg><p>Naranja · En curso　 ✓ · Ciudad completa</p><div id="stamps" class="tileList"></div>')
+ el('stamps').insertAdjacentHTML('beforebegin','<button onclick="collection94()">Ver documento y postales</button>')
  if(route.some((_,i)=>won(i))){
  const clear=document.createElement('button')
  clear.textContent='Revisar y borrar sellos'

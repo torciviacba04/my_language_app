@@ -87,7 +87,7 @@ main>.switch{display:grid;grid-template-columns:repeat(6,1fr)}
 dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage{display:block;margin-bottom:8px}
 .pathway{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:18px 0}.pathway b{background:var(--soft);padding:10px;border-radius:50%;font-size:13px}.pathway .now{background:#74df32;color:#124110;box-shadow:0 4px #48aa15}.spark{position:absolute;top:0;width:8px;height:14px;pointer-events:none}
 #daily{margin:14px auto 24px;width:100%;max-width:520px}#more h3{margin:18px 0 8px}#more .grid{align-items:start}
-#routeBtn{margin-top:14px;color:var(--green);max-width:100%}#options button{margin:5px 3px}#puzzle{font-size:19px;margin:12px 0}#options input{width:100%}.bookCover{padding:22px;background:linear-gradient(120deg,#143b65,#116765);border-left:9px solid #ffbd43;color:white;border-radius:6px 18px 18px 6px}.bookCover h2{font:700 31px Georgia,serif;color:white;margin:15px 0}.bookLine{border-bottom:1px solid #90a5ba66;padding:12px 0;line-height:1.9}.bookLine label{display:inline;font-size:17px}.bookLine input{display:inline-block;width:9em;max-width:100%;font-size:16px;padding:7px;margin:3px;border-radius:8px}.bookLine[data-result=yes] input{border-color:#43ac48}.bookLine[data-result=no] input{border-color:#ef874b}.bookLine div{font-size:14px;font-weight:bold}#bookOpen{margin-bottom:16px;width:100%}#content a{color:inherit;text-decoration:underline}#readBook{width:100%;margin-bottom:14px}.passage{background:#fff6dc;color:#382c24;border-left:5px solid #eeab39;border-radius:10px;font:19px/1.65 Georgia,serif;padding:16px;overflow-wrap:anywhere}.bookLine label{overflow-wrap:anywhere}.leoBubble{background:#14456b;color:white;padding:18px;border-radius:18px 18px 18px 3px;margin:14px 0;font-size:1.25rem;line-height:1.5;overflow-wrap:anywhere}.chatLog{overflow-wrap:anywhere;border-left:3px solid #21a9df;padding-left:14px}#myTurn{height:105px;font:inherit}#sayHint{display:block}#customField[hidden]{display:none}#chatStart{margin:12px 0}#content label select{max-width:100%}</style><link rel="stylesheet" href="./studio-88.css"><link rel="stylesheet" href="./atlas/atlas.css"><link rel="stylesheet" href="./aventuras.css"><link rel="icon" href="./atlas/mark.svg">
+#routeBtn{margin-top:14px;color:var(--green);max-width:100%}#options button{margin:5px 3px}#puzzle{font-size:19px;margin:12px 0}#options input{width:100%}.bookCover{padding:22px;background:linear-gradient(120deg,#143b65,#116765);border-left:9px solid #ffbd43;color:white;border-radius:6px 18px 18px 6px}.bookCover h2{font:700 31px Georgia,serif;color:white;margin:15px 0}.bookLine{border-bottom:1px solid #90a5ba66;padding:12px 0;line-height:1.9}.bookLine label{display:inline;font-size:17px}.bookLine input{display:inline-block;width:9em;max-width:100%;font-size:16px;padding:7px;margin:3px;border-radius:8px}.bookLine[data-result=yes] input{border-color:#43ac48}.bookLine[data-result=no] input{border-color:#ef874b}.bookLine div{font-size:14px;font-weight:bold}#bookOpen{margin-bottom:16px;width:100%}#content a{color:inherit;text-decoration:underline}#readBook{width:100%;margin-bottom:14px}.passage{background:#fff6dc;color:#382c24;border-left:5px solid #eeab39;border-radius:10px;font:19px/1.65 Georgia,serif;padding:16px;overflow-wrap:anywhere}.bookLine label{overflow-wrap:anywhere}.leoBubble{background:#14456b;color:white;padding:18px;border-radius:18px 18px 18px 3px;margin:14px 0;font-size:1.25rem;line-height:1.5;overflow-wrap:anywhere}.chatLog{overflow-wrap:anywhere;border-left:3px solid #21a9df;padding-left:14px}#myTurn{height:105px;font:inherit}#sayHint{display:block}#customField[hidden]{display:none}#chatStart{margin:12px 0}#content label select{max-width:100%}</style><link rel="stylesheet" href="./studio-88.css"><link rel="stylesheet" href="./atlas/atlas.css"><link rel="stylesheet" href="./aventuras.css"><link rel="stylesheet" href="./cuaderno.css"><link rel="icon" href="./atlas/mark.svg">
 
 <div id="rail"><div class="brand"><img src="atlas/mark.svg" alt=""><b>LLR</b></div><div class="wordmark">Language Learning<br>Revolution</div><div id="dockSpot"></div><div id="railTail"><button onclick="wardrobe()" id="petAccess">Mi compañero</button><span id="cloudLabel" role="status">Cuaderno local</span></div></div>
 <header><nav><div class="mini"><img src="atlas/mark.svg" alt=""><b>LLR</b></div><div id="dayline"></div><select id="lang" aria-label="Idioma"></select><button id="theme" aria-label="Cambiar tema"></button><button id="account">Ingresar</button></nav></header>
@@ -133,7 +133,7 @@ dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage
 </section>
 <div id="hub" hidden></div><div id="todayPlan"></div><div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button><button id="shelfBtn" aria-pressed="false">Biblioteca</button><button id="moreBtn" aria-pressed="false">Más</button></div><div id="shelf" hidden></div><div id="more" hidden></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><div id="home" class="grid"><article><div class="row"><h2>Mis lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
 <aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 9.3 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 9.4 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
 <script src="./supabase.js"></script><script>
 const client=window.supabase?.createClient('https://hjgyrwthmhzjcepwqsyb.supabase.co','sb_publishable_Y1J7d_Z2B8fwm5hva4Ra7Q_nlTVba9c',{auth:{detectSessionInUrl:false,flowType:'pkce',storageKey:'llr-auth'}})
@@ -467,6 +467,7 @@ function analyze(rows,today){
  const categories=new Map(),pairs=new Map()
  const clean=s=>s.normalize('NFC').toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'')
  for(const l of rows)for(const e of l.errores){
+  if(suggestion94(e))continue
   for(const category of new Set(e.categoria.split(' · '))){
   const c=clean(category).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
   if(!categories.has(c))categories.set(c,{name:category.trim(),count:0})
@@ -538,12 +539,12 @@ const normalizeAnswer=s=>s.normalize('NFC').toLowerCase().trim().replace(/[’�
 function cards(rows){
  const deck=new Map()
  for(const l of rows){
-  function put(kind,question,answer,hint,alt){
+  function put(kind,question,answer,hint,alt,style=false){
    const id=JSON.stringify([l.idioma,kind,normalizeAnswer(question),normalizeAnswer(answer)])
-   const lessons=new Set(deck.get(id)?.lessons||[]);lessons.add(l.numero);deck.set(id,{lessons,times:lessons.size,id,kind,question,answer,hint,alt,lesson:l.numero})
+   const lessons=new Set(deck.get(id)?.lessons||[]);lessons.add(l.numero);deck.set(id,{lessons,times:lessons.size,id,kind,question,answer,hint,alt,style:style&&(deck.get(id)?.style??true),lesson:l.numero})
   }
   for(const v of l.vocabulario)put('v',v.traduccion,v.palabra,v.ejemplo)
-  for(const e of l.errores)put('e',e.respuesta,e.correccion,e.explicacion,e.alternativa)
+  for(const e of l.errores)put('e',e.respuesta,e.correccion,e.explicacion,e.alternativa,suggestion94(e))
  }
  return [...deck.values()]
 }
@@ -551,7 +552,7 @@ function validReview(r){
  return r&&str(r.id)&&Number.isInteger(r.step)&&r.step>=0&&r.step<=intervals.length&&Number.isSafeInteger(r.due)&&r.due>=0&&r.due<8640000000000000&&Number.isSafeInteger(r.updated)&&r.updated>0&&Number.isSafeInteger(r.misses)&&r.misses>=0
 }
 function practiceHome(){
- const deck=window.allCards?.()||cards(myRows())
+ const deck=(window.allCards?.()||cards(myRows())).filter(c=>!c.style)
  const due=c=>reviews.get(c.id)?.due||0
  const pending=deck.filter(c=>due(c)<=Date.now()).sort((a,b)=>priority(b)-priority(a))
  const future=deck.map(due).filter(n=>n>Date.now()).sort((a,b)=>a-b)
@@ -598,7 +599,7 @@ function study(queue,trial){
    el('actions').hidden=true
    function feedback(){
     if(ok)hits++
-    if(!trial){logActivity(c.kind,ok);reviews.set(c.id,state);scheduleCloud();practiceHome()}
+    if(!trial){track94(c.id,ok,prev?.step);logActivity(c.kind,ok);reviews.set(c.id,state);scheduleCloud();practiceHome()}
     if(!modal.open||el('answer')!==input)return
     el('result').innerHTML=`<div class="response"><h3>${ok?'¡Muy bien!':skip?'Para recordar':'Revisá tu respuesta'}</h3><b>${esc(c.answer)}</b><p>${esc(c.hint)}</p><small>${trial?'Ejemplo sin guardar · ':''}Volverá en ${ok?days+(days===1?' día':' días'):'10 minutos'}.</small></div><button id="advance" class="primary">${index+1===queue.length?'Ver resultado':'Siguiente →'}</button>`
     el('advance').onclick=()=>{index++;ask()}
@@ -668,9 +669,9 @@ if('serviceWorker' in navigator){
  const checkRelease=()=>{
   workers.controller?.postMessage('llr-version')
  }
- workers.addEventListener('message',event=>{if(event.data?.type==='llr-version'&&event.source===workers.controller)el('update90').hidden=event.data.version==='llr-app-v9-3'})
+ workers.addEventListener('message',event=>{if(event.data?.type==='llr-version'&&event.source===workers.controller)el('update90').hidden=event.data.version==='llr-app-v9-4'})
  workers.addEventListener('controllerchange',checkRelease)
- workers.register('./sw.js?release=93',{updateViaCache:'none'}).then(async reg=>{
+ workers.register('./sw.js?release=94',{updateViaCache:'none'}).then(async reg=>{
   await workers.ready
   el('offline').textContent='Disponible sin conexión'
   checkRelease()
@@ -707,6 +708,7 @@ function openAudio(){
   silence()
   panel.innerHTML=`<div class="atlasHead"><h2>Hablar</h2><p>${languages[code][0]} · Práctica oral</p></div>
   <div class="talkCards">
+   <button onclick="sound94()">${atlasIcon("wave")}<span>Estudio de voz<small>Compará ondas y practicá dictados</small></span></button>
    <button id="chatStart" onclick="talkSetup()">${atlasIcon('wave')}<span>Conversá con Leo<small>Cinco turnos guiados</small></span></button>
    <button onclick="localCoach()">${atlasIcon('compass')}<span>Charla libre con IA<small>Modelo local opcional</small></span></button>
    <button onclick="pronunciation8()">${atlasIcon('person')}<span>Practicar claridad<small>Repetí una frase</small></span></button>
@@ -827,7 +829,7 @@ function library(){
   for(const e of l.errores)if(e.seccion==='gramatica'||/verbo|conjug|auxiliar|preposici|gram|artículo|concordancia|pronombre/i.test(e.categoria))grammar.push([e.categoria,e.explicacion,e.correccion,l.numero])
  }
  el('shelf').innerHTML=`<div class="atlasHead"><h2>Biblioteca</h2><p>${languages[lang.value][0]} · Lecturas y actividades</p></div>
- <button class="primary" onclick="shelf85()">Lecturas por nivel · A1 a C2</button><div class="bookRack">
+ <button class="primary" onclick="book94()">Novelas y club semanal</button> <button onclick="shelf85()">Lecturas por nivel · A1 a C2</button><div class="bookRack">
  ${studyBooks[lang.value]?'<button id="bookOpen" onclick="workbook()"><small>Libro de actividades</small><b>'+(lang.value==='it'?'Piacere!':'Français Interactif')+'</b>'+atlasIcon('pen')+'</button><button id="readBook" onclick="workbook(true)"><small>Lectura guiada</small><b>'+(lang.value==='it'?'Pinocchio':'Le tour du monde')+'</b>'+atlasIcon('book')+'</button>':''}
  <button class="item" onclick="readingRoom()"><small>Clásicos, PDF y EPUB</small><b>Mis lecturas</b>${atlasIcon('page')}</button></div>
  <article><div class="row wrap"><h2>Mis apuntes</h2><button id="diagnose">Diagnóstico · 12 preguntas</button></div>
@@ -1728,4 +1730,4 @@ function talkSetup(){
  }
 }
 
-</script><script src="./courses.js"></script><script src="./journey.js"></script><script src="./clasicos.js"></script><script src="./trivia.js"></script><script src="./aventuras.js"></script><script src="./studio-88.js"></script><script src="./atlas/atlas.js"></script><script src="./classics.js"></script><script src="./reader.js"></script><script src="./coach.js"></script></html>
+</script><script src="./courses.js"></script><script src="./journey.js"></script><script src="./clasicos.js"></script><script src="./cuaderno.js"></script><script src="./trivia.js"></script><script src="./aventuras.js"></script><script src="./studio-88.js"></script><script src="./atlas/atlas.js"></script><script src="./classics.js"></script><script src="./reader.js"></script><script src="./coach.js"></script></html>
