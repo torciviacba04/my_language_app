@@ -65,7 +65,7 @@ function start(){
  const opts=shuffled([right,a,b]).map(label=>{
  const choice=button(label,()=>{
  const ok=label===right
- if(!ok)missed.push(deck[index])
+ if(!ok){missed.push(deck[index]);puente10.miss('Trivia',q,right,note,k)}
  for(const opt of opts){
  opt.disabled=true
  if(opt.textContent===right)opt.textContent='✓ '+right

@@ -1,0 +1,53 @@
+#hero10{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+#hero10 button{position:relative;overflow:hidden;padding:24px;text-align:left;white-space:normal;display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);height:auto;border-radius:22px;box-shadow:none;min-width:0;transition:transform .2s}
+#hero10 .story10{background:radial-gradient(ellipse at 85% 120%,#31756b 0 28%,transparent 28.4%),repeating-radial-gradient(ellipse at 100% 100%,transparent 0 18px,#ffffff09 18px 19px),#164940;color:#fff8ee;padding-right:33%}
+#hero10 .tutor10{color:var(--ink);background:radial-gradient(circle at 100% 0,#de874629 0 45px,transparent 46px 54px,#de874643 55px 56px,transparent 57px),var(--paper)}
+#hero10 small,#catalog10 small{display:block;font:700 11px DM,sans-serif;letter-spacing:.11em;color:inherit}
+#hero10 .story10 small{color:#ffcf86}
+#hero10 b{display:block;font:clamp(23px,2vw,30px)/1.12 Atlas,Georgia,serif;margin:9px 0 16px;color:inherit}
+#hero10 button>span>span{font-size:14px;font-weight:600}
+#hero10 .story10 svg{position:absolute;right:0;bottom:-4%;width:33%;height:105%;filter:drop-shadow(0 5px 3px #12272255)}
+#hero10 button:hover{transform:translateY(-2px)}
+#more10 summary,.log10 summary{padding:14px 0;cursor:pointer;font-weight:600;color:var(--green)}
+#modal:has(#work10,#catalog10,#modes10){border-radius:22px;padding:clamp(16px,3vw,30px)}
+#work10,#pairs10{display:grid;gap:10px;min-width:0}
+#pairs10{grid-template-columns:repeat(2,minmax(0,1fr))}
+#pairs10 button{min-height:64px}
+#pairs10 .selected10{background:#1d6457;color:white;opacity:1}
+#pairs10 button:disabled{background:#e7c879;color:#3b311c}
+#work10 .prose95{font-size:clamp(19px,2vw,24px);line-height:1.55}
+#catalog10 .issue10{display:grid;text-align:left;justify-items:start;gap:14px;padding:18px;box-shadow:none;background:linear-gradient(135deg,#d68a491f,transparent),var(--paper);border-top:4px solid #267463}
+#catalog10 .issue10:nth-child(3n+2){border-top-color:#cf6538}
+#catalog10 .issue10:nth-child(3n){border-top-color:#73547b}
+#catalog10 b{font:23px Atlas,Georgia,serif}
+#catalog10 span{font-size:13px}
+.speech10{border-radius:20px 20px 20px 4px;background:#d89a4122;padding:18px;font-size:18px}
+.speech10 div{background:var(--paper);padding:12px;border-radius:12px;margin:12px 0;white-space:pre-wrap}
+#work10 textarea{min-height:100px}
+#end10 button{flex:1}
+#content :is(button,input,select,textarea){max-width:100%}
+#modal #content{overflow-wrap:anywhere}
+#hero10 .tail10,#room .tail10,#leo94 .tail10{transform-origin:311px 258px;animation:wag10 2.8s ease-in-out infinite alternate}
+#hero10 .brows10,#room .brows10{animation:brow10 5s infinite}
+@keyframes wag10{to{transform:rotate(-14deg)}}
+@keyframes brow10{0%,66%,83%,100%{transform:none}75%{transform:translateY(-5px)}}
+@media(max-width:680px){
+ #hero10{grid-template-columns:1fr;gap:9px}
+ #hero10 button{padding:17px;border-radius:17px}
+ #hero10 .tutor10>span{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;flex-wrap:wrap}
+ #hero10 .tutor10 b{font-size:20px;margin:0}
+ #hero10 .tutor10 small{width:100%}
+ #hero10 small{font-size:10px}
+ #hero10 .story10 b{margin:7px 0 10px}
+ #modal:has(.journal94){margin:auto 0 0;width:100%;max-height:95dvh;border-radius:22px 22px 0 0;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+ #content :is(input,textarea,select){font-size:16px}
+ #work10 button{min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){#hero10 *,#room .tail10,#leo94 .tail10,#room .brows10{animation:none!important;transition:none!important}}
+.filter10{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+#modal .filter10 button{min-height:40px;padding:9px 13px;border-radius:22px}
+#modal .filter10 [aria-pressed=true]{background:var(--green);color:var(--paper)}
+#modal #arcadeMenu button[hidden]{display:none!important}
+#modal .journal94 .head94{background:radial-gradient(ellipse at 110% 100%,#ffffff08 0 35%,transparent 35.5%),repeating-radial-gradient(ellipse at 100% 120%,transparent 0 20px,#ffffff0d 21px 22px),#164940}
+#modal .journal94 button:not(.cover94,.radio95,.seal94){border-radius:14px}
+#modal .journal94 button:focus-visible{outline:3px solid #de7d42;outline-offset:2px}

@@ -259,7 +259,7 @@ function readingTools85(b,n,save){
  el('stop8').onclick=stop
  el('narrate8').onclick=()=>{
  stop()
- const epoch=seq,synth=window.speechSynthesis,voice=synth?.getVoices().find(v=>v.lang.toLowerCase().startsWith(b.k)&&v.localService)||synth?.getVoices().find(v=>v.lang.toLowerCase().startsWith(b.k))
+ const epoch=seq,synth=window.speechSynthesis,voice=puente10.voice(b.k)
  if(!voice){el('voiceHint').textContent='Instalá una voz del idioma para escuchar esta lectura.';return}
  const sentences=b.pages[n].match(/[^.!?\n]+[.!?]*/gu)||[]
  let cursor=0
@@ -269,14 +269,14 @@ function readingTools85(b,n,save){
  if(!sentences.length)return
  const phrase=sentences.shift(),count=phrase.match(/[\p{L}\p{M}]+(?:[’'-][\p{L}\p{M}]+)*/gu)?.length||0
  tokens.slice(cursor,cursor+count).forEach(t=>t.classList.add('reading85'));cursor+=count
- const u=new SpeechSynthesisUtterance(phrase);u.lang=voice.lang;u.voice=voice;u.rate=.9;u.onend=next;synth.speak(u)
+ const u=new SpeechSynthesisUtterance(phrase);u.lang=voice.lang;u.voice=voice;u.rate=puente10.rate(b.k);u.onend=next;synth.speak(u)
  }
  next()
  }
  if(b.grade!=null){
  const q=books85[b.grade][n+1].split('|')
  const btn=document.createElement('button');btn.textContent='Comprensión · capítulo '+(n+1);text.after(btn)
- btn.onclick=()=>quiz8(b.name,[q],async ok=>{if(ok)await remember('chapter/'+b.grade+'/'+n,true,b.k);readPage(b)})
+ btn.onclick=()=>quiz8(b.name,[q],async ok=>{if(ok)await remember('chapter/'+b.grade+'/'+n,true,b.k);else await puente10.miss('Lectura',q[0],q[1],b.pages[n],b.k);readPage(b)})
  }
 }
 const menu85=`Mi cuaderno|Il mio quaderno|Mon cahier|My notebook|Mein Heft|O meu caderno
@@ -402,6 +402,7 @@ function challenge85(k,n,j,record,finish){
  if(busy)return
  busy=true;root.replaceChildren()
  el('verdict85').textContent=(ok?'✓ ¡Bien! ':'Para repasar · ')+answer+' · '+prompt
+ if(!ok)puente10.miss('Pasaporte',prompt,answer,title,k)
  await record(ok);await logActivity('prueba',ok)
  const btn=document.createElement('button');btn.textContent='Continuar';btn.onclick=()=>finish(ok);root.append(btn)
  }

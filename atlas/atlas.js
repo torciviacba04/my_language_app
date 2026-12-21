@@ -28,6 +28,7 @@ function drawAtlas(done,index,due,w){
  <button id="agenda" onclick="learningPlan()"><span class="dial" style="--angle:${360*finished/total}deg"><b>${finished}<em>/${total}</em></b></span><span>Plan del día<small>${meta('minutes85')||15} min · Personalizado</small></span>${atlasIcon('arrow')}</button>
  <button id="routeBtn" onclick="journey()"><i>${atlasIcon('map')}</i><span>Ruta libre<small>Aprendé sin clase</small></span>${atlasIcon('arrow')}</button>
  <button id="daily" onclick="dailyRun()"><i>${atlasIcon('compass')}</i><span>Entrenamiento<small>5 ejercicios diarios</small></span>${atlasIcon('arrow')}</button></div>`
+ puente10.home()
  el('reviewBtn').textContent='Repaso'+(due.length?' ('+due.length+')':'')
  el('petAccess').innerHTML=atlasIcon('heart')+'<span>'+esc(meta('pet')||'Leo')+'<small>'+w.xp+' XP · '+w.balance+' monedas</small></span>'
 }

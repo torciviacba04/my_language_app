@@ -141,9 +141,10 @@ function questions(){
  const k=lang.value,cards=pool94(myRows()).filter(c=>!c.style),bank=[]
  const add=(id,task,answer,hint,why,weight,alt,topic)=>{
  const state=meta('tutor95/'+id)||{}
- const score=(state.next>day()?-1000:0)+(state.last===false?150:0)+weight
+ const score=(state.next>day()&&!id.startsWith('bridge/')?-1000:0)+(state.last===false?150:0)+weight
  bank.push({id,task,answer,hint,why,alt,score,topic,run:state.run||0})
  }
+ for(const x of puente10.pending())add('bridge/'+x.id,x.q,x.a,x.a.slice(0,1),x.why,x.priority,null,x.source+' · Recuperá la respuesta')
  cards.slice(0,30).forEach(c=>add('lesson/'+c.id,c.question,c.answer,c.answer[0],c.hint||c.question+' → '+c.answer,Math.min(90,40+c.score),c.alt,c.kind==='v'?'Traducí':c.topic+' · Corregí'))
  episodes.forEach((e,i)=>{
  const read=meta('read95/'+i),route=e.routes[meta('town94')?.radio95?.[i]]
@@ -180,7 +181,7 @@ function plan(onlyRadio=false){
  page94('Profesor personal','BALANCE DE HOY',hits+' de '+total+' sin ayuda','<p>'+recovered+' recuperadas en el segundo intento. Los resultados de práctica no cambian tu nivel MCER.</p>'+errors.map(x=>'<div class="paper94">'+esc(x.task)+'<b>'+esc(x.answer)+'</b>'+esc(x.why)+'</div>').join(''))
  btn94('Nueva sesión',plan);btn94('Volver al taller',prof94);return
  }
- page94('Profesor personal',retry?'SEGUNDO INTENTO':(idx+1)+' / '+total,q.topic,'<progress max="'+deck.length+'" value="'+idx+'"></progress><h3>'+esc(q.task)+'</h3><small>'+(q.task.includes('___')?'Escribí solo lo que falta.':'Respondé en el idioma que estás estudiando.')+'</small><form id="form95"><input required autocomplete="off" aria-label="Respuesta" placeholder="Tu respuesta"><div class="bank95"><button class="primary">Comprobar</button></div></form><div role="status" id="review95"></div>')
+ page94('Profesor personal',retry?'SEGUNDO INTENTO':(idx+1)+' / '+total,q.topic,'<progress max="'+deck.length+'" value="'+idx+'"></progress><h3>'+esc(q.task)+'</h3><small>'+(q.task.includes('___')?'Escribí solo lo que falta.':'Respondé según el modelo de la actividad.')+'</small><form id="form95"><input required autocomplete="off" aria-label="Respuesta" placeholder="Tu respuesta"><div class="bank95"><button class="primary">Comprobar</button></div></form><div role="status" id="review95"></div>')
  const f=el('form95'),field=f.querySelector('input'),out=el('review95')
  let help=false,done=false
  const tip=btn94('Pista',()=>{help=true;out.textContent=q.hint+'…'},f.lastChild);tip.type='button'
@@ -194,7 +195,8 @@ function plan(onlyRadio=false){
  if(ok&&!help){if(retry)recovered++;else hits++}
  else if(!retry){errors.push(q);deck.push(q)}
  const streak=ok&&!help&&!retry?q.run+1:0,delay=streak?[1,3,7,14][Math.min(3,streak-1)]:ok?1:0
- out.innerHTML='<div class="accent94"><b>'+(!ok?'Modelo':help?'Con pista':'¡Bien!')+' · '+esc(q.answer)+'</b><p>'+esc(q.why)+'</p></div>'
+ out.innerHTML='<div class="accent94"><b>'+(!ok?'Modelo':help?'Con pista':'¡Bien!')+' · '+esc(q.answer)+'</b><p>'+esc(q.why)+'</p>'+(!ok?'<p>'+esc(puente10.explain(answer,q.answer))+'</p>':'')+'</div>'
+ if(q.id.startsWith('bridge/'))await puente10.score(q.id.slice(7),ok&&!help,k)
  await remember('tutor95/'+q.id,{run:streak,last:ok,next:day()+delay},k)
  await remember('activity/'+crypto.randomUUID(),{date:iso(day()),type:'prueba',ok},k)
  if(out.isConnected)btn94(idx+1===deck.length?'Ver balance':'Continuar',()=>{idx++;draw()},out,true).focus()
@@ -204,5 +206,5 @@ function plan(onlyRadio=false){
  draw()
  }
 }
-return {entry}
+return {entry,plan}
 })()

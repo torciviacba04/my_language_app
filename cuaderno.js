@@ -29,6 +29,7 @@ function prof94(){
  page94('Profesor personal','TALLER · '+lang.value.toUpperCase(),falls.length?falls.length+' para recuperar':'Tu práctica de hoy',
  '<p>Una recaída es un fallo después de acertar. Dos nuevos aciertos sacan la tarjeta de recuperación. El taller usa tus clases y repasos desde esta versión.</p><div id="topics94" class="grid94"></div><h3>Estilo y naturalidad</h3><p>Las sugerencias de estilo se practican aparte y no bajan tu nota.</p><div id="style94"></div><h3>Exámenes por bloque</h3><p>'+rows.length+(rows.length===1?' clase registrada':' clases registradas')+' · Próximo bloque en '+(5-rows.length%5)+'.</p>')
  const box=el('topics94')
+ puente10.summary(box)
  if(falls.length)btn94('Recuperar · '+falls.length,()=>drill94(falls),box,true)
  if(main.length)btn94('Practicar prioridades',()=>drill94(main),box,true)
  else btn94('Empezar con gramática',()=>play8(5),box,true)
@@ -59,7 +60,7 @@ function drill94(set){
  box.replaceChildren()
  if(ok)hits++
  const fb=el('fb94')
- fb.innerHTML='<div class="accent94"><b>'+(c.style?'Otra forma':ok?'¡Bien!':'Respuesta esperada')+' · '+esc(c.answer)+'</b><p>'+esc(c.hint||c.question+' ↔ '+c.answer)+'</p></div>'
+ fb.innerHTML='<div class="accent94"><b>'+(c.style?'Otra forma':ok?'¡Bien!':'Respuesta esperada')+' · '+esc(c.answer)+'</b><p>'+esc(c.hint||c.question+' ↔ '+c.answer)+'</p>'+(!ok&&!c.style?'<p>'+esc(puente10.explain(value,c.answer))+'</p>':'')+'</div>'
  if(!c.style){await track94(c.id,ok,c.run);await logActivity('prueba',ok)}
  if(fb.isConnected)btn94(++index===queue.length?'Terminar':'Siguiente',next,fb,true)
  }
@@ -114,12 +115,14 @@ function exam94(rows,id){
 }
 // Tiempo entre interacciones cercanas, solo mientras la ventana está activa.
 ;(()=>{
+ const session10='v10-'+crypto.randomUUID()
  let last=0,key='',ms=0
  function save(){
  if(!ms||!key)return
  const [k,date]=key.split('/')
- const value=ms;ms=0
- remember('active94/'+date+'/'+crypto.randomUUID(),value,k)
+ const id='active94/'+date+'/'+session10
+ const value=ms+(meta(id,k)||0);ms=0
+ remember(id,value,k)
  }
  function tick(){
  if(!ready||document.hidden||!document.hasFocus())return
@@ -252,7 +255,7 @@ function book94(i){
  }
  shuffled(row.slice(11)).forEach(x=>btn94(x,()=>{
  el('resultBook94').textContent=x===row[11]?'¡Bien! · '+spanish:'Volvé a leer · '+spanish
- if(x===row[11])remember(key,true,k)
+ if(x===row[11])remember(key,true,k);else puente10.miss('Lectura',row[10],row[11],spanish,k)
  },el('q94')))
  btn94('Leer la historieta',()=>comic94(i))
  if(i<5)btn94(i===2?'Siguiente novela →':'Siguiente capítulo →',()=>book94(i+1))
@@ -320,7 +323,7 @@ function garden94(){
  <p id="mood94" role="status">Leo crece durante tus primeros diez días de estudio. Regá la planta cuatro días para que florezca.</p>
  <div class="grid94" id="play94"></div><h3>Personalizá el jardín</h3><div class="grid94" id="settings94"></div><h3>Álbum de recuerdos</h3><div class="grid94" id="album94"></div>`)
  const animal=el('leo94')
- const lion=el('lion').cloneNode(true)
+ const lion=el('lion').parentElement.cloneNode(true)
  lion.removeAttribute('transform');lion.removeAttribute('id')
  lion.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'))
  lion.querySelectorAll('.place').forEach(e=>e.style.display=e.classList.contains(k)?'inline':'none')
@@ -421,6 +424,7 @@ function city94(){
  page94('Mi ciudad','DÍA '+s.day+' · '+s.name,s.city,picture('🚲')+'<b>'+balance()+'</b><p>'+esc(seen(4)?'Trabajo en '+s.job:'Buscando trabajo en '+s.job)+' · '+(seen(5)?'Departamento':seen(1)?'Hostal':'Sin alojamiento')+'</p><div class="grid94" id="daily94"></div><div id="blocks94"></div><details><summary>Diario · últimas 25 decisiones</summary>'+s.history.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>')
  btn94('Abrir celular',phone,el('daily94'),true)
  btn94('Dormir · día siguiente',()=>{s.day++;commit('Descanso',0,seen(5)?10:seen(1)?7:4,0)},el('daily94'))
+ btn94('La casa del puente · Campaña',()=>puente10.menu(),el('daily94'))
  const shift=btn94(seen(4)?'Trabajar · +18 / −3 energía':'Hacer un recado · +5 / −2 energía',()=>commit('Trabajo',seen(4)?18:5,seen(4)?-3:-2,0),el('daily94'))
  radio95.entry('city',el('daily94'))
  shift.disabled=s.energy<(seen(4)?3:2)
@@ -500,6 +504,7 @@ function city94(){
  const ok=idx===expected.length&&typed.length<=expected.length+4&&!typed.some(x=>['not','non','ne','pas','nicht','não','no','kein','keine'].includes(x))
  el('match94').textContent=ok?'Encontré la expresión en orden. Solo comparo palabras, no evalúo el significado completo.':'Buscá esta expresión en tu respuesta · '+model+' Podés agregar un saludo. Otras frases válidas pueden quedar fuera del modelo.'
  accept.replaceChildren()
+ if(!ok&&field.value.trim())puente10.miss('Mi ciudad',task,model,'Modelo de la escena · '+name,k)
  if(ok)btn94('Confirmar · '+name,()=>{s.reply=[['A presto!','À bientôt !','See you soon!','Bis bald!','Até breve!'],['A domani!','À demain !','See you tomorrow!','Bis morgen!','Até amanhã!'],['Confermato.','Confirmé.','Confirmed.','Bestätigt.','Confirmado.']][i===3?0:i===4?1:2][col]+' · '+name;commit(name+' · '+model,cost,energy,friends,i)},accept,true)
  },el('tools94'),true)
  btn94('Cancelar',()=>{stop?.();home()})

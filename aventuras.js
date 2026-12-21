@@ -96,7 +96,7 @@ function start(id){
  pause()
  locked=true;stage.querySelectorAll('button').forEach(b=>b.disabled=true)
  actions.replaceChildren()
- if(!correct)errors++
+ if(!correct){errors++;if(id===2)for(const [es,word] of orders[step].slice(0,2))puente10.miss('Restaurante',es,word,message,k)}
  result.className=correct?'success92':'error92'
  result.textContent=(correct?'✓ Bien. ':'Revisá la pista. ')+message
  if(correct)step++
@@ -109,7 +109,7 @@ function start(id){
  }
  function choices(options,answer,explain){
  const panel=document.createElement('div');panel.className='options92';stage.append(panel)
- for(const x of mix(options))button(panel,x,()=>feedback(x===answer,explain(x)))
+ for(const x of mix(options))button(panel,x,()=>{if(id===3&&x!==answer)puente10.miss('Aeropuerto',flights[step][0],answer,flights[step][2],k);feedback(x===answer,explain(x))})
  }
  function detective(){
  const after=times[who]>times[twin]
