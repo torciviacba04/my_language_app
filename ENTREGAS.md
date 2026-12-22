@@ -74,3 +74,14 @@ Pruebas en Chromium con datos sintéticos. Campaña completa a 320 px y muestra 
 - La sincronización conserva también la versión remota desplazada por una clase más reciente. La actualización reutiliza audio, videos y fuentes sin cambios de 10.0.
 
 Pruebas con datos sintéticos en Chromium a 320 y 1280 px, los cinco idiomas, días simulados, campaña, juegos, biblioteca, ciudad, jardín, radio, navegación y actualización offline desde 10.0 conservando el crucigrama. Formulario de alta y dos dispositivos con servicio simulado. Queda pendiente la validación en equipos físicos, con correo real y con docentes nativos.
+
+## LLR 12.0 · Universidad
+
+Acceso desde Aprender → Universidad. Seis módulos por idioma, práctica libre y avance secuencial con trabajo reformulado, parcial y final acumulativo al 80 %. Se reutilizan los bancos de Academia y Taller y se suman contrastes y excepciones. Aprobar registra una actividad interna y no modifica el MCER. Los simulacros orientativos combinan bloques independientes y no equivalen a exámenes oficiales.
+
+- Profesor y Leo conectan errores importados, sugerencias de estilo, modelos, repaso y recomendaciones. Las reglas de interferencia son ejemplos acotados.
+- Laboratorio con pares, entonación, grabación temporal, autoevaluación y voces del dispositivo. Boletín ficticio graduado por extensión, registro, regionalismos, transcripción por frase y versos originales de dominio público con atribución.
+- Diario y trabajos con versiones, comparación de palabras distintas, expediente y seguimiento de aciertos sin ayuda. La revisión escrita es propia o externa. Los textos se incluyen en el cuaderno sincronizado.
+- Memoria separa reconocimiento y producción en su banco y comprueba la recuperación en ventanas de 7–29, 30–89 y 90 o más días. No se imputan resultados faltantes.
+
+Pruebas en Chromium con datos sintéticos. Vistas en los cinco idiomas y seis bandas a 320 y 1280 px, grabación con dispositivo simulado, preguntas, trabajos, parcial y final, reloj simulado para retención, sincronización simulada y actualización desde 11.0 con un crucigrama parcial y reinicio offline. Sin certificación, corrección semántica libre, validación fonética ni prueba con cuentas reales.

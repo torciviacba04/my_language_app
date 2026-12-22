@@ -38,6 +38,7 @@ function studioNav(i){
  if(i===1)options[i].push(['Profesor personal','Dificultades y exámenes',prof94,'🎓'],['Mi evolución','Radar e informe semanal',()=>report94(),'📈'])
  if(i===1)options[i].push(['Mi ciudad','Simulador y celular virtual',city94,'🗺️'])
  if(i===4)options[i].push(['Colecciones','Pasaporte, postales y trofeos',collection94,'🏆'])
+ if(i===1)options[i].push(['Universidad','Carrera, voz, diario y expediente',()=>campus12(),'🎓'])
  makeTiles(el('studioTiles'),options[i]);chapter90(i)
  }
  window.scrollTo(0,0)

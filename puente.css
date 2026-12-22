@@ -58,3 +58,20 @@
  #hero10 .story10:is(:hover,:focus-visible) svg{animation:leo11 .68s ease-in-out;transform-origin:55% 85%}
  @keyframes leo11{40%{transform:translateY(-4%) rotate(-4deg)}75%{transform:rotate(2deg)}}
 }
+#camp12{overflow-wrap:anywhere;line-height:1.55}
+#camp12 :is(button,select,textarea,input){max-width:100%;white-space:normal;height:auto}
+#camp12 :is(label,textarea,select){display:block;width:100%;margin:10px 0}
+#camp12 blockquote{margin:14px 0;border-left:4px solid #d68c54;padding:10px 15px;background:#a9814214}
+#camp12 .actions12,#lines12{display:grid;gap:9px;margin:16px 0}
+#camp12 .actions12{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+#levels12{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:15px}
+#levels12 button{padding:8px 1px;min-width:0}
+#levels12 [aria-pressed=true],#lines12 .reading12,#lines12 .rated12{background:#16584b;color:white}
+#camp12 details{padding:14px 0;border-bottom:1px solid var(--line)}
+#camp12 summary{cursor:pointer;font-weight:700}
+#camp12 .leoBubble{background:#204c42;color:#fff8ed;padding:18px;border-radius:18px 18px 18px 4px}
+#camp12 .leoBubble p{color:#fff8ed}
+#camp12 #leoPlan12{background:#ffda98;color:#183a33;border:0;margin:0;padding:10px 16px}
+#camp12 .actions12 button,#camp12 #lines12 button{margin:0}
+#camp12 #levels12 button{min-height:44px}
+#camp12 #result12{margin-top:12px}
