@@ -85,3 +85,13 @@ Acceso desde Aprender → Universidad. Seis módulos por idioma, práctica libre
 - Memoria separa reconocimiento y producción en su banco y comprueba la recuperación en ventanas de 7–29, 30–89 y 90 o más días. No se imputan resultados faltantes.
 
 Pruebas en Chromium con datos sintéticos. Vistas en los cinco idiomas y seis bandas a 320 y 1280 px, grabación con dispositivo simulado, preguntas, trabajos, parcial y final, reloj simulado para retención, sincronización simulada y actualización desde 11.0 con un crucigrama parcial y reinicio offline. Sin certificación, corrección semántica libre, validación fonética ni prueba con cuentas reales.
+
+## LLR 13.0 · Aplicación, conversación e inmersión
+
+- Universidad incorpora tres situaciones nuevas por módulo en cada idioma, 90 en total. Los fallos y las pistas se registran por día. Un acierto independiente resuelve la prioridad. La repetición en distintos días es una señal de práctica, sin atribuir una causa psicológica.
+- El plan permite hasta doce bloques de cinco minutos. Prioriza tarjetas, interés elegido, desempeño y dificultades repetidas. El tiempo es orientativo y el seguimiento de bloques es manual.
+- Dos conversaciones guiadas por idioma, una entre amigos y una entrevista. Cada una tiene una repregunta, dos imprevistos posibles y comentarios al cierre basados en reglas. Las variantes de audio requieren una voz local.
+- Diccionario con búsqueda en español, idioma de estudio y vocabulario importado. Por idioma incluye 50 entradas básicas, 10 verbos regulares con seis tablas de seis personas, ejemplos, cuatro grupos de adjetivos, contrastes y lectura. Wiktionary es opcional y requiere conexión.
+- Inmersión optativa por idioma en Perfil → Apariencia e idioma. El porcentaje se aplica al catálogo de etiquetas, con redondeo, y no al total del texto visible. Se puede mantener pulsada una etiqueta traducida o usar Alt + Enter para consultar el original. Ajustes móviles en plan, diccionario y práctica, movimiento reducido y detalles de Leo.
+
+Pruebas con datos sintéticos en Chromium. Cinco idiomas a 320 y 1280 px, nuevas consignas, roles, diccionario, activación y reversión de inmersión, navegación, Universidad, juegos, lectura, voz simulada y campaña. Actualización desde 12.0 con partida parcial, reinicio y guardado offline. Sincronización con dos contextos y servicio simulado. La revisión es parcial y no sustituye una validación lingüística independiente o pruebas en dispositivos físicos.

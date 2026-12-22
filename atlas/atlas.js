@@ -59,7 +59,7 @@ function chapter90(i){
  }
  field.oninput=run
  run()
- const art={1:['suitcase','book','map','compass','cards','chart','wave','book','chart','map','book'],4:['game','cup','house','gift','map','cup'],5:['palette','person','cloud','chart','page','archive','settings']}
+ const art={1:['suitcase','book','map','compass','cards','chart','wave','book','chart','map','book','book'],4:['game','cup','house','gift','map','cup'],5:['palette','person','cloud','chart','page','archive','settings']}
  Array.from(tiles.children).forEach((b,j)=>{
  b.querySelector('.iconTile').innerHTML=atlasIcon(art[i][j])
  b.insertAdjacentHTML('beforeend','<span class="goto90">'+atlasIcon('arrow')+'</span>')

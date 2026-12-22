@@ -75,3 +75,21 @@
 #camp12 .actions12 button,#camp12 #lines12 button{margin:0}
 #camp12 #levels12 button{min-height:44px}
 #camp12 #result12{margin-top:12px}
+#lex13 details{padding:12px 0;border-bottom:1px solid var(--line)}
+#lex13 details details{padding:9px 14px;background:#ad925712}
+#lex13 summary{cursor:pointer;font-weight:700;overflow-wrap:anywhere}
+#lex13 details details p{margin:3px 0}
+#tasks85 .row{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;margin:8px 0}
+#tasks85 .row button{margin:0;white-space:normal;text-align:left;height:auto}
+#tasks85 input{accent-color:var(--green)}
+#tasks85 .row:has(:checked) button{background:#51aa781c;text-decoration:line-through}
+#gloss13{position:fixed;inset:auto 5% 15%;width:fit-content;max-width:90%;margin:auto;padding:14px 20px;background:#163f36;color:white;border:2px solid #fcda9d;border-radius:16px;pointer-events:none;z-index:9999}
+#form13{display:grid;gap:10px}
+#form13 input{min-width:0}
+@media(prefers-reduced-motion:no-preference){
+ #content>.journal94,#tasks85,#studioTiles{animation:arrive13 .18s ease-out}
+ @keyframes arrive13{from{opacity:.55;transform:translateY(4px)}}
+}
+#content label:has(>#minutes85),#content label:has(>#interest13){display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;margin:10px 0}
+#content :is(#minutes85,#interest13){min-width:0;width:100%;height:44px}
+#lex13 a{color:var(--green);display:inline-block;padding:8px 0}

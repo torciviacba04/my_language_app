@@ -111,7 +111,7 @@ dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage
 <g fill="#934021"><circle cx="194" cy="82" r="13"/><circle cx="326" cy="82" r="13"/></g>
 <path fill="#ffbf42" d="M193 109Q201 55 260 55T327 109L337 143L312 135Q308 174 260 190Q212 174 208 135L183 143Z"/>
 <path fill="#e79424" d="M212 92L251 107L242 146L223 123ZM308 92L269 107L278 146L297 123Z"/>
-<g class="readingEyes">
+<g class="freckles13" fill="#a94e20" opacity=".7"><circle cx="211" cy="138" r="2"/><circle cx="205" cy="132" r="2"/><circle cx="214" cy="131" r="2"/><circle cx="309" cy="138" r="2"/><circle cx="315" cy="132" r="2"/><circle cx="306" cy="131" r="2"/></g><g class="readingEyes">
 <g fill="#fffdf6" stroke="#48271e" stroke-width="2.8"><ellipse cx="231" cy="115" rx="14" ry="15"/><ellipse cx="289" cy="115" rx="14" ry="15"/></g>
 <g class="gaze" fill="#19162a">
 <circle cx="233" cy="121" r="8"/><circle cx="287" cy="121" r="8"/>
@@ -126,14 +126,14 @@ dialog audio{width:100%;margin:8px 0}#heard{height:94px;font:inherit}#micMessage
 <path fill="#ff4655" stroke="#20203c" stroke-width="5" d="M200 200L268 214L337 200V253L268 273L200 253Z"/>
 <path fill="#cd2342" d="M265 216L203 203V251L265 269Z"/>
 <path stroke="#20203c" stroke-width="6" d="M268 213V272"/>
-<path fill="#ffdf62" d="M286 211L298 208V234L292 230L286 237Z"/>
+<path stroke="#f69e94" stroke-width="2" fill="none" d="M210 213L254 222M210 221L245 228"/><path stroke="#92273c" stroke-width="3" d="M309 226l18-4m-18 11 18-4"/><path fill="#ffdf62" d="M286 211L298 208V234L292 230L286 237Z"/>
 </g>
 <g fill="#ffbd43"><rect x="187" y="214" width="37" height="32" rx="13"/><rect x="313" y="214" width="37" height="32" rx="13"/></g>
 <g id="extraLion"></g></g></svg><div id="postmark" aria-hidden="true"></div>
 </section>
 <div id="hub" hidden></div><div id="todayPlan"></div><div class="switch"><button id="journal" aria-pressed="true">Mi cuaderno</button><button id="progressBtn" aria-pressed="false">Mi progreso</button><button id="reviewBtn" aria-pressed="false">Repaso</button><button id="soundTab" aria-pressed="false">Audio</button><button id="shelfBtn" aria-pressed="false">Biblioteca</button><button id="moreBtn" aria-pressed="false">Más</button></div><div id="shelf" hidden></div><div id="more" hidden></div><div id="listening" hidden></div><div id="practice" hidden></div><div id="stats" hidden></div><div id="home" class="grid"><article><div class="row"><h2>Mis lecciones</h2><span id="count" class="badge"></span></div><div id="list"></div></article>
 <aside><h2>Herramientas</h2><button class="item" id="prepare"></button><button class="item" id="promptBtn"></button><button class="item" id="backup"></button></aside></div>
-<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 12.0 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
+<footer><button id="install">Instalar la app</button><span id="offline">Preparando modo sin conexión…</span><br><span id="where"></span><br>LLR 13.0 · <a style="color:var(--green)" href="./actualizar.html">Actualizar app</a></footer></main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><button onclick="modal.close()" aria-label="Cerrar">✕</button></div><div id="content"></div><p role="status" id="msg"></p></dialog>
 <script src="./supabase.js"></script><script>
 const client=window.supabase?.createClient('https://hjgyrwthmhzjcepwqsyb.supabase.co','sb_publishable_Y1J7d_Z2B8fwm5hva4Ra7Q_nlTVba9c',{auth:{detectSessionInUrl:false,flowType:'pkce',storageKey:'llr-auth'}})
@@ -699,9 +699,9 @@ if('serviceWorker' in navigator){
  const checkRelease=()=>{
   workers.controller?.postMessage('llr-version')
  }
- workers.addEventListener('message',event=>{if(event.data?.type==='llr-version'&&event.source===workers.controller)el('update90').hidden=event.data.version==='llr-app-v12-0'})
+ workers.addEventListener('message',event=>{if(event.data?.type==='llr-version'&&event.source===workers.controller)el('update90').hidden=event.data.version==='llr-app-v13-0'})
  workers.addEventListener('controllerchange',checkRelease)
- workers.register('./sw.js?release=120',{updateViaCache:'none'}).then(async reg=>{
+ workers.register('./sw.js?release=130',{updateViaCache:'none'}).then(async reg=>{
   await workers.ready
   el('offline').textContent='Disponible sin conexión'
   checkRelease()
@@ -1566,7 +1566,7 @@ function talkSetup(){
  const lines=bank.slice(0,5).flat()
  const list=cards(rows).filter(c=>c.kind==='v').sort((a,b)=>priority(b)-priority(a))
  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
- const topics=['Mi día','En la cafetería','De viaje','Mi propio tema']
+ const topics=['Mi día','En la cafetería','De viaje','Mi propio tema','Amistad · informal y espontánea','Entrevista · formal y directa']
  const synth=window.speechSynthesis
  synth?.getVoices()
  show('Conversá con Leo',`<p>${languages[k][0]} · Cinco turnos guiados. Leo usa palabras clave de tus respuestas para elegir algunas preguntas.</p>
@@ -1585,15 +1585,16 @@ function talkSetup(){
  el('beginTalk').onclick=()=>{
  const scene=+el('chatScene').value,topic=el('chatTopic').value.trim(),goal=el('goalWord').value.trim(),difficulty=el('chatLevel').selectedIndex
  if(scene===3&&!topic){msg.textContent='Escribí el tema de la charla.';return}
- const plan=bank[scene].map(q=>q.replace('#',()=>topic))
+ const plan=scene>=4?script13(k,scene):bank[scene].map(q=>q.replace('#',()=>topic))
  if(difficulty&&scene===1){
  const complications={it:['Il dolce è finito. Che cosa preferisce invece?','Il conto è sbagliato. Mi spiega il problema?'],fr:['Il ne reste plus de dessert. Que préférez-vous à la place ?','Il y a une erreur sur la note. Pouvez-vous me l’expliquer ?'],en:['We are out of dessert. What would you prefer instead?','There is a mistake on the bill. Can you explain it?'],de:['Der Nachtisch ist aus. Was möchten Sie stattdessen?','Die Rechnung stimmt nicht. Können Sie mir den Fehler erklären?'],pt:['A sobremesa acabou. O que prefere em vez disso?','Há um erro na conta. Pode explicar-me o problema?']}
  if(synth?.getVoices().some(v=>v.localService&&v.lang.startsWith(k)))plan[3]=complications[k][difficulty-1]
  }
- if(difficulty&&scene!==1){plan[3]=extra[10];plan[4]=extra[difficulty+10]}
+ if(scene<4&&difficulty&&scene!==1){plan[3]=extra[10];plan[4]=extra[difficulty+10]}
  const turns=[],used=new Set()
  const clean=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
  function reply(text){
+ if(scene>=4)return follow13(k,scene,turns.length,text,plan)
  const a=clean(text)
  let ix=-1,prefix=''
  if(/\b(quanto costa|combien|how much|wie viel|wieviel|quanto custa)\b/.test(a)&&scene===1)prefix=extra[13]
@@ -1629,16 +1630,17 @@ function talkSetup(){
  pt:[[/\beu e um estudante\b/,'Si te presentás, probá «eu sou estudante».'],[/\beu tenho fome muito\b/,'Para enfatizar el hambre se dice «tenho muita fome».']]
  }
  const suggestions=checks[k].filter(([pattern])=>turns.some(t=>pattern.test(clean(t.a)))).map(([,tip])=>tip)
- const model=[
+ const model=scene===5?['Explicá qué te atrae del puesto',...['it','fr','en','de','pt'].map(code=>scripts13[code][14])]:[
  ['Hoy, contá cómo te sentís','Oggi mi sento bene perché ho dormito tanto.','Aujourd’hui, je me sens bien parce que j’ai bien dormi.','I feel good today because I slept well.','Heute geht es mir gut, weil ich gut geschlafen habe.','Hoje sinto-me bem porque dormi bem.'],
  ['Pedí algo y hacé una pregunta','Vorrei un caffè. Quanto costa?','Je voudrais un café. Combien ça coûte ?','I’d like a coffee. How much is it?','Ich hätte gern einen Kaffee. Was kostet er?','Queria um café. Quanto custa?'],
  ['Explicá cómo viajarías y por qué','Andrei in treno perché è comodo.','Je prendrais le train parce que c’est pratique.','I’d take the train because it’s convenient.','Ich würde mit dem Zug fahren, weil es bequem ist.','Iria de comboio porque é confortável.'],
  ['Dá tu opinión y justificá tu interés','Mi interessa perché mi aiuta a capire il mondo.','Ça m’intéresse parce que ça m’aide à comprendre le monde.','It interests me because it helps me understand the world.','Das interessiert mich, weil es mir hilft, die Welt zu verstehen.','Interessa-me porque me ajuda a compreender o mundo.']
- ][scene]
+ ][scene===4?0:scene]
  if(match&&turns.length)remember("spokenGoals",Number(meta("spokenGoals")||0)+1,k);const errors=rows.flatMap(l=>l.errores).filter(e=>clean(e.respuesta).length>3&&(' '+clean(text)+' ').includes(' '+clean(e.respuesta)+' ')).slice(-3)
  const transcript=turns.map(t=>'Leo · '+t.q+'\nYo · '+(t.a||'[sin transcripción]')).join('\n')
  show('Tu conversación',`<h3>${extra[16]}</h3><p>${turns.length} intervenciones · ${text.trim()?text.trim().split(/\s+/).length:0} palabras en el texto</p>
  ${goal?'<p>'+ (match?'✓ Usaste':'Para practicar')+' · '+esc(goal)+'</p>':''}
+ ${tips13(k,scene,turns)}
  ${suggestions.length?'<h3>Revisá estas expresiones</h3>'+suggestions.map(v=>'<p>'+esc(v)+'</p>').join(''):''}
  <h3>Para practicar en voz alta</h3><p>${model[0]}<br><b>${model[['it','fr','en','de','pt'].indexOf(k)+1]}</b></p>
  ${errors.map(e=>'<p>Coincidencia con una corrección anterior<br>'+esc(e.respuesta)+' → <b>'+esc(e.correccion)+'</b><br><span data-explain>'+esc(e.explicacion)+'</span></p>').join('')}
@@ -1661,7 +1663,7 @@ function talkSetup(){
  <button id="hearLeo">▶ Repetir</button> <button id="slowLeo">Más lento</button>
  <small id="sayHint" role="status"></small>
  <p>${difficulty===0?'Respondé con una frase.':difficulty===1?'Contá algún detalle y explicá por qué.':'Justificá tu respuesta y planteá una alternativa.'} ${goal?'Objetivo · '+esc(goal):''}</p>
- ${!n?'<details><summary>Ayuda para empezar</summary>'+bank[5][scene]+'</details>':''}
+ ${!n?'<details><summary>Ayuda para empezar</summary>'+(scene>=4?({it:'Mi chiamo…',fr:'Je m’appelle…',en:'My name is…',de:'Ich heiße…',pt:'Chamo-me…'})[k]:bank[5][scene])+'</details>':''}
  <button class="primary" id="talkMic">🎙 Dictar respuesta</button>
  <p id="dictation" role="status"></p>
  <textarea id="myTurn" placeholder="Podés escribir o corregir lo que entendió el micrófono…" aria-label="Tu respuesta" maxlength="1000" lang="${k}"></textarea>
@@ -1755,4 +1757,4 @@ function talkSetup(){
  }
 }
 
-</script><script src="./courses.js"></script><script src="./journey.js"></script><script src="./clasicos.js"></script><script src="./puente.js"></script><script src="./taller.js"></script><script src="./radio.js"></script><script src="./cuaderno.js"></script><script src="./trivia.js"></script><script src="./aventuras.js"></script><script src="./campus.js"></script><script src="./studio-88.js"></script><script src="./atlas/atlas.js"></script><script src="./classics.js"></script><script src="./reader.js"></script><script src="./coach.js"></script></html>
+</script><script src="./courses.js"></script><script src="./estudio.js"></script><script src="./journey.js"></script><script src="./clasicos.js"></script><script src="./puente.js"></script><script src="./taller.js"></script><script src="./radio.js"></script><script src="./cuaderno.js"></script><script src="./trivia.js"></script><script src="./aventuras.js"></script><script src="./campus.js"></script><script src="./studio-88.js"></script><script src="./atlas/atlas.js"></script><script src="./classics.js"></script><script src="./reader.js"></script><script src="./coach.js"></script></html>

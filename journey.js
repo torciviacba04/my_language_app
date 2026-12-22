@@ -15,19 +15,29 @@ function learningPlan(summary=false){
  }).sort((a,b)=>(a.avg??11)-(b.avg??11))
  const weak=result.find(x=>x.avg!=null)
  const minutes=meta('minutes85')||15
+ const interest=meta('interest13')||'auto',need=needs13()
  const tasks=[
  ['repaso',due.length?'Recuperá '+Math.min(5,due.length)+' tarjetas':'Vocabulario activo',()=>due.length?study(due.slice(0,5),false):play8(6),due.length?4:0],
  ['gramatica',syllabus[k][level][0],()=>quiz8(bands[level],unit85(k,level),hits=>show('Resultado · '+hits+'/2','<p data-explain>'+esc(syllabus[k][level][1])+'</p><button onclick="learningPlan()">Volver al plan</button>')),1],
  ['audicion','Escuchá un diálogo',()=>lab(level),0],
  ['lectura','Leé un capítulo',()=>shelf85(level),0],
  ['conversacion','Conversá con Leo',()=>{talkSetup();el('chatLevel').selectedIndex=Math.floor(level/2)},0],
- ['redaccion','Armá una frase',()=>play8(4),0]]
+ ['redaccion','Armá una frase',()=>play8(4),0],
+ ['transfer','Aplicá la regla · '+bands[need?.level??level],()=>practice13(need?.level??level),need?.days>=2?9:need?3:1],
+ ['voice','Ritmo y pronunciación',()=>campus12(level,'voice'),0],
+ ['news','Boletín y cultura',()=>campus12(level,'news'),0],
+ ['work','Entrevista laboral',()=>{talkSetup();el('chatScene').value='5'},0],
+ ['travel','Viaje · pasaporte',passport,0],
+ ['diary','Diario y reformulación',()=>campus12(level,'write'),0]]
+ for(const t of tasks)if(t[0]===interest)t[3]+=7
  const focus=({pronunciacion:'conversacion',vocabulario:'repaso'})[weak?.id]||weak?.id
  tasks.forEach(t=>{if(t[0]===focus)t[3]+=6})
  const keyToday=id=>'adapt/'+iso(day())+'/'+id
  const chosen=tasks.sort((a,b)=>Number(!!meta(keyToday(b[0])))-Number(!!meta(keyToday(a[0])))||b[3]-a[3]).slice(0,minutes/5)
  if(summary===true)return [chosen.filter(t=>meta(keyToday(t[0]))).length,chosen.length]
- show('Mi plan de hoy',`<div class="playBanner">Práctica · ${bands[level]}<h3>${weak?'Reforzá '+weak.name.toLowerCase():'Descubrí tu ritmo'}</h3>${rate==null?'Tu plan se ajusta a partir de cinco intentos.':Math.round(rate*100)+'% de aciertos en los últimos '+history.length+' intentos.'}</div><label>Tiempo disponible<select id="minutes85">${[5,10,15,20,25,30].map(n=>'<option value="'+n+'">'+n+' minutos</option>').join('')}</select></label><div id="tasks85"></div><h3>Conviene retomar</h3><p>${due.filter(risk).slice(0,4).map(c=>esc(c.answer)).join(' · ')||'Todavía no hay tarjetas vencidas con historial.'}</p><p>${esc(analyze(rows,day()).rank.slice(0,3).map(r=>r.name).join(' · '))}</p><h3>MCER orientativo por habilidad</h3><p>Se usa el nivel de clase más reciente con nota en cada habilidad. Con dos o más notas, un promedio inferior a 6 sugiere reforzar el nivel anterior. No es una certificación.</p>${result.map(x=>'<p>'+x.name+' · <b>'+x.band+'</b>'+(x.avg===null?'':' · '+x.avg.toFixed(1)+'/10')+'</p>').join('')}<p>${readyUp?'Ya podés probar el siguiente desafío.':'Objetivo para avanzar · 80% en al menos 8 intentos recientes.'}</p><button id="promote85">Examen de práctica · ${bands[baseline]}</button><button onclick="plan8()">Plan clásico</button>`)
+ show('Mi plan de hoy',`<div class="playBanner">Práctica · ${bands[level]}<h3>${weak?'Reforzá '+weak.name.toLowerCase():'Descubrí tu ritmo'}</h3>${rate==null?'Tu plan se ajusta a partir de cinco intentos.':Math.round(rate*100)+'% de aciertos en los últimos '+history.length+' intentos.'}</div><label>Tiempo disponible<select id="minutes85">${[5,10,15,20,25,30,60].map(n=>'<option value="'+n+'">'+n+' minutos</option>').join('')}</select></label><label>Interés<select id="interest13"><option value="auto">Equilibrado</option><option value="travel">Viajes</option><option value="work">Trabajo</option><option value="news">Cultura</option><option value="diary">Escritura</option><option value="voice">Pronunciación</option></select></label><p>${need?(need.days>=2?'Dificultad repetida':'Tropiezo por comprobar')+' · '+taller11[k][need.level][0]+' · '+need.days+' día(s). ':''}Cada bloque dura unos 5 minutos. Marcá los que terminaste.</p><div id="tasks85"></div><button onclick="lex13()">Diccionario</button><h3>Conviene retomar</h3><p>${due.filter(risk).slice(0,4).map(c=>esc(c.answer)).join(' · ')||'Todavía no hay tarjetas vencidas con historial.'}</p><p>${esc(analyze(rows,day()).rank.slice(0,3).map(r=>r.name).join(' · '))}</p><h3>MCER orientativo por habilidad</h3><p>Se usa el nivel de clase más reciente con nota en cada habilidad. Con dos o más notas, un promedio inferior a 6 sugiere reforzar el nivel anterior. No es una certificación.</p>${result.map(x=>'<p>'+x.name+' · <b>'+x.band+'</b>'+(x.avg===null?'':' · '+x.avg.toFixed(1)+'/10')+'</p>').join('')}<p>${readyUp?'Ya podés probar el siguiente desafío.':'Objetivo para avanzar · 80% en al menos 8 intentos recientes.'}</p><button id="promote85">Examen de práctica · ${bands[baseline]}</button><button onclick="plan8()">Plan clásico</button>`)
+ el('interest13').value=interest
+ el('interest13').onchange=async e=>{await remember('interest13',e.target.value,k);refreshStudio();learningPlan()}
  el('minutes85').value=minutes
  el('minutes85').onchange=async e=>{await remember('minutes85',+e.target.value);refreshStudio();learningPlan()}
  for(const [id,label,fn] of chosen){
@@ -279,7 +289,26 @@ function readingTools85(b,n,save){
  btn.onclick=()=>quiz8(b.name,[q],async ok=>{if(ok)await remember('chapter/'+b.grade+'/'+n,true,b.k);else await puente10.miss('Lectura',q[0],q[1],b.pages[n],b.k);readPage(b)})
  }
 }
-const menu85=`Mi cuaderno|Il mio quaderno|Mon cahier|My notebook|Mein Heft|O meu caderno
+const menu85=`Diccionario|Dizionario|Dictionnaire|Dictionary|Wörterbuch|Dicionário
+Universidad|Università|Université|University|Universität|Universidade
+Tiempo disponible|Tempo disponibile|Temps disponible|Time available|Verfügbare Zeit|Tempo disponível
+Interés|Interesse|Intérêt|Interest|Interesse|Interesse
+Viajes|Viaggi|Voyages|Travel|Reisen|Viagens
+Trabajo|Lavoro|Travail|Work|Arbeit|Trabalho
+Escritura|Scrittura|Écriture|Writing|Schreiben|Escrita
+Pronunciación|Pronuncia|Prononciation|Pronunciation|Aussprache|Pronúncia
+Cultura|Cultura|Culture|Culture|Kultur|Cultura
+Profesor personal|Insegnante personale|Professeur personnel|Personal tutor|Persönlicher Tutor|Professor pessoal
+Mi diagnóstico|La mia valutazione|Mon bilan|My assessment|Meine Einstufung|O meu diagnóstico
+Mi evolución|I miei progressi|Mes progrès|My progress|Mein Fortschritt|A minha evolução
+Mi ciudad|La mia città|Ma ville|My city|Meine Stadt|A minha cidade
+Colecciones|Collezioni|Collections|Collections|Sammlungen|Coleções
+Inmersión|Immersione|Immersion|Immersion|Immersion|Imersão
+Más herramientas|Altri strumenti|Autres outils|More tools|Weitere Werkzeuge|Mais ferramentas
+Práctica|Pratica|Pratique|Practice|Übung|Prática
+Aplicación|Applicazione|Application|Application|Anwendung|Aplicação
+Pasaporte|Passaporto|Passeport|Passport|Reisepass|Passaporte
+Mi cuaderno|Il mio quaderno|Mon cahier|My notebook|Mein Heft|O meu caderno
 Mi progreso|I miei progressi|Mes progrès|My progress|Mein Fortschritt|O meu progresso
 Ingresar|Accedi|Connexion|Sign in|Anmelden|Entrar
 Herramientas|Strumenti|Outils|Tools|Werkzeuge|Ferramentas
@@ -308,7 +337,6 @@ Repaso|Ripasso|Révision|Review|Wiederholung|Revisão
 Progreso|Progressi|Progrès|Progress|Fortschritt|Progresso
 Historial|Cronologia|Historique|History|Verlauf|Histórico
 Academia|Accademia|Académie|Academy|Akademie|Academia
-Pasaporte|Passaporto|Passeport|Passport|Reisepass|Passaporte
 Cuenta|Account|Compte|Account|Konto|Conta
 Mi perfil|Il mio profilo|Mon profil|My profile|Mein Profil|O meu perfil
 Apariencia e idioma|Aspetto e lingua|Apparence et langue|Appearance and language|Design und Sprache|Aparência e idioma
@@ -329,14 +357,24 @@ Fondo|Sfondo|Fond|Background|Hintergrund|Fundo
 Preparar próxima clase|Prepara la prossima lezione|Préparer le prochain cours|Prepare next lesson|Nächste Stunde vorbereiten|Preparar a próxima aula`.split('\n').map(s=>s.split('|'))
 let interface85='es',uiEngine85,translated85=new WeakMap()
 const uiCache85=new Map()
+let share13=0
+function immersion13(){
+ const setting=meta('immersion13')
+ return setting?[10,25,50,75,90,100][setting==='auto'?currentBand():bands.indexOf(setting)]||0:0
+}
 function design85(){
  show('Apariencia e idioma',`<div id="design85"><label>Idioma de la interfaz<select id="ui85">${explainOptions.map(r=>'<option value="'+r[1]+'">'+r[2]+'</option>').join('')}</select></label><p id="translation85">Los menús principales funcionan sin conexión. El navegador puede descargar un paquete para traducir más controles. Los ejercicios mantienen su idioma.</p><label>Postal de fondo<select id="city85"><option value="auto">Según el idioma de estudio</option><option value="it">Roma</option><option value="fr">París</option><option value="en">Londres</option><option value="de">Berlín</option><option value="pt">Lisboa</option></select></label><label>Colores<select id="color85"><option value="green">Bosque</option><option value="plum">Ciruela</option><option value="blue">Océano</option></select></label><label>Fondo<select id="paper85"><option value="plain">Liso</option><option value="dots">Puntos</option><option value="lines">Cuaderno</option><option value="linen">Arena</option></select></label><button id="save85" class="primary">Guardar</button><button onclick="settingsPage()">Mi perfil</button><button onclick="accountPage()">Cuenta</button></div>`)
  const pref=meta('design85','global')||{}
+ el('design85').insertAdjacentHTML('afterbegin','<label>Inmersión progresiva · '+languages[lang.value][0]+'<select id="immersive13"><option value="">Desactivada</option><option value="auto">Automática según mi nivel</option>'+bands.map((b,i)=>'<option>'+b+' · '+[10,25,50,75,90,100][i]+' %</option>').join('')+'</select></label><small>Porcentaje del catálogo de etiquetas traducidas. Mantené pulsada una etiqueta para verla en español. Las consignas conservan su idioma.</small>')
+ for(const o of [...el('immersive13').options].slice(2))o.value=o.textContent.slice(0,2)
+ el('immersive13').value=meta('immersion13')||''
  for(const id of ['ui','color','paper','city'])if(pref[id])el(id+'85').value=pref[id]
  el('save85').onclick=async e=>{
  const data={city:el('city85').value,ui:el('ui85').value,color:el('color85').value,paper:el('paper85').value}
  e.target.disabled=true
- const translator=getTranslator(data.ui,true).catch(()=>null)
+ const mode=el('immersive13').value
+ await remember('immersion13',mode)
+ const translator=mode?Promise.resolve(null):getTranslator(data.ui,true).catch(()=>null)
  await remember('design85',data,'global')
  apply85();refreshStudio();if(e.target.isConnected)modal.close()
  translator.then(t=>{if(t&&interface85===data.ui){uiEngine85=t;translateUI85()}})
@@ -347,11 +385,12 @@ function apply85(){
  document.body.dataset.city=pref.city||'auto'
  document.body.dataset.color=pref.color||'green'
  document.body.dataset.paper=pref.paper||'plain'
- const code=pref.ui||'es'
- if(interface85!==code){
+ const portion=immersion13(),code=portion?lang.value:pref.ui||'es'
+ if(interface85!==code||share13!==portion){
+ share13=portion
  interface85=code;document.documentElement.lang=code;uiEngine85=null
  translateUI85()
- getTranslator(code).then(t=>{if(t&&interface85===code){uiEngine85=t;translateUI85()}}).catch(()=>{})
+ if(!share13)getTranslator(code).then(t=>{if(t&&interface85===code){uiEngine85=t;translateUI85()}}).catch(()=>{})
  }
 }
 function translateUI85(){
@@ -366,14 +405,16 @@ function translateUI85(){
  const prev=translated85.get(node),base=prev?.result===node.data?prev.base:node.data
  const text=base.trim()
  if(!text||text.length>160)continue
- const fixed=menu85.find(r=>r[0]===text)?.[col]
+ const idx=menu85.findIndex(r=>r[0]===text)
+ const rank=(idx*37+13)%menu85.length
+ const fixed=idx<0?null:(!share13||rank<Math.round(menu85.length*share13/100))?menu85[idx][col]:text
  function replace(value){
  if(!node.isConnected||target!==interface85)return
  const result=base.replace(text,()=>value)
  if(node.data!==result){translated85.set(node,{base,result});node.data=result}
  }
  if(fixed||target==='es'){replace(fixed||text);continue}
- if(!uiEngine85||!p.closest('#rail,header,#todayPlan,#studioTiles,#design85,#arcadeMenu,#profileFields,#shelf .bookRack,#content>button,#content>label,#content>summary,#content .tileList,#content details>summary,aside,footer,.switch,#cxTools,#pets85,#closet')){if(prev?.result===node.data)replace(text);continue}
+ if(share13||!uiEngine85||!p.closest('#rail,header,#todayPlan,#studioTiles,#design85,#arcadeMenu,#profileFields,#shelf .bookRack,#content>button,#content>label,#content>summary,#content .tileList,#content details>summary,aside,footer,.switch,#cxTools,#pets85,#closet')){if(prev?.result===node.data)replace(text);continue}
  const key=target+'|'+text,original=node.data
  if(!uiCache85.has(key))uiCache85.set(key,uiEngine85.translate(text).catch(()=>text))
  uiCache85.get(key).then(v=>{if(node.data===original)replace(v)})
@@ -426,3 +467,31 @@ function challenge85(k,n,j,record,finish){
  const b=document.createElement('button');b.textContent='Ocultar y escribir';b.onclick=write;root.append(b)
  }else write()
 }
+// Long press reveals a translated label without activating the underlying control.
+let hold13,stop13
+document.addEventListener('contextmenu',e=>{
+ if(share13&&e.target.closest('button,summary,h2,h3')&&reveal13(e.target.closest('button,summary,h2,h3')))e.preventDefault()
+})
+function reveal13(target){
+ const walker=document.createTreeWalker(target,NodeFilter.SHOW_TEXT)
+ while(walker.nextNode()){
+ const item=translated85.get(walker.currentNode)
+ if(!item||item.base===item.result)continue
+ el('gloss13')?.remove()
+ const box=document.createElement('div')
+ box.id='gloss13';box.role='status';box.textContent=item.result.trim()+' → '+item.base.trim()
+ ;(modal.open?modal:document.body).append(box)
+ setTimeout(()=>box.remove(),2600)
+ return true
+ }
+ return false
+}
+document.addEventListener('pointerdown',e=>{
+ clearTimeout(hold13);stop13=false
+ if(!share13)return
+ const p=e.target.closest('button,label,summary,h2,h3,small,strong')
+ if(p)hold13=setTimeout(()=>{stop13=reveal13(p)},480)
+},true)
+for(const evt of ['pointerup','pointercancel','scroll'])document.addEventListener(evt,()=>clearTimeout(hold13),true)
+document.addEventListener('click',e=>{if(stop13){stop13=false;e.preventDefault();e.stopImmediatePropagation()}},true)
+document.addEventListener('keydown',e=>{if(share13&&e.altKey&&e.key==='Enter'&&reveal13(e.target))e.preventDefault()},true)

@@ -88,7 +88,7 @@ function open(n=0,view='home'){
  }
  if(view==='course'){
  page(unit[0],'<p>'+objectives[n]+'.</p><h3>1 · '+unit[0]+'</h3><p>'+unit[1]+'</p><blockquote>'+unit[2].replace('___',unit[3])+'</blockquote><h3>2 · '+pair[0]+'</h3><p>'+pair[1]+'</p><blockquote>'+pair[2].replace('___',grammar[0].a[0])+'</blockquote><details><summary>Contraste y excepciones</summary><p>'+boundaries[k][n]+'</p></details><p>Para aprobar necesitás un trabajo revisado y al menos 80 % en cada prueba. '+(unlocked?'':'Completá el módulo anterior para rendir. La práctica es libre.')+'</p>')
- button('Practicar',()=>quiz(grammar,'Taller'));nav('Trabajo práctico','write')
+ button('Practicar',()=>quiz(grammar,'Taller'));button('Aplicar en frases nuevas',()=>practice13(n));nav('Trabajo práctico','write')
  if(unlocked)button('Parcial'+(passed(n,'Parcial')?' ✓':''),()=>quiz([...questions(n),...grammar],'Parcial'))
  if(unlocked&&passed(n,'Parcial')&&work(n))button('Final acumulativo',()=>quiz([...bands.slice(0,n+1).flatMap((_,i)=>questions(i,true)),...grammar],'Final'))
  return
