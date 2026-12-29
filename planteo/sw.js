@@ -1,5 +1,5 @@
 // Cambiá la versión cada vez que cambie index.html.
-const VERSION='planteo-60378ddf03';
+const VERSION='planteo-aa5475d745';
 const ARCHIVOS=['./','./app.webmanifest','./180.png','./192.png','./512.png'];
 const url=x=>new URL(x,self.registration.scope).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
